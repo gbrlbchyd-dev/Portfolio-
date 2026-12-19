@@ -33,7 +33,7 @@ export function CertificationsSection() {
       className="cv-section mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16"
     >
       {/* Section Header + 2px Horizontal Divider */}
-      <div className="mb-6 flex items-center gap-4">
+      <div data-reveal className="reveal-on-scroll mb-6 flex items-center gap-4">
         <h2
           id="certifications-heading"
           className="font-pixel text-pixel-base sm:text-pixel-lg text-dmg-ink whitespace-nowrap"
@@ -93,7 +93,8 @@ export function CertificationsSection() {
           return (
             <article
               key={entry.id}
-              className="pixel-box flex h-full flex-col justify-between p-4 sm:p-5"
+              data-reveal
+              className="reveal-on-scroll pixel-card-hover pixel-box flex h-full flex-col justify-between p-4 sm:p-5"
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">

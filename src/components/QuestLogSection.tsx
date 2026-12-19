@@ -9,7 +9,7 @@ export function QuestLogSection() {
       className="cv-section mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16"
     >
       {/* Section Header + 2px Horizontal Divider */}
-      <div className="mb-6 flex items-center gap-4">
+      <div data-reveal className="reveal-on-scroll mb-6 flex items-center gap-4">
         <h2
           id="experience-heading"
           className="font-pixel text-pixel-base sm:text-pixel-lg text-dmg-ink whitespace-nowrap"
@@ -32,7 +32,10 @@ export function QuestLogSection() {
               }`}
             />
 
-            <article className="pixel-box p-4 sm:p-5">
+            <article
+              data-reveal
+              className="reveal-on-scroll pixel-card-hover pixel-box p-4 sm:p-5"
+            >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2.5">
                   <span className="pixel-badge">{entry.period}</span>
@@ -82,7 +85,10 @@ export function QuestLogSection() {
 
       {/* Education Subsection */}
       <div className="mt-8" aria-labelledby="education-heading">
-        <div className="mb-4 flex items-center gap-2.5">
+        <div
+          data-reveal
+          className="reveal-on-scroll mb-4 flex items-center gap-2.5"
+        >
           <span className="inline-flex h-8 w-8 items-center justify-center border-2 border-dmg-ink bg-dmg-accent text-dmg-btn-primary-ink shrink-0">
             <PixelCapIcon />
           </span>
@@ -97,7 +103,11 @@ export function QuestLogSection() {
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {EDUCATION.map((edu) => (
-            <article key={edu.id} className="pixel-box p-4 sm:p-5">
+            <article
+              key={edu.id}
+              data-reveal
+              className="reveal-on-scroll pixel-card-hover pixel-box p-4 sm:p-5"
+            >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="pixel-badge">{edu.period}</span>
                 {edu.location && (

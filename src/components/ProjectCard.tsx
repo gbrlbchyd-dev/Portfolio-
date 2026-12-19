@@ -11,7 +11,10 @@ export function ProjectCard({ project, onOpenDemo }: ProjectCardProps) {
   const { playBlip } = useRetro();
 
   return (
-    <article className="pixel-box flex h-full flex-col justify-between p-4 sm:p-5">
+    <article
+      data-reveal
+      className="reveal-on-scroll pixel-card-hover pixel-box flex h-full flex-col justify-between p-4 sm:p-5"
+    >
       <div>
         {/* 1. Framed 16:9 Pixel-Art Thumbnail */}
         <div className="aspect-video w-full overflow-hidden border-2 border-dmg-ink bg-dmg-canvas">

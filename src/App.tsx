@@ -7,6 +7,8 @@ import { QuestLogSection } from './components/QuestLogSection';
 import { CertificationsSection } from './components/CertificationsSection';
 import { UtilityDock } from './components/UtilityDock';
 import { CrtOverlay } from './components/CrtOverlay';
+import { PixelTouchPointer } from './components/PixelTouchPointer';
+import { useScrollReveal } from './hooks/useScrollReveal';
 import type { ModalState } from './components/ProjectDemoModal';
 import { PROFILE, SOCIAL_LINKS } from './data/projects';
 import type { NavSectionId, Project } from './types/portfolio';
@@ -16,6 +18,8 @@ const ProjectDemoModal = lazy(() => import('./components/ProjectDemoModal'));
 function PortfolioShell() {
   const [activeSection, setActiveSection] = useState<NavSectionId>('home');
   const [modal, setModal] = useState<ModalState>({ kind: 'closed' });
+
+  useScrollReveal();
 
   useEffect(() => {
     const sectionIds: NavSectionId[] = [
@@ -143,6 +147,7 @@ function PortfolioShell() {
         </Suspense>
       )}
       <CrtOverlay />
+      <PixelTouchPointer />
     </div>
   );
 }

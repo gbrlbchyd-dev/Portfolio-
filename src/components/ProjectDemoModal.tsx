@@ -34,9 +34,18 @@ const SYNTH_NOTES = [
   { label: 'E5', freq: 659.25 },
 ] as const;
 
+function supportsTopLayerExit(): boolean {
+  if (typeof window === 'undefined' || !window.CSS?.supports) return false;
+  return (
+    window.CSS.supports('overlay', 'auto') &&
+    window.CSS.supports('transition-behavior', 'allow-discrete')
+  );
+}
+
 export function ProjectDemoModal({ modal, onClose }: ProjectDemoModalProps) {
   const { playBlip } = useRetro();
   const dialogRef = useRef<HTMLDialogElement | null>(null);
+  const closingRef = useRef(false);
   const [activePad, setActivePad] = useState<number | null>(null);
   const [cartQty, setCartQty] = useState<number>(1);
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>(
@@ -51,6 +60,7 @@ export function ProjectDemoModal({ modal, onClose }: ProjectDemoModalProps) {
 
   useEffect(() => {
     setCopyState('idle');
+    closingRef.current = false;
     const dialog = dialogRef.current;
     if (!dialog) return;
 
@@ -61,23 +71,59 @@ export function ProjectDemoModal({ modal, onClose }: ProjectDemoModalProps) {
       return;
     }
 
+    dialog.removeAttribute('data-closing');
     if (!dialog.open) {
       dialog.showModal();
     }
   }, [modal.kind]);
 
   const requestClose = () => {
-    playBlip('click');
     const dialog = dialogRef.current;
-    if (dialog?.open) {
-      dialog.close();
-    } else {
+    if (!dialog || !dialog.open) {
       onClose();
+      return;
+    }
+    if (closingRef.current) return;
+    playBlip('click');
+
+    if (supportsTopLayerExit()) {
+      dialog.close();
+      return;
+    }
+
+    closingRef.current = true;
+    dialog.setAttribute('data-closing', '');
+    const animations = dialog.getAnimations({ subtree: true });
+    if (animations.length === 0) {
+      dialog.removeAttribute('data-closing');
+      closingRef.current = false;
+      dialog.close();
+      return;
+    }
+    void Promise.race([
+      Promise.allSettled(animations.map((a) => a.finished)),
+      new Promise((resolve) => window.setTimeout(resolve, 400)),
+    ]).then(() => {
+      if (!dialog.hasAttribute('data-closing')) return;
+      dialog.removeAttribute('data-closing');
+      closingRef.current = false;
+      if (dialog.open) {
+        dialog.close();
+      }
+    });
+  };
+
+  const handleNativeCancel = (event: React.SyntheticEvent<HTMLDialogElement>) => {
+    if (!supportsTopLayerExit()) {
+      event.preventDefault();
+      requestClose();
     }
   };
 
   const handleNativeClose = () => {
+    closingRef.current = false;
     if (dialogRef.current) {
+      dialogRef.current.removeAttribute('data-closing');
       dialogRef.current.returnValue = '';
     }
     onClose();
@@ -146,6 +192,7 @@ export function ProjectDemoModal({ modal, onClose }: ProjectDemoModalProps) {
     <dialog
       ref={dialogRef}
       aria-labelledby="modal-title"
+      onCancel={handleNativeCancel}
       onClose={handleNativeClose}
       onClick={handleDialogClick}
       className="pixel-dialog"
