@@ -297,10 +297,10 @@ export const EQUIPPED_TECH: string[] = [
   'React',
   'Node.js',
   'PostgreSQL',
-  'Tailwind CSS',
-  'WebGL',
-  'Vite',
-  'WCAG / A11y',
+  'HTML',
+  'CSS',
+  'Git',
+  'Electron.js',
 ];
 
 export function getResumeFilename(): string {
