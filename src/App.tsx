@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { RetroProvider } from './context/RetroContext';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
@@ -7,12 +7,11 @@ import { QuestLogSection } from './components/QuestLogSection';
 import { CertificationsSection } from './components/CertificationsSection';
 import { UtilityDock } from './components/UtilityDock';
 import { CrtOverlay } from './components/CrtOverlay';
-import {
-  ProjectDemoModal,
-  type ModalState,
-} from './components/ProjectDemoModal';
+import type { ModalState } from './components/ProjectDemoModal';
 import { PROFILE, SOCIAL_LINKS } from './data/projects';
 import type { NavSectionId, Project } from './types/portfolio';
+
+const ProjectDemoModal = lazy(() => import('./components/ProjectDemoModal'));
 
 function PortfolioShell() {
   const [activeSection, setActiveSection] = useState<NavSectionId>('home');
@@ -74,6 +73,7 @@ function PortfolioShell() {
 
   return (
     <div className="min-h-screen bg-dmg-canvas text-dmg-ink font-pixel-body">
+      <div className="scroll-progress-bar" aria-hidden="true" />
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 pixel-btn pixel-btn--primary"
@@ -137,7 +137,11 @@ function PortfolioShell() {
         </div>
       </footer>
 
-      <ProjectDemoModal modal={modal} onClose={handleCloseModal} />
+      {modal.kind !== 'closed' && (
+        <Suspense fallback={null}>
+          <ProjectDemoModal modal={modal} onClose={handleCloseModal} />
+        </Suspense>
+      )}
       <CrtOverlay />
     </div>
   );

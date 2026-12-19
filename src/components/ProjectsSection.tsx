@@ -22,7 +22,7 @@ export function ProjectsSection({ onOpenDemo }: ProjectsSectionProps) {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="mx-auto max-w-6xl px-4 py-8 sm:px-6"
+      className="cv-section mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16"
     >
       {/* Section Header + 2px Horizontal Divider */}
       <div className="mb-5 flex items-center gap-4">

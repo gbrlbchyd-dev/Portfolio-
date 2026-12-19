@@ -25,7 +25,7 @@ export function LinkedInProfileCard() {
   return (
     <aside
       aria-label="LinkedIn profile summary"
-      className="pixel-box mt-8 p-4 sm:p-5"
+      className="pixel-box mb-6 p-4 sm:p-5"
     >
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         {/* Identity */}
@@ -57,7 +57,7 @@ export function LinkedInProfileCard() {
             </p>
           )}
 
-          <p className="max-w-3xl font-pixel-body text-sm text-dmg-ink-secondary">
+          <p className="prose-pretty font-pixel-body text-sm text-dmg-ink-secondary">
             {LINKEDIN_PROFILE.about}
           </p>
 

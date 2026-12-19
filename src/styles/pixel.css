@@ -146,18 +146,93 @@ html {
   background-color: var(--bg-canvas);
   color: var(--ink-primary);
   scroll-behavior: smooth;
-  scroll-padding-top: 6.75rem;
+  scroll-padding-top: 5.5rem;
 }
 
 body {
   margin: 0;
   background-color: var(--bg-canvas);
   color: var(--ink-primary);
-  font-family: 'Pixelify Sans', 'VT323', 'DMG Pixel Body', monospace;
-  font-size: 16px;
-  line-height: 1.55;
+  font-family: 'Pixelify Sans', 'DMG Pixel Body', monospace;
+  font-size: 1rem;
+  line-height: 1.6;
+  font-size-adjust: from-font;
   -webkit-font-smoothing: none;
   overflow-x: hidden;
+  text-align: start;
+}
+
+/* Selective typographic balance & readable measure */
+.heading-balance {
+  text-wrap: balance;
+}
+
+.prose-pretty {
+  text-wrap: pretty;
+  max-width: 62ch;
+  overflow-wrap: break-word;
+}
+
+/* Off-screen rendering containment (STRICTLY below the fold — never on #home) */
+.cv-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 620px;
+}
+
+/* Zero-JS CSS scroll progress bar (Modern Web Guidance: scroll-progress-indicator) */
+.scroll-progress-bar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes grow-scroll-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .scroll-progress-bar {
+      display: block;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 60;
+      width: 100%;
+      height: 3px;
+      background-color: var(--accent-primary);
+      transform-origin: 0 50%;
+      pointer-events: none;
+      animation: grow-scroll-progress auto linear;
+      animation-timeline: scroll();
+    }
+  }
+}
+
+/* Native <dialog> modal top layer & scroll-chain containment */
+dialog.pixel-dialog {
+  padding: 0;
+  margin: auto;
+  max-width: min(38rem, calc(100vw - 2rem));
+  width: 100%;
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  background: transparent;
+  border: none;
+  color: var(--ink-primary);
+}
+
+dialog.pixel-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.pixel-dialog::backdrop {
+  background: rgba(10, 18, 28, 0.72);
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 ::selection {
@@ -204,16 +279,16 @@ textarea:focus-visible {
   border-image-repeat: stretch;
 }
 
-/* Tactile 8-bit Button (Fitts's Law: min-height 44px) */
+/* Tactile 8-bit Button (Fitts's Law: min-block-size 44px, never fixed height) */
 .pixel-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 44px;
+  min-block-size: 44px;
   padding: 0.45rem 0.95rem;
-  font-family: 'Silkscreen', 'Press Start 2P', 'DMG Pixel Display', monospace;
-  font-size: 14px;
+  font-family: 'Silkscreen', 'DMG Pixel Display', monospace;
+  font-size: 0.875rem;
   line-height: 1.15;
   letter-spacing: 0.03em;
   color: var(--ink-primary);
@@ -264,21 +339,21 @@ textarea:focus-visible {
   cursor: not-allowed;
 }
 
-/* Compact pixel utility toggle for SOUND / CRT / PAL */
+/* Compact pixel utility toggle for SFX / CRT / PAL */
 .pixel-toggle {
   display: inline-flex;
   align-items: center;
-  justify-content: flex-start;
-  min-height: 22px;
-  padding: 2px 6px;
-  font-family: 'Pixelify Sans', 'VT323', 'DMG Pixel Body', monospace;
-  font-size: 13px;
+  justify-content: center;
+  min-block-size: 36px;
+  padding: 0.25rem 0.55rem;
+  font-family: 'Pixelify Sans', 'DMG Pixel Body', monospace;
+  font-size: 0.8125rem;
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: 0.03em;
   color: var(--ink-primary);
   background-color: transparent;
-  border: 2px solid transparent;
+  border: 2px solid var(--ink-primary);
   cursor: pointer;
   white-space: nowrap;
   transition: background-color 80ms linear, border-color 80ms linear;
@@ -296,15 +371,15 @@ textarea:focus-visible {
   border-color: var(--ink-primary);
 }
 
-/* Category Filter Pills (Fitts's Law: min-height 44px) */
+/* Category Filter Pills (Fitts's Law: min-block-size 44px) */
 .pixel-filter-pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
+  min-block-size: 44px;
   padding: 0.35rem 0.9rem;
-  font-family: 'Silkscreen', 'Press Start 2P', 'DMG Pixel Display', monospace;
-  font-size: 12px;
+  font-family: 'Silkscreen', 'DMG Pixel Display', monospace;
+  font-size: 0.75rem;
   line-height: 1.1;
   letter-spacing: 0.04em;
   color: var(--ink-primary);
@@ -332,9 +407,9 @@ textarea:focus-visible {
 .pixel-tag {
   display: inline-flex;
   align-items: center;
-  padding: 2px 8px;
-  font-family: 'Pixelify Sans', 'VT323', 'DMG Pixel Body', monospace;
-  font-size: 13px;
+  padding: 0.15rem 0.5rem;
+  font-family: 'Pixelify Sans', 'DMG Pixel Body', monospace;
+  font-size: 0.8125rem;
   font-weight: 600;
   line-height: 1.35;
   color: var(--ink-primary);
@@ -342,14 +417,14 @@ textarea:focus-visible {
   border: 2px solid var(--accent-primary);
 }
 
-/* Crisp pixel badge (e.g. LVL 24 // FULL-STACK) */
+/* Crisp pixel badge */
 .pixel-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 3px 10px;
-  font-family: 'Pixelify Sans', 'VT323', 'DMG Pixel Body', monospace;
-  font-size: 13px;
+  padding: 0.2rem 0.625rem;
+  font-family: 'Pixelify Sans', 'DMG Pixel Body', monospace;
+  font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.03em;
   color: var(--ink-primary);
@@ -361,10 +436,10 @@ textarea:focus-visible {
 /* Crisp bordered input */
 .pixel-input {
   width: 100%;
-  min-height: 44px;
+  min-block-size: 44px;
   padding: 0.5rem 0.75rem;
-  font-family: 'Pixelify Sans', 'VT323', 'DMG Pixel Body', monospace;
-  font-size: 15px;
+  font-family: 'Pixelify Sans', 'DMG Pixel Body', monospace;
+  font-size: 0.9375rem;
   line-height: 1.5;
   color: var(--ink-primary);
   background-color: var(--bg-input);
@@ -441,7 +516,8 @@ textarea:focus-visible {
     transition: none !important;
   }
 
-  .crt-overlay {
+  .crt-overlay,
+  .scroll-progress-bar {
     display: none !important;
   }
 }
@@ -450,10 +526,11 @@ textarea:focus-visible {
 @media print {
   header,
   .crt-overlay,
+  .scroll-progress-bar,
   .pixel-btn,
   .pixel-filter-pill,
   #contact form,
-  [role="dialog"] {
+  dialog {
     display: none !important;
   }
 
@@ -462,6 +539,11 @@ textarea:focus-visible {
     background: #ffffff !important;
     color: #000000 !important;
     font-size: 12pt !important;
+  }
+
+  .cv-section {
+    content-visibility: visible !important;
+    contain-intrinsic-size: none !important;
   }
 
   .pixel-box {

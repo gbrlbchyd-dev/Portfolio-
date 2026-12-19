@@ -34,14 +34,9 @@ const SYNTH_NOTES = [
   { label: 'E5', freq: 659.25 },
 ] as const;
 
-const FOCUSABLE_SELECTOR =
-  'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
-
 export function ProjectDemoModal({ modal, onClose }: ProjectDemoModalProps) {
   const { playBlip } = useRetro();
-  const dialogRef = useRef<HTMLDivElement | null>(null);
-  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
-  const lastFocusedRef = useRef<HTMLElement | null>(null);
+  const dialogRef = useRef<HTMLDialogElement | null>(null);
   const [activePad, setActivePad] = useState<number | null>(null);
   const [cartQty, setCartQty] = useState<number>(1);
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>(
@@ -56,49 +51,43 @@ export function ProjectDemoModal({ modal, onClose }: ProjectDemoModalProps) {
 
   useEffect(() => {
     setCopyState('idle');
-    if (modal.kind === 'closed') return;
+    const dialog = dialogRef.current;
+    if (!dialog) return;
 
-    lastFocusedRef.current =
-      document.activeElement instanceof HTMLElement
-        ? document.activeElement
-        : null;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
-    closeButtonRef.current?.focus();
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        playBlip('click');
-        onClose();
-        return;
+    if (modal.kind === 'closed') {
+      if (dialog.open) {
+        dialog.close();
       }
+      return;
+    }
 
-      if (event.key === 'Tab' && dialogRef.current) {
-        const focusable = Array.from(
-          dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
-        );
-        if (focusable.length === 0) return;
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          first.focus();
-        }
-      }
-    };
+    if (!dialog.open) {
+      dialog.showModal();
+    }
+  }, [modal.kind]);
 
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = prevOverflow;
-      lastFocusedRef.current?.focus();
-    };
-  }, [modal.kind, onClose, playBlip]);
+  const requestClose = () => {
+    playBlip('click');
+    const dialog = dialogRef.current;
+    if (dialog?.open) {
+      dialog.close();
+    } else {
+      onClose();
+    }
+  };
+
+  const handleNativeClose = () => {
+    if (dialogRef.current) {
+      dialogRef.current.returnValue = '';
+    }
+    onClose();
+  };
+
+  const handleDialogClick = (event: React.MouseEvent<HTMLDialogElement>) => {
+    if (event.target === dialogRef.current) {
+      requestClose();
+    }
+  };
 
   if (modal.kind === 'closed') {
     return null;
@@ -154,23 +143,15 @@ export function ProjectDemoModal({ modal, onClose }: ProjectDemoModalProps) {
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 overflow-y-auto"
-      role="presentation"
-      onClick={(event) => {
-        if (event.target === event.currentTarget) {
-          playBlip('click');
-          onClose();
-        }
-      }}
+    <dialog
+      ref={dialogRef}
+      aria-labelledby="modal-title"
+      onClose={handleNativeClose}
+      onClick={handleDialogClick}
+      className="pixel-dialog"
+      {...({ closedby: 'any' } as Record<string, string>)}
     >
-      <div
-        ref={dialogRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="modal-title"
-        className="pixel-box w-full max-w-xl p-5 my-auto"
-      >
+      <div className="pixel-box w-full p-5">
         <div className="flex items-start justify-between gap-4 border-b-2 border-dmg-ink pb-3">
           <div>
             <p className="font-pixel-body text-xs font-bold uppercase text-dmg-ink-secondary">
@@ -180,19 +161,16 @@ export function ProjectDemoModal({ modal, onClose }: ProjectDemoModalProps) {
             </p>
             <h2
               id="modal-title"
-              className="mt-1 font-pixel text-pixel-base sm:text-pixel-lg text-dmg-ink"
+              className="mt-1 font-pixel text-pixel-base sm:text-pixel-lg text-dmg-ink heading-balance"
             >
               {modal.kind === 'resume' ? PROFILE.name : modal.project.title}
             </h2>
           </div>
 
           <button
-            ref={closeButtonRef}
             type="button"
-            onClick={() => {
-              playBlip('click');
-              onClose();
-            }}
+            autoFocus
+            onClick={requestClose}
             className="pixel-btn px-3"
             aria-label="Close modal"
           >
@@ -250,10 +228,7 @@ export function ProjectDemoModal({ modal, onClose }: ProjectDemoModalProps) {
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  playBlip('click');
-                  onClose();
-                }}
+                onClick={requestClose}
                 className="pixel-btn"
               >
                 Close
@@ -422,10 +397,7 @@ export function ProjectDemoModal({ modal, onClose }: ProjectDemoModalProps) {
                 )}
               <button
                 type="button"
-                onClick={() => {
-                  playBlip('click');
-                  onClose();
-                }}
+                onClick={requestClose}
                 className={`pixel-btn ${
                   modal.project.liveUrl &&
                   /^https?:\/\//i.test(modal.project.liveUrl)
@@ -439,6 +411,8 @@ export function ProjectDemoModal({ modal, onClose }: ProjectDemoModalProps) {
           </div>
         )}
       </div>
-    </div>
+    </dialog>
   );
 }
+
+export default ProjectDemoModal;

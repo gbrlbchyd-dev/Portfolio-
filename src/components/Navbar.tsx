@@ -49,11 +49,11 @@ export function Navbar({
   };
 
   return (
-    <header className="sticky top-3 z-40 px-4 pt-3 sm:px-6">
-      <div className="pixel-box mx-auto max-w-6xl px-3 py-2 sm:px-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+    <header className="sticky top-2 z-40 px-4 pt-2 sm:px-6">
+      <div className="pixel-box mx-auto max-w-6xl px-3 py-1.5 sm:px-4">
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
           {/* Left: 24x24 Sprite + Handle + Availability Pill */}
-          <div className="flex items-center gap-2.5 min-w-0">
+          <div className="flex items-center gap-2 min-w-0">
             <a
               href="#home"
               onClick={(e) => handleNavClick(e, 'home')}
@@ -64,7 +64,7 @@ export function Navbar({
               <PixelCharacterSprite className="pixel-art-tinted h-6 w-6" />
             </a>
             <div className="flex flex-col items-start gap-0.5 min-w-0">
-              <span className="font-pixel text-pixel-sm text-dmg-ink leading-none truncate">
+              <span className="font-pixel text-pixel-xs sm:text-pixel-sm text-dmg-ink leading-none truncate">
                 {PROFILE.handle}
               </span>
               <span className="inline-block bg-dmg-accent px-1.5 py-0.5 font-pixel-body text-xs font-bold tracking-wide text-dmg-btn-primary-ink leading-none uppercase">
@@ -76,7 +76,7 @@ export function Navbar({
           {/* Center: Semantic Primary Navigation (expanded at xl to avoid crowding) */}
           <nav
             aria-label="Primary navigation"
-            className="hidden xl:flex items-center gap-5"
+            className="hidden xl:flex items-center gap-4"
           >
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
@@ -105,8 +105,8 @@ export function Navbar({
             })}
           </nav>
 
-          {/* Right: Resume CTA + Stacked SOUND / CRT / PAL Toggles */}
-          <div className="flex items-center gap-2.5">
+          {/* Right: Resume CTA + Compact Horizontal SFX / CRT / PAL Row */}
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => {
@@ -114,32 +114,34 @@ export function Navbar({
                 onOpenResume();
               }}
               onMouseEnter={() => playBlip('hover')}
-              className="pixel-btn text-pixel-sm"
+              className="pixel-btn text-pixel-xs sm:text-pixel-sm px-3"
             >
               <span>Resume</span>
               <PixelDownloadIcon />
             </button>
 
             <div
-              className="hidden sm:flex flex-col gap-0.5 border-l-2 border-dmg-ink/30 pl-2.5"
+              className="hidden sm:flex items-center gap-1 border-l-2 border-dmg-ink/30 pl-2"
               role="group"
               aria-label="Audio, display, and color palette preferences"
             >
               <button
                 type="button"
                 aria-pressed={soundEnabled}
+                aria-label={`Sound effects: ${soundEnabled ? 'on' : 'off'}`}
                 onClick={toggleSound}
                 className="pixel-toggle"
               >
-                SOUND: {soundEnabled ? 'ON' : 'OFF'}
+                SFX
               </button>
               <button
                 type="button"
                 aria-pressed={crtEnabled}
+                aria-label={`CRT scanline overlay: ${crtEnabled ? 'on' : 'off'}`}
                 onClick={toggleCrt}
                 className="pixel-toggle"
               >
-                CRT: {crtEnabled ? 'ON' : 'OFF'}
+                CRT
               </button>
               <button
                 type="button"
@@ -209,25 +211,27 @@ export function Navbar({
               <button
                 type="button"
                 aria-pressed={soundEnabled}
+                aria-label={`Sound effects: ${soundEnabled ? 'on' : 'off'}`}
                 onClick={toggleSound}
-                className="pixel-toggle justify-center border-dmg-ink min-h-[36px]"
+                className="pixel-toggle justify-center border-dmg-ink"
               >
-                SOUND: {soundEnabled ? 'ON' : 'OFF'}
+                SFX
               </button>
               <button
                 type="button"
                 aria-pressed={crtEnabled}
+                aria-label={`CRT scanline overlay: ${crtEnabled ? 'on' : 'off'}`}
                 onClick={toggleCrt}
-                className="pixel-toggle justify-center border-dmg-ink min-h-[36px]"
+                className="pixel-toggle justify-center border-dmg-ink"
               >
-                CRT: {crtEnabled ? 'ON' : 'OFF'}
+                CRT
               </button>
               <button
                 type="button"
                 data-active={theme !== 'blueprint' ? 'true' : 'false'}
                 onClick={cycleTheme}
                 aria-label={`Color palette: ${THEME_LABELS[theme]}. Click to switch to ${THEME_LABELS[nextTheme]}.`}
-                className="pixel-toggle justify-center border-dmg-ink min-h-[36px]"
+                className="pixel-toggle justify-center border-dmg-ink"
               >
                 PAL: {THEME_LABELS[theme]}
               </button>
