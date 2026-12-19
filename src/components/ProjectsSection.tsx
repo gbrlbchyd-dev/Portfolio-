@@ -25,7 +25,7 @@ export function ProjectsSection({ onOpenDemo }: ProjectsSectionProps) {
       className="cv-section mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16"
     >
       {/* Section Header + 2px Horizontal Divider */}
-      <div className="mb-5 flex items-center gap-4">
+      <div data-reveal className="reveal-on-scroll mb-5 flex items-center gap-4">
         <h2
           id="projects-heading"
           className="font-pixel text-pixel-base sm:text-pixel-lg text-dmg-ink whitespace-nowrap"

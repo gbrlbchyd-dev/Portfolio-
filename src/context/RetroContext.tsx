@@ -99,8 +99,12 @@ export function RetroProvider({ children }: { children: ReactNode }) {
       setPrefersReducedMotion(event.matches);
     };
     setPrefersReducedMotion(mediaQuery.matches);
-    mediaQuery.addEventListener('change', handleChange);
-    return () => mediaQuery.removeEventListener('change', handleChange);
+    if (typeof mediaQuery.addEventListener === 'function') {
+      mediaQuery.addEventListener('change', handleChange);
+      return () => mediaQuery.removeEventListener('change', handleChange);
+    }
+    mediaQuery.addListener(handleChange);
+    return () => mediaQuery.removeListener(handleChange);
   }, []);
 
   const triggerSquareTone = useCallback((type: SoundEffectType) => {

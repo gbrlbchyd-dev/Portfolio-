@@ -34,8 +34,8 @@ export function HeroSection({ onExploreProjects }: HeroSectionProps) {
       className="mx-auto max-w-5xl px-4 pt-10 pb-12 sm:px-6 sm:pt-14 sm:pb-16"
     >
       <div className="grid grid-cols-1 md:grid-cols-[240px_1fr] gap-8 lg:gap-10 items-center">
-        {/* Left Column: Stepped Portrait Frame + Location Badge */}
-        <div className="relative mx-auto w-[220px] sm:w-[240px] pb-3">
+        {/* Left Column: Stepped Portrait Frame + Location Badge (stays opacity: 1 for LCP) */}
+        <div className="hero-avatar-settle relative mx-auto w-[220px] sm:w-[240px] pb-3">
           <div className="pixel-box p-1.5">
             <div className="aspect-square w-full overflow-hidden border-2 border-dmg-ink bg-dmg-muted">
               <img
@@ -58,8 +58,11 @@ export function HeroSection({ onExploreProjects }: HeroSectionProps) {
         </div>
 
         {/* Right Column: Eyebrow, Fluid H1, Role, Readable Bio, Action Row */}
-        <div className="text-center md:text-left">
-          <p className="inline-flex items-center gap-2 border-2 border-dmg-ink bg-dmg-input px-2.5 py-1 font-pixel-body text-xs font-bold uppercase tracking-wide text-dmg-ink">
+        <div className="hero-stagger text-center md:text-left">
+          <p
+            className="hero-enter inline-flex items-center gap-2 border-2 border-dmg-ink bg-dmg-input px-2.5 py-1 font-pixel-body text-xs font-bold uppercase tracking-wide text-dmg-ink"
+            style={{ '--stagger-index': 0 } as React.CSSProperties}
+          >
             <span>{PROFILE.statusBadge}</span>
             <span aria-hidden="true">·</span>
             <span>{PROFILE.location}</span>
@@ -67,20 +70,30 @@ export function HeroSection({ onExploreProjects }: HeroSectionProps) {
 
           <h1
             id="hero-heading"
-            className="mt-3 font-pixel text-pixel-xl text-dmg-ink uppercase tracking-wide leading-[1.1] heading-balance"
+            className="hero-enter mt-3 font-pixel text-pixel-xl text-dmg-ink uppercase tracking-wide leading-[1.1] heading-balance"
+            style={{ '--stagger-index': 1 } as React.CSSProperties}
           >
             {PROFILE.name}
           </h1>
 
-          <p className="mt-2 font-pixel text-pixel-sm sm:text-pixel-base text-dmg-ink">
+          <p
+            className="hero-enter mt-2 font-pixel text-pixel-sm sm:text-pixel-base text-dmg-ink"
+            style={{ '--stagger-index': 2 } as React.CSSProperties}
+          >
             {PROFILE.title}
           </p>
 
-          <p className="mt-4 prose-pretty font-pixel-body text-body-sm sm:text-body-base text-dmg-ink-secondary leading-[1.6] mx-auto md:mx-0">
+          <p
+            className="hero-enter mt-4 prose-pretty font-pixel-body text-body-sm sm:text-body-base text-dmg-ink-secondary leading-[1.6] mx-auto md:mx-0"
+            style={{ '--stagger-index': 3 } as React.CSSProperties}
+          >
             {PROFILE.bio}
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center justify-center md:justify-start gap-3">
+          <div
+            className="hero-enter mt-6 flex flex-wrap items-center justify-center md:justify-start gap-3"
+            style={{ '--stagger-index': 4 } as React.CSSProperties}
+          >
             <button
               type="button"
               onClick={() => {
@@ -125,7 +138,8 @@ export function HeroSection({ onExploreProjects }: HeroSectionProps) {
       {/* Quick-Facts Strip */}
       <dl
         aria-label="Quick profile facts"
-        className="pixel-box mt-8 sm:mt-10 grid grid-cols-1 sm:grid-cols-3 divide-y-2 sm:divide-y-0 sm:divide-x-2 divide-dmg-ink/25"
+        className="hero-enter pixel-box mt-8 sm:mt-10 grid grid-cols-1 sm:grid-cols-3 divide-y-2 sm:divide-y-0 sm:divide-x-2 divide-dmg-ink/25"
+        style={{ '--stagger-index': 5 } as React.CSSProperties}
       >
         {QUICK_FACTS.map((fact) => (
           <div key={fact.label} className="p-4 text-center sm:text-left">

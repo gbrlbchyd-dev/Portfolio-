@@ -24,8 +24,9 @@ export function LinkedInProfileCard() {
 
   return (
     <aside
+      data-reveal
       aria-label="LinkedIn profile summary"
-      className="pixel-box mb-6 p-4 sm:p-5"
+      className="reveal-on-scroll pixel-card-hover pixel-box mb-6 p-4 sm:p-5"
     >
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         {/* Identity */}

@@ -34,7 +34,7 @@ export function UtilityDock() {
       className="cv-section mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16"
     >
       {/* Section Header + 2px Horizontal Divider */}
-      <div className="mb-6 flex items-center gap-4">
+      <div data-reveal className="reveal-on-scroll mb-6 flex items-center gap-4">
         <h2
           id="about-heading"
           className="font-pixel text-pixel-base sm:text-pixel-lg text-dmg-ink whitespace-nowrap"
@@ -44,7 +44,7 @@ export function UtilityDock() {
         <div className="h-[2px] flex-1 bg-dmg-ink" aria-hidden="true" />
       </div>
 
-      <div className="pixel-box p-5 sm:p-6">
+      <div data-reveal className="reveal-on-scroll pixel-box p-5 sm:p-6">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
           {/* Column 1: CAPABILITIES */}
           <div>

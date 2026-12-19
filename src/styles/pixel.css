@@ -21,6 +21,12 @@
 
 :root,
 [data-theme="blueprint"] {
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-pixel: steps(4, end);
+  --dur-micro: 120ms;
+  --dur-ui: 240ms;
+  --dur-enter: 460ms;
+  --dur-stagger: 70ms;
   --bg-canvas: #E4EDF4;
   --bg-surface: #F4F8FB;
   --bg-surface-hover: #E8F0F6;
@@ -212,7 +218,7 @@ body {
   }
 }
 
-/* Native <dialog> modal top layer & scroll-chain containment */
+/* Native <dialog> modal top layer, @starting-style entry/exit & scroll containment */
 dialog.pixel-dialog {
   padding: 0;
   margin: auto;
@@ -223,6 +229,17 @@ dialog.pixel-dialog {
   background: transparent;
   border: none;
   color: var(--ink-primary);
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: var(--dur-ui);
+  transition-timing-function: var(--ease-smooth);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.pixel-dialog {
+    transform: translate3d(0, 10px, 0) scale(0.97);
+  }
 }
 
 dialog.pixel-dialog:modal {
@@ -230,9 +247,279 @@ dialog.pixel-dialog:modal {
 }
 
 dialog.pixel-dialog::backdrop {
-  background: rgba(10, 18, 28, 0.72);
+  background: rgba(10, 18, 28, 0);
   overflow: hidden;
   overscroll-behavior: contain;
+  transition-property: background-color, display, overlay;
+  transition-duration: var(--dur-ui);
+  transition-timing-function: var(--ease-smooth);
+  transition-behavior: allow-discrete;
+}
+
+dialog.pixel-dialog[open]:where(:not([data-closing])) {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.pixel-dialog[open]:where(:not([data-closing])) {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+dialog.pixel-dialog[open]:where(:not([data-closing]))::backdrop {
+  background: rgba(10, 18, 28, 0.72);
+}
+
+@starting-style {
+  dialog.pixel-dialog[open]:where(:not([data-closing])) {
+    opacity: 0;
+  }
+
+  dialog.pixel-dialog[open]:where(:not([data-closing]))::backdrop {
+    background: rgba(10, 18, 28, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @starting-style {
+    dialog.pixel-dialog[open]:where(:not([data-closing])) {
+      transform: translate3d(0, 10px, 0) scale(0.97);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.pixel-dialog,
+  dialog.pixel-dialog::backdrop {
+    transition-duration: 100ms;
+  }
+}
+
+/* ==========================================================================
+   Unified Motion System — "Tactile Blueprint"
+   Smooth compositor entry + stepped 8-bit micro-feedback
+   ========================================================================== */
+
+@keyframes blueprint-hero-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes blueprint-avatar-settle {
+  from {
+    transform: translate3d(0, 8px, 0) scale(0.985);
+  }
+  to {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes blueprint-scroll-reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes pixel-burst-anim {
+  0% {
+    opacity: 1;
+    transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0) scale(0.45);
+  }
+  55% {
+    opacity: 0.95;
+    transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0) scale(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0) scale(1.35);
+  }
+}
+
+/* Hero portrait stays opacity: 1 immediately to protect LCP */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-avatar-settle {
+    animation: blueprint-avatar-settle var(--dur-enter) var(--ease-smooth) both;
+  }
+
+  .hero-enter {
+    animation: blueprint-hero-in var(--dur-enter) var(--ease-smooth) both;
+    animation-delay: calc(var(--stagger-index, 0) * var(--dur-stagger));
+  }
+
+  @supports (animation-delay: calc(sibling-index() * 0.07s)) {
+    .hero-stagger > .hero-enter {
+      animation-delay: calc((sibling-index() - 1) * var(--dur-stagger));
+    }
+  }
+
+  /* Progressive CSS Scroll-Driven Reveal (zero JS when supported) */
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .reveal-on-scroll {
+      animation: blueprint-scroll-reveal auto var(--ease-smooth) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 32%;
+    }
+  }
+
+  /* Fallback one-shot reveal only when JS explicitly opts html in */
+  @supports not ((animation-timeline: view()) and (animation-range: entry)) {
+    html.reveal-ready .reveal-on-scroll {
+      opacity: 0;
+      transform: translate3d(0, 16px, 0);
+      transition:
+        opacity var(--dur-enter) var(--ease-smooth),
+        transform var(--dur-enter) var(--ease-smooth);
+      transition-delay: calc(var(--stagger-index, 0) * var(--dur-stagger));
+    }
+
+    html.reveal-ready .reveal-on-scroll.is-revealed {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+}
+
+/* Subtle fine-pointer card hover lift (compositor-only) */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .pixel-card-hover {
+    transition: transform var(--dur-ui) var(--ease-smooth);
+  }
+
+  .pixel-card-hover:hover {
+    transform: translate3d(0, -3px, 0);
+  }
+}
+
+/* Zero-shift overlay burger menu drawer & scrim */
+.nav-overlay-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background-color: rgba(10, 18, 28, 0.36);
+  opacity: 1;
+  transition: opacity var(--dur-ui) var(--ease-smooth);
+}
+
+.nav-overlay-scrim[data-closing] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@starting-style {
+  .nav-overlay-scrim {
+    opacity: 0;
+  }
+}
+
+.nav-overlay-drawer {
+  position: absolute;
+  inset-block-start: calc(100% + 0.5rem);
+  inset-inline: 1rem;
+  z-index: 50;
+  max-height: calc(100dvh - 5.5rem);
+  overflow-y: auto;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity var(--dur-ui) var(--ease-smooth),
+    transform var(--dur-ui) var(--ease-smooth);
+}
+
+@media (min-width: 640px) {
+  .nav-overlay-drawer {
+    inset-inline: 1.5rem;
+  }
+}
+
+.nav-overlay-drawer[data-closing] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-overlay-drawer[data-closing] {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@starting-style {
+  .nav-overlay-drawer {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @starting-style {
+    .nav-overlay-drawer {
+      transform: translate3d(0, -8px, 0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-overlay-scrim,
+  .nav-overlay-drawer {
+    transition-duration: 100ms;
+  }
+}
+
+/* Pixel Touch Pointer Reticle & Burst Layer */
+.pixel-touch-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.pixel-touch-reticle {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  opacity: 0;
+  transform: translate3d(-120px, -120px, 0);
+  transition: opacity var(--dur-micro) var(--ease-smooth);
+  will-change: transform, opacity;
+  color: var(--accent-primary);
+}
+
+.pixel-touch-reticle.is-active {
+  opacity: 1;
+}
+
+.pixel-touch-burst {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  opacity: 0;
+  transform: translate3d(-120px, -120px, 0);
+  will-change: transform, opacity;
+  color: var(--accent-primary);
+}
+
+.pixel-touch-burst.is-firing {
+  animation: pixel-burst-anim 280ms var(--ease-pixel) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-touch-layer {
+    display: none !important;
+  }
 }
 
 ::selection {

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   NAV_ITEMS,
   PROFILE,
@@ -19,6 +19,8 @@ interface NavbarProps {
   onOpenResume: () => void;
 }
 
+const DRAWER_EXIT_MS = 220;
+
 export function Navbar({
   activeSection,
   onNavigate,
@@ -28,15 +30,92 @@ export function Navbar({
     soundEnabled,
     crtEnabled,
     theme,
+    prefersReducedMotion,
     toggleSound,
     toggleCrt,
     cycleTheme,
     playBlip,
   } = useRetro();
+
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [drawerClosing, setDrawerClosing] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement | null>(null);
+  const closeTimerRef = useRef<number | null>(null);
 
   const nextTheme =
     THEME_ORDER[(THEME_ORDER.indexOf(theme) + 1) % THEME_ORDER.length];
+
+  const clearCloseTimer = useCallback(() => {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  }, []);
+
+  const openDrawer = useCallback(() => {
+    clearCloseTimer();
+    setDrawerClosing(false);
+    setMobileMenuOpen(true);
+  }, [clearCloseTimer]);
+
+  const closeDrawer = useCallback(
+    (restoreFocus = false) => {
+      if (!mobileMenuOpen && !drawerClosing) return;
+      clearCloseTimer();
+      setDrawerClosing(true);
+      const delay = prefersReducedMotion ? 100 : DRAWER_EXIT_MS;
+      closeTimerRef.current = window.setTimeout(() => {
+        setMobileMenuOpen(false);
+        setDrawerClosing(false);
+        closeTimerRef.current = null;
+        if (restoreFocus) {
+          menuButtonRef.current?.focus();
+        }
+      }, delay);
+    },
+    [mobileMenuOpen, drawerClosing, prefersReducedMotion, clearCloseTimer],
+  );
+
+  const toggleDrawer = useCallback(() => {
+    playBlip('click');
+    if (mobileMenuOpen && !drawerClosing) {
+      closeDrawer(false);
+    } else {
+      openDrawer();
+    }
+  }, [mobileMenuOpen, drawerClosing, closeDrawer, openDrawer, playBlip]);
+
+  useEffect(() => {
+    return () => clearCloseTimer();
+  }, [clearCloseTimer]);
+
+  // Close overlay on Escape (returning focus to burger button) or resize >= xl
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        playBlip('click');
+        closeDrawer(true);
+      }
+    };
+
+    const handleResize = () => {
+      if (window.innerWidth >= 1280) {
+        clearCloseTimer();
+        setMobileMenuOpen(false);
+        setDrawerClosing(false);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('resize', handleResize);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('resize', handleResize);
+    };
+  }, [mobileMenuOpen, closeDrawer, clearCloseTimer, playBlip]);
 
   const handleNavClick = (
     event: React.MouseEvent<HTMLAnchorElement>,
@@ -44,144 +123,55 @@ export function Navbar({
   ) => {
     event.preventDefault();
     playBlip('click');
-    setMobileMenuOpen(false);
+    if (mobileMenuOpen) {
+      closeDrawer(false);
+    }
     onNavigate(id);
   };
 
   return (
-    <header className="sticky top-2 z-40 px-4 pt-2 sm:px-6">
-      <div className="pixel-box mx-auto max-w-6xl px-3 py-1.5 sm:px-4">
-        <div className="flex flex-wrap items-center justify-between gap-2.5">
-          {/* Left: 24x24 Sprite + Handle + Availability Pill */}
-          <div className="flex items-center gap-2 min-w-0">
-            <a
-              href="#home"
-              onClick={(e) => handleNavClick(e, 'home')}
-              onMouseEnter={() => playBlip('hover')}
-              className="flex items-center gap-2 shrink-0"
-              aria-label={`${PROFILE.name} — Home`}
-            >
-              <PixelCharacterSprite className="pixel-art-tinted h-6 w-6" />
-            </a>
-            <div className="flex flex-col items-start gap-0.5 min-w-0">
-              <span className="font-pixel text-pixel-xs sm:text-pixel-sm text-dmg-ink leading-none truncate">
-                {PROFILE.handle}
-              </span>
-              <span className="inline-block bg-dmg-accent px-1.5 py-0.5 font-pixel-body text-xs font-bold tracking-wide text-dmg-btn-primary-ink leading-none uppercase">
-                {PROFILE.statusBadge}
-              </span>
-            </div>
-          </div>
+    <>
+      {/* Backdrop scrim behind the sticky header (catches outside clicks without shifting <main>) */}
+      {mobileMenuOpen && (
+        <div
+          className="nav-overlay-scrim xl:hidden"
+          data-closing={drawerClosing ? '' : undefined}
+          aria-hidden="true"
+          onClick={() => {
+            playBlip('click');
+            closeDrawer(true);
+          }}
+        />
+      )}
 
-          {/* Center: Semantic Primary Navigation (expanded at xl to avoid crowding) */}
-          <nav
-            aria-label="Primary navigation"
-            className="hidden xl:flex items-center gap-4"
-          >
-            {NAV_ITEMS.map((item) => {
-              const isActive = activeSection === item.id;
-              return (
-                <a
-                  key={item.id}
-                  href={item.href}
-                  aria-current={isActive ? 'location' : undefined}
-                  onClick={(e) => handleNavClick(e, item.id)}
-                  onMouseEnter={() => playBlip('hover')}
-                  className={`relative py-2 font-pixel-body text-body-sm font-bold transition-colors ${
-                    isActive
-                      ? 'text-dmg-ink'
-                      : 'text-dmg-ink-secondary hover:text-dmg-ink'
-                  }`}
-                >
-                  {item.label}
-                  {isActive && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-x-0 bottom-1 h-[2px] bg-dmg-ink"
-                    />
-                  )}
-                </a>
-              );
-            })}
-          </nav>
-
-          {/* Right: Resume CTA + Compact Horizontal SFX / CRT / PAL Row */}
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                playBlip('click');
-                onOpenResume();
-              }}
-              onMouseEnter={() => playBlip('hover')}
-              className="pixel-btn text-pixel-xs sm:text-pixel-sm px-3"
-            >
-              <span>Resume</span>
-              <PixelDownloadIcon />
-            </button>
-
-            <div
-              className="hidden sm:flex items-center gap-1 border-l-2 border-dmg-ink/30 pl-2"
-              role="group"
-              aria-label="Audio, display, and color palette preferences"
-            >
-              <button
-                type="button"
-                aria-pressed={soundEnabled}
-                aria-label={`Sound effects: ${soundEnabled ? 'on' : 'off'}`}
-                onClick={toggleSound}
-                className="pixel-toggle"
+      <header className="sticky top-2 z-40 px-4 pt-2 sm:px-6">
+        <div className="pixel-box mx-auto max-w-6xl px-3 py-1.5 sm:px-4">
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
+            {/* Left: 24x24 Sprite + Handle + Availability Pill */}
+            <div className="flex items-center gap-2 min-w-0">
+              <a
+                href="#home"
+                onClick={(e) => handleNavClick(e, 'home')}
+                onMouseEnter={() => playBlip('hover')}
+                className="flex items-center gap-2 shrink-0"
+                aria-label={`${PROFILE.name} — Home`}
               >
-                SFX
-              </button>
-              <button
-                type="button"
-                aria-pressed={crtEnabled}
-                aria-label={`CRT scanline overlay: ${crtEnabled ? 'on' : 'off'}`}
-                onClick={toggleCrt}
-                className="pixel-toggle"
-              >
-                CRT
-              </button>
-              <button
-                type="button"
-                data-active={theme !== 'blueprint' ? 'true' : 'false'}
-                onClick={cycleTheme}
-                aria-label={`Color palette: ${THEME_LABELS[theme]}. Click to switch to ${THEME_LABELS[nextTheme]}.`}
-                className="pixel-toggle"
-              >
-                PAL: {THEME_LABELS[theme]}
-              </button>
+                <PixelCharacterSprite className="pixel-art-tinted h-6 w-6" />
+              </a>
+              <div className="flex flex-col items-start gap-0.5 min-w-0">
+                <span className="font-pixel text-pixel-xs sm:text-pixel-sm text-dmg-ink leading-none truncate">
+                  {PROFILE.handle}
+                </span>
+                <span className="inline-block bg-dmg-accent px-1.5 py-0.5 font-pixel-body text-xs font-bold tracking-wide text-dmg-btn-primary-ink leading-none uppercase">
+                  {PROFILE.statusBadge}
+                </span>
+              </div>
             </div>
 
-            {/* Mobile / Tablet Nav Drawer Button */}
-            <button
-              type="button"
-              aria-expanded={mobileMenuOpen}
-              aria-controls="mobile-nav-drawer"
-              aria-label={
-                mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'
-              }
-              onClick={() => {
-                playBlip('click');
-                setMobileMenuOpen((prev) => !prev);
-              }}
-              className="pixel-btn xl:hidden px-2.5"
-            >
-              <PixelMenuIcon open={mobileMenuOpen} />
-            </button>
-          </div>
-        </div>
-
-        {/* Responsive Navigation Drawer */}
-        {mobileMenuOpen && (
-          <div
-            id="mobile-nav-drawer"
-            className="mt-3 border-t-2 border-dmg-ink pt-3 xl:hidden"
-          >
+            {/* Center: Semantic Primary Navigation (expanded at xl to avoid crowding) */}
             <nav
-              aria-label="Mobile navigation"
-              className="grid grid-cols-2 sm:grid-cols-3 gap-2"
+              aria-label="Primary navigation"
+              className="hidden xl:flex items-center gap-4"
             >
               {NAV_ITEMS.map((item) => {
                 const isActive = activeSection === item.id;
@@ -191,54 +181,164 @@ export function Navbar({
                     href={item.href}
                     aria-current={isActive ? 'location' : undefined}
                     onClick={(e) => handleNavClick(e, item.id)}
-                    className={`min-h-[44px] flex items-center justify-center border-2 border-dmg-ink px-3 font-pixel-body text-body-sm font-bold ${
+                    onMouseEnter={() => playBlip('hover')}
+                    className={`relative py-2 font-pixel-body text-body-sm font-bold transition-colors ${
                       isActive
-                        ? 'bg-dmg-accent text-dmg-btn-primary-ink'
-                        : 'bg-dmg-surface text-dmg-ink hover:bg-dmg-surface-hover'
+                        ? 'text-dmg-ink'
+                        : 'text-dmg-ink-secondary hover:text-dmg-ink'
                     }`}
                   >
                     {item.label}
+                    {isActive && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-x-0 bottom-1 h-[2px] bg-dmg-ink"
+                      />
+                    )}
                   </a>
                 );
               })}
             </nav>
 
-            <div
-              className="mt-2.5 grid grid-cols-3 gap-2 sm:hidden border-t-2 border-dmg-ink/30 pt-2.5"
-              role="group"
-              aria-label="Mobile retro preferences"
-            >
+            {/* Right: Resume CTA + Compact Horizontal SFX / CRT / PAL Row */}
+            <div className="flex items-center gap-2">
               <button
                 type="button"
-                aria-pressed={soundEnabled}
-                aria-label={`Sound effects: ${soundEnabled ? 'on' : 'off'}`}
-                onClick={toggleSound}
-                className="pixel-toggle justify-center border-dmg-ink"
+                onClick={() => {
+                  playBlip('click');
+                  if (mobileMenuOpen) closeDrawer(false);
+                  onOpenResume();
+                }}
+                onMouseEnter={() => playBlip('hover')}
+                className="pixel-btn text-pixel-xs sm:text-pixel-sm px-3"
               >
-                SFX
+                <span>Resume</span>
+                <PixelDownloadIcon />
               </button>
-              <button
-                type="button"
-                aria-pressed={crtEnabled}
-                aria-label={`CRT scanline overlay: ${crtEnabled ? 'on' : 'off'}`}
-                onClick={toggleCrt}
-                className="pixel-toggle justify-center border-dmg-ink"
+
+              <div
+                className="hidden sm:flex items-center gap-1 border-l-2 border-dmg-ink/30 pl-2"
+                role="group"
+                aria-label="Audio, display, and color palette preferences"
               >
-                CRT
-              </button>
+                <button
+                  type="button"
+                  aria-pressed={soundEnabled}
+                  aria-label={`Sound effects: ${soundEnabled ? 'on' : 'off'}`}
+                  onClick={toggleSound}
+                  className="pixel-toggle"
+                >
+                  SFX
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={crtEnabled}
+                  aria-label={`CRT scanline overlay: ${crtEnabled ? 'on' : 'off'}`}
+                  onClick={toggleCrt}
+                  className="pixel-toggle"
+                >
+                  CRT
+                </button>
+                <button
+                  type="button"
+                  data-active={theme !== 'blueprint' ? 'true' : 'false'}
+                  onClick={cycleTheme}
+                  aria-label={`Color palette: ${THEME_LABELS[theme]}. Click to switch to ${THEME_LABELS[nextTheme]}.`}
+                  className="pixel-toggle"
+                >
+                  PAL: {THEME_LABELS[theme]}
+                </button>
+              </div>
+
+              {/* Mobile / Tablet Nav Drawer Button */}
               <button
+                ref={menuButtonRef}
                 type="button"
-                data-active={theme !== 'blueprint' ? 'true' : 'false'}
-                onClick={cycleTheme}
-                aria-label={`Color palette: ${THEME_LABELS[theme]}. Click to switch to ${THEME_LABELS[nextTheme]}.`}
-                className="pixel-toggle justify-center border-dmg-ink"
+                aria-expanded={mobileMenuOpen && !drawerClosing}
+                aria-controls="mobile-nav-drawer"
+                aria-label={
+                  mobileMenuOpen && !drawerClosing
+                    ? 'Close navigation menu'
+                    : 'Open navigation menu'
+                }
+                onClick={toggleDrawer}
+                className="pixel-btn xl:hidden px-2.5"
               >
-                PAL: {THEME_LABELS[theme]}
+                <PixelMenuIcon open={mobileMenuOpen && !drawerClosing} />
               </button>
             </div>
           </div>
+        </div>
+
+        {/* Out-of-flow Overlay Drawer (zero layout shift on <main>) */}
+        {mobileMenuOpen && (
+          <div
+            id="mobile-nav-drawer"
+            data-closing={drawerClosing ? '' : undefined}
+            className="nav-overlay-drawer xl:hidden"
+          >
+            <div className="pixel-box mx-auto max-w-6xl p-3 sm:p-4">
+              <nav
+                aria-label="Mobile navigation"
+                className="grid grid-cols-2 sm:grid-cols-3 gap-2"
+              >
+                {NAV_ITEMS.map((item) => {
+                  const isActive = activeSection === item.id;
+                  return (
+                    <a
+                      key={item.id}
+                      href={item.href}
+                      aria-current={isActive ? 'location' : undefined}
+                      onClick={(e) => handleNavClick(e, item.id)}
+                      className={`min-h-[44px] flex items-center justify-center border-2 border-dmg-ink px-3 font-pixel-body text-body-sm font-bold transition-colors ${
+                        isActive
+                          ? 'bg-dmg-accent text-dmg-btn-primary-ink'
+                          : 'bg-dmg-surface text-dmg-ink hover:bg-dmg-surface-hover'
+                      }`}
+                    >
+                      {item.label}
+                    </a>
+                  );
+                })}
+              </nav>
+
+              <div
+                className="mt-2.5 grid grid-cols-3 gap-2 sm:hidden border-t-2 border-dmg-ink/30 pt-2.5"
+                role="group"
+                aria-label="Mobile retro preferences"
+              >
+                <button
+                  type="button"
+                  aria-pressed={soundEnabled}
+                  aria-label={`Sound effects: ${soundEnabled ? 'on' : 'off'}`}
+                  onClick={toggleSound}
+                  className="pixel-toggle justify-center border-dmg-ink"
+                >
+                  SFX
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={crtEnabled}
+                  aria-label={`CRT scanline overlay: ${crtEnabled ? 'on' : 'off'}`}
+                  onClick={toggleCrt}
+                  className="pixel-toggle justify-center border-dmg-ink"
+                >
+                  CRT
+                </button>
+                <button
+                  type="button"
+                  data-active={theme !== 'blueprint' ? 'true' : 'false'}
+                  onClick={cycleTheme}
+                  aria-label={`Color palette: ${THEME_LABELS[theme]}. Click to switch to ${THEME_LABELS[nextTheme]}.`}
+                  className="pixel-toggle justify-center border-dmg-ink"
+                >
+                  PAL: {THEME_LABELS[theme]}
+                </button>
+              </div>
+            </div>
+          </div>
         )}
-      </div>
-    </header>
+      </header>
+    </>
   );
 }
