@@ -26,7 +26,9 @@ export function HeroSection({ onExploreProjects }: HeroSectionProps) {
                 alt={PROFILE.avatarAlt}
                 width={240}
                 height={240}
-                className="pixel-idle-bob pixel-art-tinted h-full w-full object-cover"
+                className={`pixel-idle-bob h-full w-full object-cover ${
+                  PROFILE.avatarIsPhoto ? 'pixel-photo' : 'pixel-art-tinted'
+                }`}
               />
             </div>
           </div>

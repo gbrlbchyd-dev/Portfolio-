@@ -133,6 +133,11 @@ canvas,
   filter: var(--art-filter, none);
 }
 
+.pixel-photo {
+  image-rendering: auto;
+  filter: none;
+}
+
 .pixel-svg {
   shape-rendering: crispEdges;
 }
