@@ -53,6 +53,8 @@ export interface Project {
   metrics: ProjectMetric[];
   architectureHighlights: string[];
   codeUrl: string;
+  liveUrl?: string;
+  thumbnailIsPhoto?: boolean;
 }
 
 export interface QuestEntry {
@@ -126,4 +128,5 @@ export interface DeveloperProfile {
   bio: string;
   avatarSrc: string;
   avatarAlt: string;
+  avatarIsPhoto?: boolean;
 }

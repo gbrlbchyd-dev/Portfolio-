@@ -11,6 +11,7 @@ import {
 import { useRetro } from '../context/RetroContext';
 import type { Project } from '../types/portfolio';
 import { copyTextToClipboard } from '../utils/clipboard';
+import { PixelExternalIcon } from './PixelArtwork';
 
 export type ModalState =
   | { kind: 'closed' }
@@ -406,13 +407,31 @@ export function ProjectDemoModal({ modal, onClose }: ProjectDemoModalProps) {
               >
                 Open Repo
               </a>
+              {modal.project.liveUrl &&
+                /^https?:\/\//i.test(modal.project.liveUrl) && (
+                  <a
+                    href={modal.project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => playBlip('click')}
+                    className="pixel-btn pixel-btn--primary"
+                  >
+                    <span>Live Site</span>
+                    <PixelExternalIcon />
+                  </a>
+                )}
               <button
                 type="button"
                 onClick={() => {
                   playBlip('click');
                   onClose();
                 }}
-                className="pixel-btn pixel-btn--primary"
+                className={`pixel-btn ${
+                  modal.project.liveUrl &&
+                  /^https?:\/\//i.test(modal.project.liveUrl)
+                    ? ''
+                    : 'pixel-btn--primary'
+                }`}
               >
                 Close
               </button>
