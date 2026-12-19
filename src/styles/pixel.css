@@ -311,15 +311,6 @@ dialog.pixel-dialog[open]:where(:not([data-closing]))::backdrop {
   }
 }
 
-@keyframes blueprint-avatar-settle {
-  from {
-    transform: translate3d(0, 8px, 0) scale(0.985);
-  }
-  to {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-}
-
 @keyframes blueprint-scroll-reveal {
   from {
     opacity: 0;
@@ -346,12 +337,8 @@ dialog.pixel-dialog[open]:where(:not([data-closing]))::backdrop {
   }
 }
 
-/* Hero portrait stays opacity: 1 immediately to protect LCP */
+/* Hero portrait stays static at opacity: 1 immediately to protect LCP */
 @media (prefers-reduced-motion: no-preference) {
-  .hero-avatar-settle {
-    animation: blueprint-avatar-settle var(--dur-enter) var(--ease-smooth) both;
-  }
-
   .hero-enter {
     animation: blueprint-hero-in var(--dur-enter) var(--ease-smooth) both;
     animation-delay: calc(var(--stagger-index, 0) * var(--dur-stagger));
@@ -740,21 +727,6 @@ textarea:focus-visible {
   opacity: 0.85;
 }
 
-/* Portrait idle animation using discrete 8-bit steps(4) */
-@keyframes pixel-idle-bob {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-4px);
-  }
-}
-
-.pixel-idle-bob {
-  animation: pixel-idle-bob 1.8s steps(4, end) infinite;
-}
-
 /* ==========================================================================
    CRT Scanline Overlay (strictly guarded by prefers-reduced-motion)
    ========================================================================== */
@@ -790,11 +762,6 @@ textarea:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .pixel-idle-bob {
-    animation: none !important;
-    transform: none !important;
   }
 
   .pixel-btn,

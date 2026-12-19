@@ -63,7 +63,7 @@ export const PROFILE: DeveloperProfile = {
   bio: "A Fourth-Year student who pursue Bachelor's degree in Information Systems specialized in System & Network Security. A hungry-learner and adaptable to fast-paced changes in technological landscape, utilizing my technical skills to cater software solutions to solve real-world problems. With a skills in UI/UX Designing, Software & Web Development, and Cybersecurity",
   avatarSrc: '/assets/hero-avatar.png',
   avatarAlt:
-    'Pixel-art portrait of Gabriel Bichayda wearing glasses, headphones, and a hoodie',
+    'Retro pixel-art portrait of Gabriel Bichayda smiling in a collared shirt, tie, and graduation stole',
 };
 
 export const SOCIAL_LINKS: SocialLinks = {

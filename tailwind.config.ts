@@ -42,15 +42,6 @@ const config: Config = {
         'pixel-sm': '2px 2px 0px var(--shadow-ink, #0E1F2E)',
         'pixel-active': '2px 2px 0px var(--shadow-ink, #0E1F2E)',
       },
-      animation: {
-        'pixel-idle': 'pixel-idle-bob 1.8s steps(4, end) infinite',
-      },
-      keyframes: {
-        'pixel-idle-bob': {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-4px)' },
-        },
-      },
     },
   },
   plugins: [],
