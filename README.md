@@ -43,3 +43,32 @@ npm run build
 npx vercel
 npx vercel --prod
 ```
+
+## Deploying to Cloudflare
+
+This portfolio works out of the box on both **Cloudflare Workers (Static Assets)** (via `wrangler.jsonc`) and **Cloudflare Pages**, with `public/_headers` automatically applying cache and security headers inside `dist/`.
+
+### Option A — Cloudflare Workers Static Assets (Recommended by Cloudflare)
+1. Push this repository to `https://github.com/gbrlbchyd-dev/Portfolio-`.
+2. Open the [Cloudflare Dashboard](https://dash.cloudflare.com/) → **Workers & Pages** → **Create** → **Import a repository**.
+3. Select `gbrlbchyd-dev/Portfolio-` and confirm:
+   - **Build command:** `npm run build`
+   - **Deploy command:** `npx wrangler deploy` (reads `wrangler.jsonc` with `assets.directory = "./dist"`)
+4. Deploy — or run directly from your terminal:
+   ```bash
+   npm install
+   npm run deploy:cf
+   ```
+
+### Option B — Cloudflare Pages
+1. Open **Workers & Pages** → **Create** → **Pages** → **Connect to Git** and select `gbrlbchyd-dev/Portfolio-`.
+2. Set build options:
+   - **Framework preset:** `Vite` (or `None`)
+   - **Build command:** `npm run build`
+   - **Build output directory:** `dist`
+   - **Environment variable (optional):** `NODE_VERSION` = `20` (or `22`)
+3. Save and Deploy — or upload directly via CLI:
+   ```bash
+   npm install
+   npm run deploy:cf-pages
+   ```

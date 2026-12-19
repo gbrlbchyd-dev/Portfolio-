@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "deploy:cf": "npm run build && npx wrangler deploy",
+    "deploy:cf-pages": "npm run build && npx wrangler pages deploy dist --project-name=gabriel-bichayda-portfolio"
   },
   "dependencies": {
     "react": "^18.3.1",
