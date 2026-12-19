@@ -34,8 +34,8 @@ export function HeroSection({ onExploreProjects }: HeroSectionProps) {
       className="mx-auto max-w-5xl px-4 pt-10 pb-12 sm:px-6 sm:pt-14 sm:pb-16"
     >
       <div className="grid grid-cols-1 md:grid-cols-[240px_1fr] gap-8 lg:gap-10 items-center">
-        {/* Left Column: Stepped Portrait Frame + Location Badge (stays opacity: 1 for LCP) */}
-        <div className="hero-avatar-settle relative mx-auto w-[220px] sm:w-[240px] pb-3">
+        {/* Left Column: Stepped Portrait Frame + Location Badge (static, stays opacity: 1 for LCP) */}
+        <div className="relative mx-auto w-[220px] sm:w-[240px] pb-3">
           <div className="pixel-box p-1.5">
             <div className="aspect-square w-full overflow-hidden border-2 border-dmg-ink bg-dmg-muted">
               <img
@@ -45,7 +45,7 @@ export function HeroSection({ onExploreProjects }: HeroSectionProps) {
                 height={240}
                 decoding="sync"
                 {...({ fetchpriority: 'high' } as Record<string, string>)}
-                className={`pixel-idle-bob h-full w-full object-cover ${
+                className={`h-full w-full object-cover ${
                   PROFILE.avatarIsPhoto ? 'pixel-photo' : 'pixel-art-tinted'
                 }`}
               />
