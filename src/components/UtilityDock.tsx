@@ -30,16 +30,27 @@ export function UtilityDock() {
   return (
     <section
       id="about"
-      aria-label="Capabilities, toolkit, and contact information"
-      className="mx-auto max-w-6xl px-4 pt-4 pb-10 sm:px-6"
+      aria-labelledby="about-heading"
+      className="cv-section mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16"
     >
+      {/* Section Header + 2px Horizontal Divider */}
+      <div className="mb-6 flex items-center gap-4">
+        <h2
+          id="about-heading"
+          className="font-pixel text-pixel-base sm:text-pixel-lg text-dmg-ink whitespace-nowrap"
+        >
+          04 / CAPABILITIES &amp; CONTACT
+        </h2>
+        <div className="h-[2px] flex-1 bg-dmg-ink" aria-hidden="true" />
+      </div>
+
       <div className="pixel-box p-5 sm:p-6">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
           {/* Column 1: CAPABILITIES */}
           <div>
-            <h2 className="font-pixel text-pixel-sm text-dmg-ink uppercase tracking-wide">
+            <h3 className="font-pixel text-pixel-sm text-dmg-ink uppercase tracking-wide">
               CAPABILITIES
-            </h2>
+            </h3>
             <dl className="mt-3.5 space-y-3">
               {CAPABILITY_TIERS.map((group) => (
                 <div
@@ -59,9 +70,9 @@ export function UtilityDock() {
 
           {/* Column 2: TOOLKIT */}
           <div className="border-t-2 border-dmg-ink/25 pt-5 lg:border-t-0 lg:border-l-2 lg:pl-7 lg:pt-0">
-            <h2 className="font-pixel text-pixel-sm text-dmg-ink uppercase tracking-wide">
+            <h3 className="font-pixel text-pixel-sm text-dmg-ink uppercase tracking-wide">
               TOOLKIT
-            </h2>
+            </h3>
             <ul
               className="mt-3.5 flex flex-wrap gap-2"
               aria-label="Core technologies and tools"
@@ -79,9 +90,9 @@ export function UtilityDock() {
             id="contact"
             className="border-t-2 border-dmg-ink/25 pt-5 lg:border-t-0 lg:border-l-2 lg:pl-7 lg:pt-0"
           >
-            <h2 className="font-pixel text-pixel-sm text-dmg-ink uppercase tracking-wide">
+            <h3 className="font-pixel text-pixel-sm text-dmg-ink uppercase tracking-wide">
               CONTACT
-            </h2>
+            </h3>
 
             <p className="mt-3 font-pixel-body text-sm font-bold text-dmg-ink break-all">
               {SOCIAL_LINKS.email}

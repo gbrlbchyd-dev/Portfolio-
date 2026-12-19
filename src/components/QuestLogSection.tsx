@@ -6,7 +6,7 @@ export function QuestLogSection() {
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      className="mx-auto max-w-6xl px-4 py-8 sm:px-6"
+      className="cv-section mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16"
     >
       {/* Section Header + 2px Horizontal Divider */}
       <div className="mb-6 flex items-center gap-4">
@@ -54,14 +54,14 @@ export function QuestLogSection() {
                 </span>
               </div>
 
-              <h3 className="mt-3 font-pixel text-pixel-base text-dmg-ink">
+              <h3 className="mt-3 font-pixel text-pixel-base text-dmg-ink heading-balance">
                 {entry.role}{' '}
                 <span className="text-dmg-ink-secondary">
                   @ {entry.organization}
                 </span>
               </h3>
 
-              <p className="mt-2 font-pixel-body text-body-sm text-dmg-ink-secondary">
+              <p className="mt-2 prose-pretty font-pixel-body text-body-sm text-dmg-ink-secondary">
                 {entry.summary}
               </p>
 
@@ -107,7 +107,7 @@ export function QuestLogSection() {
                 )}
               </div>
 
-              <h4 className="mt-3 font-pixel text-pixel-base text-dmg-ink">
+              <h4 className="mt-3 font-pixel text-pixel-base text-dmg-ink heading-balance">
                 {edu.school}
               </h4>
 

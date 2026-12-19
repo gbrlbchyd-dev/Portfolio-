@@ -1,11 +1,28 @@
-import { LINKEDIN_PROFILE, PROFILE } from '../data/projects';
+import { LINKEDIN_PROFILE, PROFILE, SOCIAL_LINKS } from '../data/projects';
 import { useRetro } from '../context/RetroContext';
-import { LinkedInProfileCard } from './LinkedInProfileCard';
-import { PixelExternalIcon } from './PixelArtwork';
+import { PixelExternalIcon, PixelGitHubIcon } from './PixelArtwork';
 
 interface HeroSectionProps {
   onExploreProjects: () => void;
 }
+
+const QUICK_FACTS = [
+  {
+    label: 'DEGREE TRACK',
+    value: 'BS Information Systems',
+    detail: 'System & Network Security',
+  },
+  {
+    label: 'FOCUS AREAS',
+    value: 'UI/UX · Full-Stack',
+    detail: 'React, TypeScript & Security',
+  },
+  {
+    label: 'AVAILABILITY',
+    value: 'Open to Roles',
+    detail: 'Internships & Junior SWE',
+  },
+] as const;
 
 export function HeroSection({ onExploreProjects }: HeroSectionProps) {
   const { playBlip } = useRetro();
@@ -14,9 +31,9 @@ export function HeroSection({ onExploreProjects }: HeroSectionProps) {
     <section
       id="home"
       aria-labelledby="hero-heading"
-      className="mx-auto max-w-5xl px-4 pt-8 pb-8 sm:px-6 sm:pt-12 sm:pb-10"
+      className="mx-auto max-w-5xl px-4 pt-10 pb-12 sm:px-6 sm:pt-14 sm:pb-16"
     >
-      <div className="grid grid-cols-1 md:grid-cols-[240px_1fr] gap-8 items-center">
+      <div className="grid grid-cols-1 md:grid-cols-[240px_1fr] gap-8 lg:gap-10 items-center">
         {/* Left Column: Stepped Portrait Frame + Location Badge */}
         <div className="relative mx-auto w-[220px] sm:w-[240px] pb-3">
           <div className="pixel-box p-1.5">
@@ -26,6 +43,8 @@ export function HeroSection({ onExploreProjects }: HeroSectionProps) {
                 alt={PROFILE.avatarAlt}
                 width={240}
                 height={240}
+                decoding="sync"
+                {...({ fetchpriority: 'high' } as Record<string, string>)}
                 className={`pixel-idle-bob h-full w-full object-cover ${
                   PROFILE.avatarIsPhoto ? 'pixel-photo' : 'pixel-art-tinted'
                 }`}
@@ -38,11 +57,17 @@ export function HeroSection({ onExploreProjects }: HeroSectionProps) {
           </span>
         </div>
 
-        {/* Right Column: Identity, Role, Bio, Distinct Dual CTAs */}
+        {/* Right Column: Eyebrow, Fluid H1, Role, Readable Bio, Action Row */}
         <div className="text-center md:text-left">
+          <p className="inline-flex items-center gap-2 border-2 border-dmg-ink bg-dmg-input px-2.5 py-1 font-pixel-body text-xs font-bold uppercase tracking-wide text-dmg-ink">
+            <span>{PROFILE.statusBadge}</span>
+            <span aria-hidden="true">·</span>
+            <span>{PROFILE.location}</span>
+          </p>
+
           <h1
             id="hero-heading"
-            className="font-pixel text-[28px] sm:text-pixel-xl text-dmg-ink uppercase tracking-wide leading-[1.1]"
+            className="mt-3 font-pixel text-pixel-xl text-dmg-ink uppercase tracking-wide leading-[1.1] heading-balance"
           >
             {PROFILE.name}
           </h1>
@@ -51,11 +76,11 @@ export function HeroSection({ onExploreProjects }: HeroSectionProps) {
             {PROFILE.title}
           </p>
 
-          <p className="mt-4 max-w-2xl font-pixel-body text-body-sm sm:text-body-base text-dmg-ink-secondary leading-[1.55] mx-auto md:mx-0">
+          <p className="mt-4 prose-pretty font-pixel-body text-body-sm sm:text-body-base text-dmg-ink-secondary leading-[1.6] mx-auto md:mx-0">
             {PROFILE.bio}
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center justify-center md:justify-start gap-4">
+          <div className="mt-6 flex flex-wrap items-center justify-center md:justify-start gap-3">
             <button
               type="button"
               onClick={() => {
@@ -80,11 +105,42 @@ export function HeroSection({ onExploreProjects }: HeroSectionProps) {
               <span>LinkedIn</span>
               <PixelExternalIcon />
             </a>
+
+            <a
+              href={SOCIAL_LINKS.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => playBlip('click')}
+              onMouseEnter={() => playBlip('hover')}
+              className="pixel-btn"
+            >
+              <PixelGitHubIcon />
+              <span>GitHub</span>
+              <PixelExternalIcon />
+            </a>
           </div>
         </div>
       </div>
 
-      <LinkedInProfileCard />
+      {/* Quick-Facts Strip */}
+      <dl
+        aria-label="Quick profile facts"
+        className="pixel-box mt-8 sm:mt-10 grid grid-cols-1 sm:grid-cols-3 divide-y-2 sm:divide-y-0 sm:divide-x-2 divide-dmg-ink/25"
+      >
+        {QUICK_FACTS.map((fact) => (
+          <div key={fact.label} className="p-4 text-center sm:text-left">
+            <dt className="font-pixel text-pixel-xs text-dmg-ink-secondary uppercase tracking-wide">
+              {fact.label}
+            </dt>
+            <dd className="mt-1 font-pixel-body text-body-base font-bold text-dmg-ink">
+              {fact.value}
+            </dd>
+            <dd className="mt-0.5 font-pixel-body text-sm text-dmg-ink-secondary">
+              {fact.detail}
+            </dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }

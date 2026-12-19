@@ -1,9 +1,27 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth" data-theme="blueprint">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#E4EDF4" />
+    <script>
+      (function () {
+        var colors = {
+          blueprint: '#E4EDF4',
+          pocket: '#D3D7D4',
+          navy: '#0D1924',
+          amber: '#141210',
+        };
+        try {
+          var saved = window.localStorage.getItem('dmg-portfolio:theme');
+          if (saved && colors[saved]) {
+            document.documentElement.dataset.theme = saved;
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', colors[saved]);
+          }
+        } catch (e) {}
+      })();
+    </script>
     <title>Gabriel Bichayda — Aspiring Software Engineer</title>
     <meta
       name="description"
@@ -32,14 +50,57 @@
       type="image/svg+xml"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23E4EDF4'/%3E%3Crect x='2' y='1' width='12' height='14' fill='%230E1F2E'/%3E%3Crect x='3' y='2' width='10' height='12' fill='%23F4F8FB'/%3E%3Crect x='4' y='3' width='8' height='6' fill='%23A8C0D4'/%3E%3Crect x='5' y='11' width='2' height='2' fill='%231D5FD1'/%3E%3Crect x='9' y='11' width='2' height='1' fill='%230E1F2E'/%3E%3C/svg%3E"
     />
+    <!-- Critical LCP image preload (single asset only) -->
+    <link
+      rel="preload"
+      href="/assets/hero-avatar.png"
+      as="image"
+      fetchpriority="high"
+    />
+    <!-- Critical self-hosted pixel fonts (always crossorigin, no fetchpriority needed) -->
+    <link
+      rel="preload"
+      href="/fonts/dmg-pixel-display.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/dmg-pixel-body.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <!-- Non-render-blocking Google Fonts (2 families only) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&family=Silkscreen:wght@400;700&family=VT323&display=swap"
       rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Silkscreen:wght@400;700&display=swap"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Silkscreen:wght@400;700&display=swap"
+      />
+    </noscript>
   </head>
   <body class="bg-dmg-canvas text-dmg-ink font-pixel-body">
+    <noscript>
+      <main style="max-width:40rem;margin:3rem auto;padding:1.5rem;border:3px solid #0E1F2E;background:#F4F8FB;color:#0E1F2E;font-family:monospace;line-height:1.6;">
+        <h1 style="margin:0 0 0.5rem;font-size:1.5rem;">Gabriel Bichayda</h1>
+        <p style="margin:0 0 1rem;font-weight:700;">Aspiring Software Engineer · Alaminos, Laguna</p>
+        <p style="margin:0 0 1rem;">This interactive portfolio requires JavaScript. You can reach me directly through the links below:</p>
+        <p style="margin:0;">
+          <a href="https://www.linkedin.com/in/gabriel-bichayda-686878452" style="color:#1D5FD1;">LinkedIn</a> ·
+          <a href="https://github.com/gbrlbchyd-dev" style="color:#1D5FD1;">GitHub</a> ·
+          <a href="mailto:gbrlbchyd.dev@gmail.com" style="color:#1D5FD1;">gbrlbchyd.dev@gmail.com</a>
+        </p>
+      </main>
+    </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

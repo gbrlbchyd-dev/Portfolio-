@@ -3,6 +3,7 @@ import { CERTIFICATIONS, CREDENTIAL_FILTERS } from '../data/projects';
 import { useRetro } from '../context/RetroContext';
 import type { CredentialFilter } from '../types/portfolio';
 import { copyTextToClipboard } from '../utils/clipboard';
+import { LinkedInProfileCard } from './LinkedInProfileCard';
 import { PixelCopyIcon, PixelExternalIcon } from './PixelArtwork';
 
 export function CertificationsSection() {
@@ -29,18 +30,21 @@ export function CertificationsSection() {
     <section
       id="certifications"
       aria-labelledby="certifications-heading"
-      className="mx-auto max-w-6xl px-4 py-8 sm:px-6"
+      className="cv-section mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16"
     >
       {/* Section Header + 2px Horizontal Divider */}
-      <div className="mb-5 flex items-center gap-4">
+      <div className="mb-6 flex items-center gap-4">
         <h2
           id="certifications-heading"
           className="font-pixel text-pixel-base sm:text-pixel-lg text-dmg-ink whitespace-nowrap"
         >
-          03 / CERTIFICATIONS &amp; TRAINING
+          03 / CERTIFICATIONS &amp; LINKEDIN
         </h2>
         <div className="h-[2px] flex-1 bg-dmg-ink" aria-hidden="true" />
       </div>
+
+      {/* LinkedIn Profile Summary Card */}
+      <LinkedInProfileCard />
 
       {/* Filter Bar */}
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
@@ -111,7 +115,7 @@ export function CertificationsSection() {
                   </span>
                 </div>
 
-                <h3 className="mt-3 font-pixel text-pixel-sm sm:text-pixel-base text-dmg-ink">
+                <h3 className="mt-3 font-pixel text-pixel-sm sm:text-pixel-base text-dmg-ink heading-balance">
                   {entry.title}
                 </h3>
 
