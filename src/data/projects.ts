@@ -57,10 +57,10 @@ export const CREDENTIAL_FILTERS: { id: CredentialFilter; label: string }[] = [
 export const PROFILE: DeveloperProfile = {
   name: 'GABRIEL BICHAYDA',
   handle: 'GABRIEL BICHAYDA',
-  title: 'Full-Stack Engineer & UI Specialist',
+  title: 'Aspiring Software Engineer',
   statusBadge: 'Open to work',
-  location: 'Manila, Philippines',
-  bio: 'I build fast, accessible web apps and maintainable component systems with React, TypeScript, and Node.js. Currently focused on clean frontend architecture, keyboard-first UX, and pragmatic backend APIs.',
+  location: 'Alaminos, Laguna',
+  bio: 'A Fourth-Year student who pursue Bachelor's degree in Information Systems specialized in System & Network Security. A hungry-learner and adaptable to fast-paced changes in technological landscape, utilizing my technical skills to cater software solutions to solve real-world problems',
   avatarSrc: '/assets/hero-avatar.png',
   avatarAlt:
     'Pixel-art portrait of Gabriel Bichayda wearing glasses, headphones, and a hoodie',
