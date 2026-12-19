@@ -60,7 +60,7 @@ export const PROFILE: DeveloperProfile = {
   title: 'Aspiring Software Engineer',
   statusBadge: 'Open to work',
   location: 'Alaminos, Laguna',
-  bio: 'A Fourth-Year student who pursue Bachelor's degree in Information Systems specialized in System & Network Security. A hungry-learner and adaptable to fast-paced changes in technological landscape, utilizing my technical skills to cater software solutions to solve real-world problems',
+  bio: "A Fourth-Year student who pursue Bachelor's degree in Information Systems specialized in System & Network Security. A hungry-learner and adaptable to fast-paced changes in technological landscape, utilizing my technical skills to cater software solutions to solve real-world problems.",
   avatarSrc: '/assets/hero-avatar.png',
   avatarAlt:
     'Pixel-art portrait of Gabriel Bichayda wearing glasses, headphones, and a hoodie',
@@ -76,8 +76,8 @@ export const SOCIAL_LINKS: SocialLinks = {
 
 export const LINKEDIN_PROFILE: LinkedInProfile = {
   displayName: 'Gabriel Bichayda',
-  headline: 'Full-Stack Engineer · React, TypeScript, Node.js & Accessibility',
-  location: 'Manila, Philippines',
+  headline: 'Aspiring Software Engineer · Information Systems (System & Network Security)',
+  location: 'Alaminos, Laguna',
   education: 'Replace with your school & degree from LinkedIn',
   handle: 'in/gabriel-bichayda-686878452',
   url: SOCIAL_LINKS.linkedinUrl,
