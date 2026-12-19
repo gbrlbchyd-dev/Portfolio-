@@ -1,6 +1,12 @@
-import { LINKEDIN_PROFILE, PROFILE, SOCIAL_LINKS } from '../data/projects';
+import {
+  LINKEDIN_PROFILE,
+  PROFILE,
+  SOCIAL_LINKS,
+  TECH_STACK,
+} from '../data/projects';
 import { useRetro } from '../context/RetroContext';
 import { PixelExternalIcon, PixelGitHubIcon } from './PixelArtwork';
+import { TechLogo } from './TechIcons';
 
 interface HeroSectionProps {
   onExploreProjects: () => void;
@@ -155,6 +161,41 @@ export function HeroSection({ onExploreProjects }: HeroSectionProps) {
           </div>
         ))}
       </dl>
+
+      {/* Tech Stack With Brand Icons (placed immediately after personal details) */}
+      <div
+        aria-labelledby="tech-stack-heading"
+        className="hero-enter pixel-box mt-5 p-4 sm:p-5"
+        style={{ '--stagger-index': 6 } as React.CSSProperties}
+      >
+        <div className="mb-3.5 flex items-center gap-3">
+          <h2
+            id="tech-stack-heading"
+            className="font-pixel text-pixel-xs sm:text-pixel-sm text-dmg-ink uppercase tracking-wide whitespace-nowrap"
+          >
+            TECH STACK
+          </h2>
+          <div className="h-[2px] flex-1 bg-dmg-ink/25" aria-hidden="true" />
+        </div>
+
+        <ul
+          className="grid grid-cols-2 sm:grid-cols-4 gap-2.5"
+          aria-label="Core technologies and tools"
+        >
+          {TECH_STACK.map((item) => (
+            <li
+              key={item.name}
+              className="pixel-card-hover flex items-center gap-2.5 border-2 border-dmg-ink bg-dmg-input px-3 py-2.5 font-pixel-body text-sm font-bold text-dmg-ink"
+            >
+              <TechLogo
+                icon={item.icon}
+                className="h-5 w-5 text-dmg-accent"
+              />
+              <span className="truncate">{item.name}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

@@ -5,6 +5,7 @@ import { HeroSection } from './components/HeroSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { QuestLogSection } from './components/QuestLogSection';
 import { CertificationsSection } from './components/CertificationsSection';
+import { AiToolsSection } from './components/AiToolsSection';
 import { UtilityDock } from './components/UtilityDock';
 import { CrtOverlay } from './components/CrtOverlay';
 import { PixelTouchPointer } from './components/PixelTouchPointer';
@@ -27,6 +28,7 @@ function PortfolioShell() {
       'projects',
       'experience',
       'certifications',
+      'ai-tools',
       'about',
       'contact',
     ];
@@ -96,6 +98,7 @@ function PortfolioShell() {
         <ProjectsSection onOpenDemo={handleOpenDemo} />
         <QuestLogSection />
         <CertificationsSection />
+        <AiToolsSection />
         <UtilityDock />
       </main>
 

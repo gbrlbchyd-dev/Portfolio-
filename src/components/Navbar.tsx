@@ -145,10 +145,10 @@ export function Navbar({
       )}
 
       <header className="sticky top-2 z-40 px-4 pt-2 sm:px-6">
-        <div className="pixel-box mx-auto max-w-6xl px-3 py-1.5 sm:px-4">
-          <div className="flex flex-wrap items-center justify-between gap-2.5">
+        <div className="pixel-box mx-auto max-w-6xl px-2.5 py-1.5 sm:px-3.5">
+          <div className="flex flex-wrap xl:flex-nowrap items-center justify-between gap-2">
             {/* Left: 24x24 Sprite + Handle + Availability Pill */}
-            <div className="flex items-center gap-2 min-w-0">
+            <div className="flex items-center gap-2 min-w-0 shrink-0">
               <a
                 href="#home"
                 onClick={(e) => handleNavClick(e, 'home')}
@@ -159,10 +159,10 @@ export function Navbar({
                 <PixelCharacterSprite className="pixel-art-tinted h-6 w-6" />
               </a>
               <div className="flex flex-col items-start gap-0.5 min-w-0">
-                <span className="font-pixel text-pixel-xs sm:text-pixel-sm text-dmg-ink leading-none truncate">
+                <span className="font-pixel text-pixel-xs sm:text-pixel-sm text-dmg-ink leading-none whitespace-nowrap">
                   {PROFILE.handle}
                 </span>
-                <span className="inline-block bg-dmg-accent px-1.5 py-0.5 font-pixel-body text-xs font-bold tracking-wide text-dmg-btn-primary-ink leading-none uppercase">
+                <span className="inline-block bg-dmg-accent px-1.5 py-0.5 font-pixel-body text-xs font-bold tracking-wide text-dmg-btn-primary-ink leading-none uppercase whitespace-nowrap">
                   {PROFILE.statusBadge}
                 </span>
               </div>
@@ -171,7 +171,7 @@ export function Navbar({
             {/* Center: Semantic Primary Navigation (expanded at xl to avoid crowding) */}
             <nav
               aria-label="Primary navigation"
-              className="hidden xl:flex items-center gap-4"
+              className="hidden xl:flex items-center gap-3 2xl:gap-4"
             >
               {NAV_ITEMS.map((item) => {
                 const isActive = activeSection === item.id;
@@ -182,7 +182,7 @@ export function Navbar({
                     aria-current={isActive ? 'location' : undefined}
                     onClick={(e) => handleNavClick(e, item.id)}
                     onMouseEnter={() => playBlip('hover')}
-                    className={`relative py-2 font-pixel-body text-body-sm font-bold transition-colors ${
+                    className={`relative py-2 font-pixel-body text-sm font-bold whitespace-nowrap transition-colors ${
                       isActive
                         ? 'text-dmg-ink'
                         : 'text-dmg-ink-secondary hover:text-dmg-ink'
@@ -201,7 +201,7 @@ export function Navbar({
             </nav>
 
             {/* Right: Resume CTA + Compact Horizontal SFX / CRT / PAL Row */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => {
