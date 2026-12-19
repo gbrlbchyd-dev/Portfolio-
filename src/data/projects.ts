@@ -68,7 +68,7 @@ export const PROFILE: DeveloperProfile = {
 
 export const SOCIAL_LINKS: SocialLinks = {
   email: 'gbrlbchyd.dev@gmail.com',
-  githubUrl: 'https://github.com/your-github-handle',
+  githubUrl: 'https://github.com/gbrlbchyd-dev',
   linkedinUrl: 'https://www.linkedin.com/in/gabriel-bichayda-686878452',
   timezone: 'PHT (UTC+8)',
   responseNote: 'Replies within 24–48 hrs',
@@ -169,7 +169,7 @@ export const PROJECTS: Project[] = [
       'Four-voice oscillator graph with smooth gain ramps to avoid clicks.',
       'Full keyboard pad control and reduced-motion friendly visuals.',
     ],
-    codeUrl: 'https://github.com/your-github-handle/bitquest-synth',
+    codeUrl: 'https://github.com/gbrlbchyd-dev?tab=repositories',
   },
   {
     id: 'chipshop-cart',
@@ -194,7 +194,7 @@ export const PROJECTS: Project[] = [
       '9-slice stepped pixel borders preserve native focus-visible outlines.',
       'Server-side inventory checks guard against stale checkout quantities.',
     ],
-    codeUrl: 'https://github.com/your-github-handle/chipshop-cart',
+    codeUrl: 'https://github.com/gbrlbchyd-dev?tab=repositories',
   },
   {
     id: 'pixelgrid-engine',
@@ -219,7 +219,7 @@ export const PROJECTS: Project[] = [
       '4-bit neighbor bitmask autotiler resolves edge transitions in O(1) time.',
       'Command-based undo/redo stack serializes compact diff snapshots.',
     ],
-    codeUrl: 'https://github.com/your-github-handle/pixelgrid-engine',
+    codeUrl: 'https://github.com/gbrlbchyd-dev?tab=repositories',
   },
 ];
 
