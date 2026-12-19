@@ -1,0 +1,129 @@
+export type SoundEffectType = 'hover' | 'click' | 'success';
+
+export type HardwareTheme = 'blueprint' | 'pocket' | 'navy' | 'amber';
+
+export type ProjectCategory = 'all' | 'frontend' | 'systems' | 'webgl';
+
+export type CredentialKind = 'certification' | 'training';
+
+export type CredentialFilter = 'all' | CredentialKind;
+
+export type NavSectionId =
+  | 'home'
+  | 'projects'
+  | 'experience'
+  | 'certifications'
+  | 'about'
+  | 'contact';
+
+export interface RetroContextValue {
+  soundEnabled: boolean;
+  crtEnabled: boolean;
+  theme: HardwareTheme;
+  prefersReducedMotion: boolean;
+  toggleSound: () => void;
+  toggleCrt: () => void;
+  cycleTheme: () => void;
+  setTheme: (theme: HardwareTheme) => void;
+  playBlip: (type: SoundEffectType) => void;
+}
+
+export interface NavItem {
+  id: NavSectionId;
+  label: string;
+  href: `#${NavSectionId}`;
+}
+
+export interface ProjectMetric {
+  label: string;
+  value: string;
+}
+
+export interface Project {
+  id: string;
+  number: string;
+  title: string;
+  category: Exclude<ProjectCategory, 'all'>;
+  year: string;
+  description: string;
+  tags: string[];
+  thumbnail: string;
+  thumbnailAlt: string;
+  demoSummary: string;
+  metrics: ProjectMetric[];
+  architectureHighlights: string[];
+  codeUrl: string;
+}
+
+export interface QuestEntry {
+  id: string;
+  period: string;
+  role: string;
+  organization: string;
+  location?: string;
+  summary: string;
+  stack: string[];
+  status: 'CURRENT' | 'PREV';
+}
+
+export interface EducationEntry {
+  id: string;
+  school: string;
+  degree: string;
+  fieldOfStudy?: string;
+  period: string;
+  location?: string;
+  honors?: string;
+  activities?: string;
+  highlights?: string[];
+}
+
+export interface CredentialEntry {
+  id: string;
+  kind: CredentialKind;
+  title: string;
+  issuer: string;
+  issued: string;
+  expires?: string;
+  credentialId?: string;
+  credentialUrl?: string;
+  duration?: string;
+  skills: string[];
+}
+
+export interface CapabilityTier {
+  id: string;
+  tier: 'CORE' | 'PROFICIENT' | 'FAMILIAR';
+  domains: string[];
+}
+
+export interface LinkedInProfile {
+  displayName: string;
+  headline: string;
+  location: string;
+  education?: string;
+  handle: string;
+  url: string;
+  availability: string;
+  about: string;
+  openTo: string[];
+}
+
+export interface SocialLinks {
+  email: string;
+  githubUrl: string;
+  linkedinUrl: string;
+  timezone: string;
+  responseNote: string;
+}
+
+export interface DeveloperProfile {
+  name: string;
+  handle: string;
+  title: string;
+  statusBadge: string;
+  location: string;
+  bio: string;
+  avatarSrc: string;
+  avatarAlt: string;
+}
