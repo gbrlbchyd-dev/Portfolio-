@@ -1,9 +1,5 @@
 import { useState } from 'react';
-import {
-  CAPABILITY_TIERS,
-  EQUIPPED_TECH,
-  SOCIAL_LINKS,
-} from '../data/projects';
+import { CAPABILITY_TIERS, SOCIAL_LINKS } from '../data/projects';
 import { useRetro } from '../context/RetroContext';
 import { copyTextToClipboard } from '../utils/clipboard';
 import {
@@ -39,13 +35,13 @@ export function UtilityDock() {
           id="about-heading"
           className="font-pixel text-pixel-base sm:text-pixel-lg text-dmg-ink whitespace-nowrap"
         >
-          04 / CAPABILITIES &amp; CONTACT
+          05 / CAPABILITIES &amp; CONTACT
         </h2>
         <div className="h-[2px] flex-1 bg-dmg-ink" aria-hidden="true" />
       </div>
 
       <div data-reveal className="reveal-on-scroll pixel-box p-5 sm:p-6">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           {/* Column 1: CAPABILITIES */}
           <div>
             <h3 className="font-pixel text-pixel-sm text-dmg-ink uppercase tracking-wide">
@@ -68,27 +64,10 @@ export function UtilityDock() {
             </dl>
           </div>
 
-          {/* Column 2: TOOLKIT */}
-          <div className="border-t-2 border-dmg-ink/25 pt-5 lg:border-t-0 lg:border-l-2 lg:pl-7 lg:pt-0">
-            <h3 className="font-pixel text-pixel-sm text-dmg-ink uppercase tracking-wide">
-              TOOLKIT
-            </h3>
-            <ul
-              className="mt-3.5 flex flex-wrap gap-2"
-              aria-label="Core technologies and tools"
-            >
-              {EQUIPPED_TECH.map((tech) => (
-                <li key={tech} className="pixel-tag">
-                  {tech}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Column 3: CONTACT (honest email + LinkedIn + GitHub actions) */}
+          {/* Column 2: CONTACT (honest email + LinkedIn + GitHub actions) */}
           <div
             id="contact"
-            className="border-t-2 border-dmg-ink/25 pt-5 lg:border-t-0 lg:border-l-2 lg:pl-7 lg:pt-0"
+            className="border-t-2 border-dmg-ink/25 pt-5 md:border-t-0 md:border-l-2 md:pl-7 md:pt-0"
           >
             <h3 className="font-pixel text-pixel-sm text-dmg-ink uppercase tracking-wide">
               CONTACT

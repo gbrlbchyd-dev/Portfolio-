@@ -1,4 +1,5 @@
 import type {
+  AiToolEntry,
   CapabilityTier,
   CredentialEntry,
   CredentialFilter,
@@ -11,6 +12,7 @@ import type {
   ProjectCategory,
   QuestEntry,
   SocialLinks,
+  TechStackItem,
 } from '../types/portfolio';
 
 export const THEME_ORDER: HardwareTheme[] = [
@@ -141,7 +143,7 @@ export const NAV_ITEMS: NavItem[] = [
   { id: 'projects', label: 'Projects', href: '#projects' },
   { id: 'experience', label: 'Experience', href: '#experience' },
   { id: 'certifications', label: 'Certs', href: '#certifications' },
-  { id: 'about', label: 'About', href: '#about' },
+  { id: 'ai-tools', label: 'AI Tools', href: '#ai-tools' },
   { id: 'contact', label: 'Contact', href: '#contact' },
 ];
 
@@ -292,15 +294,47 @@ export const CAPABILITY_TIERS: CapabilityTier[] = [
   },
 ];
 
-export const EQUIPPED_TECH: string[] = [
-  'TypeScript',
-  'React',
-  'Node.js',
-  'PostgreSQL',
-  'HTML',
-  'CSS',
-  'Git',
-  'Electron.js',
+export const TECH_STACK: TechStackItem[] = [
+  { name: 'TypeScript', icon: 'typescript' },
+  { name: 'React', icon: 'react' },
+  { name: 'Node.js', icon: 'nodejs' },
+  { name: 'PostgreSQL', icon: 'postgresql' },
+  { name: 'HTML', icon: 'html' },
+  { name: 'CSS', icon: 'css' },
+  { name: 'Git', icon: 'git' },
+  { name: 'Electron.js', icon: 'electron' },
+];
+
+export const EQUIPPED_TECH: string[] = TECH_STACK.map((item) => item.name);
+
+export const AI_TOOLS: AiToolEntry[] = [
+  {
+    id: 'chatgpt',
+    name: 'ChatGPT',
+    provider: 'OpenAI',
+    role: 'IDEATION & DEBUG',
+    description:
+      'Used for brainstorming system architecture, tracing tricky edge cases, and drafting clear technical documentation.',
+    workflows: ['Debugging', 'System Design', 'Docs'],
+  },
+  {
+    id: 'claude',
+    name: 'Claude',
+    provider: 'Anthropic',
+    role: 'CODE & REFACTOR',
+    description:
+      'Used for careful code reviews, TypeScript refactoring, accessibility audits, and reasoning through complex UI logic.',
+    workflows: ['Refactoring', 'Code Review', 'TypeScript'],
+  },
+  {
+    id: 'gemini',
+    name: 'Gemini',
+    provider: 'Google',
+    role: 'RESEARCH & UI',
+    description:
+      'Used for fast technical research, exploring UI/UX layout concepts, and validating security and web standards.',
+    workflows: ['Research', 'UI/UX', 'Security Checks'],
+  },
 ];
 
 export function getResumeFilename(): string {
@@ -354,6 +388,10 @@ export function formatResumeText(): string {
     (t) => `- ${t.tier}: ${t.domains.join(', ')}`,
   ).join('\n');
 
+  const aiToolLines = AI_TOOLS.map(
+    (t) => `- ${t.name} (${t.provider}): ${t.role} — ${t.workflows.join(', ')}`,
+  ).join('\n');
+
   return [
     `${PROFILE.name} — ${PROFILE.title}`,
     `${PROFILE.location} | ${SOCIAL_LINKS.email}`,
@@ -381,5 +419,8 @@ export function formatResumeText(): string {
     '',
     'TOOLKIT',
     EQUIPPED_TECH.join(', '),
+    '',
+    'AI TOOLS',
+    aiToolLines,
   ].join('\n');
 }

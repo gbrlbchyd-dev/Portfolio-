@@ -13,8 +13,35 @@ export type NavSectionId =
   | 'projects'
   | 'experience'
   | 'certifications'
+  | 'ai-tools'
   | 'about'
   | 'contact';
+
+export type TechIconId =
+  | 'typescript'
+  | 'react'
+  | 'nodejs'
+  | 'postgresql'
+  | 'html'
+  | 'css'
+  | 'git'
+  | 'electron';
+
+export type AiToolIconId = 'chatgpt' | 'claude' | 'gemini';
+
+export interface TechStackItem {
+  name: string;
+  icon: TechIconId;
+}
+
+export interface AiToolEntry {
+  id: AiToolIconId;
+  name: string;
+  provider: string;
+  role: string;
+  description: string;
+  workflows: string[];
+}
 
 export interface RetroContextValue {
   soundEnabled: boolean;
