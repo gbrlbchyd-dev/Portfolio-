@@ -78,7 +78,7 @@ export const PROFILE: DeveloperProfile = {
   title: 'Aspiring Software Engineer',
   statusBadge: 'Open to work',
   location: 'Alaminos, Laguna',
-  bio: "A Fourth-Year student who pursue Bachelor's degree in Information Systems specialized in System & Network Security. A hungry-learner and adaptable to fast-paced changes in technological landscape, utilizing my technical skills to cater software solutions to solve real-world problems. With a skills in UI/UX Designing, Software & Web Development, and Cybersecurity. Good Luck for finding 3 hidden easter eggs XD! GLHF!",
+  bio: "A Fourth-Year student who pursue Bachelor's degree in Information Systems specialized in System & Network Security. A hungry-learner and adaptable to fast-paced changes in technological landscape, utilizing my technical skills to cater software solutions to solve real-world problems. With a skills in UI/UX Designing, Software & Web Development, and Cybersecurity. Good Luck for finding 3 hidden easter eggs XD GLHF!",
   avatarSrc: '/assets/gabriel-avatar.png',
   avatarAlt:
     'Retro pixel-art portrait of Gabriel Bichayda smiling in a collared shirt, tie, and graduation stole',
