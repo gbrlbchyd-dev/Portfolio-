@@ -671,6 +671,12 @@ textarea:focus-visible {
   border-color: var(--ink-primary);
 }
 
+.pixel-toggle--icon {
+  min-inline-size: 36px;
+  min-block-size: 36px;
+  padding-inline: 0;
+}
+
 /* Category Filter Pills (Fitts's Law: min-block-size 44px) */
 .pixel-filter-pill {
   display: inline-flex;

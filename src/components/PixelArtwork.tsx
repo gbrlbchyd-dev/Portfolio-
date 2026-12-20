@@ -331,3 +331,142 @@ export function PixelCapIcon({ className = '' }: { className?: string }) {
     </svg>
   );
 }
+
+/** Beamed eighth notes (shows a diagonal pixel slash when muted). */
+export function PixelMusicIcon({
+  muted = false,
+  className = '',
+}: {
+  muted?: boolean;
+  className?: string;
+}) {
+  return (
+    <svg
+      width={16}
+      height={16}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      focusable="false"
+      className={`pixel-svg shrink-0 pointer-events-none ${className}`}
+    >
+      {/* Top beam */}
+      <rect x="9" y="3" width="12" height="3" />
+      <rect x="9" y="6" width="12" height="1" />
+      {/* Stems */}
+      <rect x="9" y="6" width="2" height="11" />
+      <rect x="19" y="6" width="2" height="9" />
+      {/* Left notehead */}
+      <rect x="4" y="15" width="7" height="5" />
+      <rect x="5" y="14" width="5" height="7" />
+      {/* Right notehead */}
+      <rect x="14" y="13" width="7" height="5" />
+      <rect x="15" y="12" width="5" height="7" />
+      {/* Crisp muted diagonal slash */}
+      {muted && (
+        <>
+          <rect x="2" y="2" width="2" height="2" />
+          <rect x="4" y="4" width="2" height="2" />
+          <rect x="6" y="6" width="2" height="2" />
+          <rect x="8" y="8" width="2" height="2" />
+          <rect x="10" y="10" width="2" height="2" />
+          <rect x="12" y="12" width="2" height="2" />
+          <rect x="14" y="14" width="2" height="2" />
+          <rect x="16" y="16" width="2" height="2" />
+          <rect x="18" y="18" width="2" height="2" />
+          <rect x="20" y="20" width="2" height="2" />
+        </>
+      )}
+    </svg>
+  );
+}
+
+/** Retro speaker cone (waves when active, crisp X when muted). */
+export function PixelSpeakerIcon({
+  muted = false,
+  className = '',
+}: {
+  muted?: boolean;
+  className?: string;
+}) {
+  return (
+    <svg
+      width={16}
+      height={16}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      focusable="false"
+      className={`pixel-svg shrink-0 pointer-events-none ${className}`}
+    >
+      {/* Speaker body & cone */}
+      <rect x="2" y="9" width="4" height="6" />
+      <rect x="6" y="7" width="2" height="10" />
+      <rect x="8" y="5" width="2" height="14" />
+      <rect x="10" y="3" width="2" height="18" />
+      {muted ? (
+        /* Symmetric crisp pixel X */
+        <>
+          <rect x="15" y="8" width="2" height="2" />
+          <rect x="17" y="10" width="2" height="2" />
+          <rect x="19" y="12" width="2" height="2" />
+          <rect x="21" y="14" width="2" height="2" />
+          <rect x="21" y="8" width="2" height="2" />
+          <rect x="19" y="10" width="2" height="2" />
+          <rect x="17" y="12" width="2" height="2" />
+          <rect x="15" y="14" width="2" height="2" />
+        </>
+      ) : (
+        /* Dual curved pixel sound waves */
+        <>
+          <rect x="14" y="7" width="2" height="2" />
+          <rect x="15" y="9" width="2" height="6" />
+          <rect x="14" y="15" width="2" height="2" />
+          <rect x="18" y="4" width="2" height="2" />
+          <rect x="20" y="6" width="2" height="12" />
+          <rect x="18" y="18" width="2" height="2" />
+        </>
+      )}
+    </svg>
+  );
+}
+
+/** Retro CRT monitor frame (lit horizontal scanlines inside when active). */
+export function PixelCrtIcon({
+  active = false,
+  className = '',
+}: {
+  active?: boolean;
+  className?: string;
+}) {
+  return (
+    <svg
+      width={16}
+      height={16}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      focusable="false"
+      className={`pixel-svg shrink-0 pointer-events-none ${className}`}
+    >
+      {/* Outer monitor bezel */}
+      <rect x="2" y="4" width="20" height="2" />
+      <rect x="2" y="16" width="20" height="2" />
+      <rect x="2" y="6" width="2" height="10" />
+      <rect x="20" y="6" width="2" height="10" />
+      {/* Stand neck & base */}
+      <rect x="10" y="18" width="4" height="2" />
+      <rect x="6" y="20" width="12" height="2" />
+      {active ? (
+        /* Lit horizontal CRT scanlines */
+        <>
+          <rect x="6" y="8" width="12" height="2" />
+          <rect x="6" y="12" width="12" height="2" />
+        </>
+      ) : (
+        /* Subtle power LED dot when OFF */
+        <rect x="16" y="12" width="2" height="2" />
+      )}
+    </svg>
+  );
+}
