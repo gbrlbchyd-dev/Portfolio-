@@ -982,14 +982,15 @@ textarea:focus-visible {
   color: var(--btn-primary-ink);
 }
 
-/* Bottom-Center Dotted-Line Pagination Indicators */
+/* Bottom-Center Windowed Dotted-Line Pagination Indicators (max 5 slots) */
 .cert-dots {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 0.25rem;
   margin-top: 0.35rem;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  min-block-size: 44px;
 }
 
 .cert-dot-btn {
@@ -1014,18 +1015,28 @@ textarea:focus-visible {
   box-shadow: 1px 1px 0px var(--shadow-ink);
   transition: inline-size var(--dur-ui) var(--ease-smooth),
     block-size var(--dur-ui) var(--ease-smooth),
+    opacity var(--dur-ui) var(--ease-smooth),
     background-color var(--dur-micro) var(--ease-smooth);
+}
+
+.cert-dot-btn[data-size='sm'] .cert-dot-line {
+  inline-size: 10px;
+  block-size: 4px;
+  opacity: 0.65;
+  box-shadow: none;
 }
 
 .cert-dot-btn:hover .cert-dot-line {
   background-color: var(--bg-surface-hover);
   inline-size: 24px;
+  opacity: 1;
 }
 
 .cert-dot-btn[aria-current='true'] .cert-dot-line {
-  inline-size: 42px;
+  inline-size: 36px;
   block-size: 8px;
   background-color: var(--accent-primary);
+  opacity: 1;
 }
 
 .cert-dot-btn:focus-visible {
