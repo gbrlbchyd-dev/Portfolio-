@@ -1,4 +1,5 @@
 import {
+  AI_TOOLS,
   LINKEDIN_PROFILE,
   PROFILE,
   SOCIAL_LINKS,
@@ -6,7 +7,7 @@ import {
 } from '../data/projects';
 import { useRetro } from '../context/RetroContext';
 import { PixelExternalIcon, PixelGitHubIcon } from './PixelArtwork';
-import { TechLogo } from './TechIcons';
+import { AiToolLogo, TechLogo } from './TechIcons';
 
 interface HeroSectionProps {
   onExploreProjects: () => void;
@@ -192,6 +193,44 @@ export function HeroSection({ onExploreProjects }: HeroSectionProps) {
                 className="h-5 w-5 text-dmg-accent"
               />
               <span className="truncate">{item.name}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* AI Tools Strip (compact matching panel directly underneath Tech Stack) */}
+      <div
+        aria-labelledby="ai-tools-heading"
+        className="hero-enter pixel-box mt-4 p-4 sm:p-5"
+        style={{ '--stagger-index': 7 } as React.CSSProperties}
+      >
+        <div className="mb-3.5 flex items-center gap-3">
+          <h2
+            id="ai-tools-heading"
+            className="font-pixel text-pixel-xs sm:text-pixel-sm text-dmg-ink uppercase tracking-wide whitespace-nowrap"
+          >
+            AI TOOLS
+          </h2>
+          <div className="h-[2px] flex-1 bg-dmg-ink/25" aria-hidden="true" />
+        </div>
+
+        <ul
+          className="grid grid-cols-1 sm:grid-cols-3 gap-2.5"
+          aria-label="AI tools used in workflow"
+        >
+          {AI_TOOLS.map((tool) => (
+            <li
+              key={tool.id}
+              className="pixel-card-hover flex items-center gap-2.5 border-2 border-dmg-ink bg-dmg-input px-3 py-2.5 font-pixel-body text-sm font-bold text-dmg-ink"
+            >
+              <AiToolLogo
+                icon={tool.id}
+                className="h-5 w-5 text-dmg-accent"
+              />
+              <span className="truncate">{tool.name}</span>
+              <span className="ml-auto font-pixel-body text-xs font-normal text-dmg-ink-secondary">
+                {tool.provider}
+              </span>
             </li>
           ))}
         </ul>

@@ -12,8 +12,8 @@ export type NavSectionId =
   | 'home'
   | 'projects'
   | 'experience'
+  | 'education'
   | 'certifications'
-  | 'ai-tools'
   | 'about'
   | 'contact';
 

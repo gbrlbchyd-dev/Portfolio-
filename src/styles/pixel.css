@@ -758,6 +758,193 @@ textarea:focus-visible {
   }
 }
 
+/* ==========================================================================
+   Horizontal Selectable Credential Carousel (04 / CERTIFICATIONS)
+   ========================================================================== */
+
+@property --cert-fade-start {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --cert-fade-end {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 28px;
+}
+
+.cert-carousel {
+  position: relative;
+}
+
+.cert-nav-btn {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding-inline: 0.55rem;
+  touch-action: manipulation;
+}
+
+.cert-marker-strip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  touch-action: manipulation;
+  padding: 0.15rem 0.15rem 0.45rem;
+}
+
+.cert-marker-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.cert-marker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 0 0 auto;
+  min-block-size: 40px;
+  padding: 0.35rem 0.8rem;
+  font-family: 'Pixelify Sans', 'DMG Pixel Body', monospace;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+  color: var(--ink-primary);
+  background-color: var(--bg-surface);
+  border: 2px solid var(--ink-primary);
+  box-shadow: 2px 2px 0px var(--shadow-ink);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color var(--dur-micro) var(--ease-smooth),
+    color var(--dur-micro) var(--ease-smooth);
+}
+
+.cert-marker:hover {
+  background-color: var(--bg-surface-hover);
+}
+
+.cert-marker[aria-current='true'] {
+  background-color: var(--accent-primary);
+  color: var(--btn-primary-ink);
+}
+
+.cert-marker:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px var(--shadow-ink);
+}
+
+.cert-carousel-track {
+  display: flex;
+  align-items: stretch;
+  gap: 1.25rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline-start: 0.5rem;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  touch-action: manipulation;
+  padding: 0.5rem 0.55rem 0.95rem 0.5rem;
+}
+
+.cert-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.cert-carousel-track:focus-visible {
+  outline: 3px solid var(--ink-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cert-carousel-track {
+    scroll-behavior: smooth;
+  }
+
+  @supports (animation-timeline: scroll(self inline)) {
+    @keyframes cert-fade-edges {
+      0% {
+        --cert-fade-start: 0px;
+        --cert-fade-end: 28px;
+      }
+      12% {
+        --cert-fade-start: 28px;
+        --cert-fade-end: 28px;
+      }
+      88% {
+        --cert-fade-start: 28px;
+        --cert-fade-end: 28px;
+      }
+      100% {
+        --cert-fade-start: 28px;
+        --cert-fade-end: 0px;
+      }
+    }
+
+    .cert-carousel-track {
+      mask-image: linear-gradient(
+        to right,
+        transparent 0,
+        black var(--cert-fade-start),
+        black calc(100% - var(--cert-fade-end)),
+        transparent 100%
+      );
+      animation: cert-fade-edges auto linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+}
+
+.cert-slide {
+  flex: 0 0 min(88%, 26rem);
+  scroll-snap-align: start;
+  cursor: pointer;
+  transition: transform var(--dur-ui) var(--ease-smooth),
+    opacity var(--dur-ui) var(--ease-smooth);
+}
+
+.cert-slide[data-active='true'] {
+  outline: 3px solid var(--accent-primary);
+  outline-offset: 1px;
+}
+
+.cert-slide[data-active='false'] {
+  opacity: 0.9;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cert-slide:hover {
+    opacity: 1;
+    transform: translate3d(0, -3px, 0);
+  }
+}
+
+@media (min-width: 768px) {
+  .cert-slide {
+    flex: 0 0 min(62%, 27rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .cert-slide {
+    flex: 0 0 min(46%, 28rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cert-carousel-track {
+    scroll-behavior: auto;
+  }
+
+  .cert-marker,
+  .cert-slide {
+    transition: none !important;
+  }
+}
+
 /* Reduced Motion Safeguards */
 @media (prefers-reduced-motion: reduce) {
   html {
