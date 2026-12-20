@@ -42,14 +42,19 @@ export function EducationSection() {
               )}
             </div>
 
-            <h3 className="mt-3 font-pixel text-pixel-base text-dmg-ink heading-balance">
+            <h3 className="mt-3.5 font-pixel text-pixel-base sm:text-pixel-lg uppercase text-dmg-ink heading-balance leading-snug">
               {edu.school}
             </h3>
 
-            <p className="mt-1 font-pixel-body text-body-sm font-bold text-dmg-ink">
+            <p className="mt-1.5 font-pixel-body text-body-base font-bold text-dmg-accent">
               {edu.degree}
-              {edu.fieldOfStudy ? ` · ${edu.fieldOfStudy}` : ''}
             </p>
+
+            {edu.fieldOfStudy && (
+              <p className="mt-0.5 font-pixel-body text-body-sm text-dmg-ink-secondary">
+                {edu.fieldOfStudy}
+              </p>
+            )}
 
             {edu.honors && (
               <p className="mt-1.5 prose-pretty font-pixel-body text-sm text-dmg-ink-secondary">

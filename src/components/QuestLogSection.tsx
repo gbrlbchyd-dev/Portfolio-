@@ -60,14 +60,15 @@ export function QuestLogSection() {
                 </span>
               </div>
 
-              <h3 className="mt-3 font-pixel text-pixel-base text-dmg-ink heading-balance">
-                {entry.role}{' '}
-                <span className="text-dmg-ink-secondary">
-                  @ {entry.organization}
-                </span>
+              <h3 className="mt-3.5 font-pixel text-pixel-base sm:text-pixel-lg uppercase text-dmg-ink heading-balance leading-snug">
+                {entry.organization}
               </h3>
 
-              <p className="mt-2 prose-pretty font-pixel-body text-body-sm text-dmg-ink-secondary">
+              <p className="mt-1.5 font-pixel-body text-body-base font-bold text-dmg-accent">
+                {entry.role}
+              </p>
+
+              <p className="mt-1 prose-pretty font-pixel-body text-body-sm text-dmg-ink-secondary">
                 {entry.summary}
               </p>
 

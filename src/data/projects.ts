@@ -99,7 +99,7 @@ export const LINKEDIN_PROFILE: LinkedInProfile = {
   headline: 'Aspiring Software Engineer · Information Systems (System & Network Security)',
   location: 'Alaminos, Laguna',
   education:
-    'Pamantasan ng Lungsod ng San Pablo · BS Information Systems (System & Network Security)',
+    'Dalubhasaan ng Lungsod ng San Pablo · BS Information Systems (Major in System and Network Security)',
   handle: 'in/gabriel-bichayda-686878452',
   url: SOCIAL_LINKS.linkedinUrl,
   availability: 'Open to full-time & contract roles',
@@ -369,7 +369,7 @@ export const QUEST_LOG: QuestEntry[] = [
     id: 'plsp-project-manager',
     period: 'Nov 2025 – Present',
     role: 'Project Manager',
-    organization: 'Dalubhasaann ng Lungsod ng San Pablo',
+    organization: 'Dalubhasaan ng Lungsod ng San Pablo',
     location: 'Philippines',
     summary:
       'Capstone Project: Standalone Student Violation Monitoring System Using Two-Factor Authentication Algorithm With Descriptive Analytics For Marcelino Fule Memorial College',
