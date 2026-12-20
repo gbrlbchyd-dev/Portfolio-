@@ -3,7 +3,6 @@ import {
   NAV_ITEMS,
   PROFILE,
   THEME_LABELS,
-  THEME_ORDER,
 } from '../data/projects';
 import { useRetro } from '../context/RetroContext';
 import type { NavSectionId } from '../types/portfolio';
@@ -20,6 +19,8 @@ interface NavbarProps {
 }
 
 const DRAWER_EXIT_MS = 220;
+const SPRITE_TAP_TARGET = 7;
+const SPRITE_TAP_WINDOW_MS = 3000;
 
 export function Navbar({
   activeSection,
@@ -30,10 +31,12 @@ export function Navbar({
     soundEnabled,
     crtEnabled,
     theme,
+    availableThemes,
     prefersReducedMotion,
     toggleSound,
     toggleCrt,
     cycleTheme,
+    unlockSecret,
     playBlip,
   } = useRetro();
 
@@ -41,9 +44,11 @@ export function Navbar({
   const [drawerClosing, setDrawerClosing] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
   const closeTimerRef = useRef<number | null>(null);
+  const spriteTapCountRef = useRef(0);
+  const spriteTapTimerRef = useRef<number | null>(null);
 
   const nextTheme =
-    THEME_ORDER[(THEME_ORDER.indexOf(theme) + 1) % THEME_ORDER.length];
+    availableThemes[(availableThemes.indexOf(theme) + 1) % availableThemes.length];
 
   const clearCloseTimer = useCallback(() => {
     if (closeTimerRef.current !== null) {
@@ -86,8 +91,46 @@ export function Navbar({
   }, [mobileMenuOpen, drawerClosing, closeDrawer, openDrawer, playBlip]);
 
   useEffect(() => {
-    return () => clearCloseTimer();
+    return () => {
+      clearCloseTimer();
+      if (spriteTapTimerRef.current !== null) {
+        window.clearTimeout(spriteTapTimerRef.current);
+      }
+    };
   }, [clearCloseTimer]);
+
+  const handleNavClick = useCallback(
+    (event: React.MouseEvent<HTMLAnchorElement>, id: NavSectionId) => {
+      event.preventDefault();
+      playBlip('click');
+      if (mobileMenuOpen) {
+        closeDrawer(false);
+      }
+      onNavigate(id);
+    },
+    [playBlip, mobileMenuOpen, closeDrawer, onNavigate],
+  );
+
+  const handleSpriteTap = useCallback(
+    (event: React.MouseEvent<HTMLAnchorElement>) => {
+      handleNavClick(event, 'home');
+      spriteTapCountRef.current += 1;
+      if (spriteTapTimerRef.current !== null) {
+        window.clearTimeout(spriteTapTimerRef.current);
+      }
+      if (spriteTapCountRef.current >= SPRITE_TAP_TARGET) {
+        spriteTapCountRef.current = 0;
+        spriteTapTimerRef.current = null;
+        unlockSecret('konami');
+        return;
+      }
+      spriteTapTimerRef.current = window.setTimeout(() => {
+        spriteTapCountRef.current = 0;
+        spriteTapTimerRef.current = null;
+      }, SPRITE_TAP_WINDOW_MS);
+    },
+    [handleNavClick, unlockSecret],
+  );
 
   // Close overlay on Escape (returning focus to burger button) or resize >= xl
   useEffect(() => {
@@ -117,18 +160,6 @@ export function Navbar({
     };
   }, [mobileMenuOpen, closeDrawer, clearCloseTimer, playBlip]);
 
-  const handleNavClick = (
-    event: React.MouseEvent<HTMLAnchorElement>,
-    id: NavSectionId,
-  ) => {
-    event.preventDefault();
-    playBlip('click');
-    if (mobileMenuOpen) {
-      closeDrawer(false);
-    }
-    onNavigate(id);
-  };
-
   return (
     <>
       {/* Backdrop scrim behind the sticky header (catches outside clicks without shifting <main>) */}
@@ -151,7 +182,7 @@ export function Navbar({
             <div className="flex items-center gap-2 min-w-0 shrink-0">
               <a
                 href="#home"
-                onClick={(e) => handleNavClick(e, 'home')}
+                onClick={handleSpriteTap}
                 onMouseEnter={() => playBlip('hover')}
                 className="flex items-center gap-2 shrink-0"
                 aria-label={`${PROFILE.name} — Home`}

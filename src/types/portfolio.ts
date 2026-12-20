@@ -1,6 +1,15 @@
 export type SoundEffectType = 'hover' | 'click' | 'success';
 
-export type HardwareTheme = 'blueprint' | 'pocket' | 'navy' | 'amber';
+export type HardwareTheme = 'blueprint' | 'pocket' | 'navy' | 'amber' | 'dmg';
+
+export type SecretId = 'konami' | 'terminal' | 'ctf';
+
+export interface SecretToastState {
+  id: SecretId;
+  message: string;
+  count: number;
+  total: number;
+}
 
 export type ProjectCategory = 'all' | 'frontend' | 'systems' | 'webgl';
 
@@ -47,11 +56,17 @@ export interface RetroContextValue {
   soundEnabled: boolean;
   crtEnabled: boolean;
   theme: HardwareTheme;
+  availableThemes: HardwareTheme[];
+  dmgUnlocked: boolean;
+  discoveredSecrets: SecretId[];
+  secretToast: SecretToastState | null;
   prefersReducedMotion: boolean;
   toggleSound: () => void;
   toggleCrt: () => void;
   cycleTheme: () => void;
   setTheme: (theme: HardwareTheme) => void;
+  unlockSecret: (id: SecretId, customMessage?: string) => void;
+  dismissSecretToast: () => void;
   playBlip: (type: SoundEffectType) => void;
 }
 

@@ -22,11 +22,14 @@ export const THEME_ORDER: HardwareTheme[] = [
   'amber',
 ];
 
+export const SECRET_THEME: HardwareTheme = 'dmg';
+
 export const THEME_LABELS: Record<HardwareTheme, string> = {
   blueprint: 'ICE',
   pocket: 'POCKET',
   navy: 'NAVY',
   amber: 'AMBER',
+  dmg: 'DMG',
 };
 
 export const THEME_CANVAS_COLORS: Record<HardwareTheme, string> = {
@@ -34,6 +37,18 @@ export const THEME_CANVAS_COLORS: Record<HardwareTheme, string> = {
   pocket: '#D3D7D4',
   navy: '#0D1924',
   amber: '#141210',
+  dmg: '#C8D3A4',
+};
+
+export const SECRET_IDS = ['konami', 'terminal', 'ctf'] as const;
+export const TOTAL_SECRETS = SECRET_IDS.length;
+export const CTF_FLAG = 'FLAG{dmg_0x47_42}';
+export const CTF_FLAG_B64 = 'RkxBR3tkbWdfMHg0N180Mn0=';
+
+export const SECRET_LABELS: Record<(typeof SECRET_IDS)[number], string> = {
+  konami: 'CLASSIC DMG PALETTE UNLOCKED',
+  terminal: 'RETRO TERMINAL DISCOVERED',
+  ctf: 'CTF FLAG VERIFIED — ALL CLEAR?',
 };
 
 export const PROJECT_CATEGORIES: { id: ProjectCategory; label: string }[] = [

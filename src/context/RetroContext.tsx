@@ -8,10 +8,19 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { THEME_CANVAS_COLORS, THEME_ORDER } from '../data/projects';
+import {
+  SECRET_IDS,
+  SECRET_LABELS,
+  SECRET_THEME,
+  THEME_CANVAS_COLORS,
+  THEME_ORDER,
+  TOTAL_SECRETS,
+} from '../data/projects';
 import type {
   HardwareTheme,
   RetroContextValue,
+  SecretId,
+  SecretToastState,
   SoundEffectType,
 } from '../types/portfolio';
 
@@ -19,6 +28,8 @@ const STORAGE_KEYS = {
   sound: 'dmg-portfolio:sound-enabled',
   crt: 'dmg-portfolio:crt-enabled',
   theme: 'dmg-portfolio:theme',
+  dmgUnlocked: 'dmg-portfolio:dmg-unlocked',
+  secretsFound: 'dmg-portfolio:secrets-found',
 } as const;
 
 const RetroContext = createContext<RetroContextValue | null>(null);
@@ -37,12 +48,33 @@ function readStoredBoolean(key: string, fallback: boolean): boolean {
   }
 }
 
-function readStoredTheme(): HardwareTheme {
+function readStoredSecrets(): SecretId[] {
+  if (typeof window === 'undefined') {
+    return [];
+  }
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEYS.secretsFound);
+    if (!raw) return [];
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter((item): item is SecretId =>
+      typeof item === 'string' &&
+      (SECRET_IDS as readonly string[]).includes(item),
+    );
+  } catch {
+    return [];
+  }
+}
+
+function readStoredTheme(dmgUnlocked: boolean): HardwareTheme {
   if (typeof window === 'undefined') {
     return 'blueprint';
   }
   try {
     const raw = window.localStorage.getItem(STORAGE_KEYS.theme);
+    if (raw === SECRET_THEME && dmgUnlocked) {
+      return SECRET_THEME;
+    }
     if (raw && THEME_ORDER.includes(raw as HardwareTheme)) {
       return raw as HardwareTheme;
     }
@@ -74,13 +106,28 @@ export function RetroProvider({ children }: { children: ReactNode }) {
   const [crtEnabled, setCrtEnabled] = useState<boolean>(() =>
     readStoredBoolean(STORAGE_KEYS.crt, false),
   );
-  const [theme, setThemeState] = useState<HardwareTheme>(() => readStoredTheme());
+  const [dmgUnlocked, setDmgUnlocked] = useState<boolean>(() =>
+    readStoredBoolean(STORAGE_KEYS.dmgUnlocked, false),
+  );
+  const [discoveredSecrets, setDiscoveredSecrets] = useState<SecretId[]>(() =>
+    readStoredSecrets(),
+  );
+  const [theme, setThemeState] = useState<HardwareTheme>(() =>
+    readStoredTheme(readStoredBoolean(STORAGE_KEYS.dmgUnlocked, false)),
+  );
+  const [secretToast, setSecretToast] = useState<SecretToastState | null>(null);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return false;
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   });
 
   const audioCtxRef = useRef<AudioContext | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
+
+  const availableThemes = useMemo<HardwareTheme[]>(
+    () => (dmgUnlocked ? [...THEME_ORDER, SECRET_THEME] : [...THEME_ORDER]),
+    [dmgUnlocked],
+  );
 
   useEffect(() => {
     if (typeof document !== 'undefined') {
@@ -162,6 +209,65 @@ export function RetroProvider({ children }: { children: ReactNode }) {
     [soundEnabled, prefersReducedMotion, triggerSquareTone],
   );
 
+  const dismissSecretToast = useCallback(() => {
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+      toastTimerRef.current = null;
+    }
+    setSecretToast(null);
+  }, []);
+
+  const showToast = useCallback((toast: SecretToastState) => {
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    setSecretToast(toast);
+    toastTimerRef.current = window.setTimeout(() => {
+      setSecretToast(null);
+      toastTimerRef.current = null;
+    }, 4500);
+  }, []);
+
+  const unlockSecret = useCallback(
+    (id: SecretId, customMessage?: string) => {
+      if (id === 'konami') {
+        setDmgUnlocked(true);
+        writeStoredValue(STORAGE_KEYS.dmgUnlocked, 'true');
+        setThemeState(SECRET_THEME);
+        writeStoredValue(STORAGE_KEYS.theme, SECRET_THEME);
+      }
+
+      setDiscoveredSecrets((prev) => {
+        const alreadyFound = prev.includes(id);
+        const next = alreadyFound ? prev : [...prev, id];
+        if (!alreadyFound) {
+          writeStoredValue(STORAGE_KEYS.secretsFound, JSON.stringify(next));
+          if (soundEnabled && !prefersReducedMotion) {
+            triggerSquareTone('success');
+          }
+          showToast({
+            id,
+            message: customMessage || SECRET_LABELS[id],
+            count: next.length,
+            total: TOTAL_SECRETS,
+          });
+        } else if (id === 'konami') {
+          if (soundEnabled && !prefersReducedMotion) {
+            triggerSquareTone('success');
+          }
+          showToast({
+            id,
+            message: customMessage || 'CLASSIC DMG PALETTE ACTIVE',
+            count: next.length,
+            total: TOTAL_SECRETS,
+          });
+        }
+        return next;
+      });
+    },
+    [soundEnabled, prefersReducedMotion, triggerSquareTone, showToast],
+  );
+
   const toggleSound = useCallback(() => {
     setSoundEnabled((prev) => {
       const next = !prev;
@@ -186,29 +292,33 @@ export function RetroProvider({ children }: { children: ReactNode }) {
 
   const setTheme = useCallback(
     (nextTheme: HardwareTheme) => {
+      if (nextTheme === SECRET_THEME && !dmgUnlocked) return;
       setThemeState(nextTheme);
       writeStoredValue(STORAGE_KEYS.theme, nextTheme);
       if (soundEnabled && !prefersReducedMotion) {
         triggerSquareTone('click');
       }
     },
-    [soundEnabled, prefersReducedMotion, triggerSquareTone],
+    [dmgUnlocked, soundEnabled, prefersReducedMotion, triggerSquareTone],
   );
 
   const cycleTheme = useCallback(() => {
     setThemeState((prev) => {
-      const idx = THEME_ORDER.indexOf(prev);
-      const next = THEME_ORDER[(idx + 1) % THEME_ORDER.length];
+      const idx = availableThemes.indexOf(prev);
+      const next = availableThemes[(idx + 1) % availableThemes.length];
       writeStoredValue(STORAGE_KEYS.theme, next);
       if (soundEnabled && !prefersReducedMotion) {
         triggerSquareTone('click');
       }
       return next;
     });
-  }, [soundEnabled, prefersReducedMotion, triggerSquareTone]);
+  }, [availableThemes, soundEnabled, prefersReducedMotion, triggerSquareTone]);
 
   useEffect(() => {
     return () => {
+      if (toastTimerRef.current !== null) {
+        window.clearTimeout(toastTimerRef.current);
+      }
       if (audioCtxRef.current && audioCtxRef.current.state !== 'closed') {
         void audioCtxRef.current.close();
       }
@@ -220,22 +330,34 @@ export function RetroProvider({ children }: { children: ReactNode }) {
       soundEnabled,
       crtEnabled,
       theme,
+      availableThemes,
+      dmgUnlocked,
+      discoveredSecrets,
+      secretToast,
       prefersReducedMotion,
       toggleSound,
       toggleCrt,
       cycleTheme,
       setTheme,
+      unlockSecret,
+      dismissSecretToast,
       playBlip,
     }),
     [
       soundEnabled,
       crtEnabled,
       theme,
+      availableThemes,
+      dmgUnlocked,
+      discoveredSecrets,
+      secretToast,
       prefersReducedMotion,
       toggleSound,
       toggleCrt,
       cycleTheme,
       setTheme,
+      unlockSecret,
+      dismissSecretToast,
       playBlip,
     ],
   );
