@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { ASCII_CAT_FRAMES } from '../data/catAsciiFrames';
 import { CAT_MEME_SRC, SECRET_NOTE } from '../data/projects';
 import { useRetro } from '../context/RetroContext';
 
@@ -19,65 +20,6 @@ function supportsTopLayerExit(): boolean {
   );
 }
 
-function PixelSpinningCatSprite() {
-  return (
-    <svg
-      width={120}
-      height={120}
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      focusable="false"
-      className="pixel-svg h-28 w-28 sm:h-32 sm:w-32"
-    >
-      {/* Left & Right Ears */}
-      <rect x="5" y="3" width="2" height="3" fill="var(--ink-primary)" />
-      <rect x="7" y="4" width="2" height="2" fill="var(--ink-primary)" />
-      <rect x="6" y="4" width="1" height="2" fill="var(--accent-primary)" />
-      <rect x="17" y="3" width="2" height="3" fill="var(--ink-primary)" />
-      <rect x="15" y="4" width="2" height="2" fill="var(--ink-primary)" />
-      <rect x="17" y="4" width="1" height="2" fill="var(--accent-primary)" />
-
-      {/* Head Outline & Fill */}
-      <rect x="5" y="6" width="14" height="8" fill="var(--ink-primary)" />
-      <rect x="6" y="7" width="12" height="6" fill="var(--bg-surface)" />
-      <rect x="7" y="6" width="10" height="1" fill="var(--bg-surface)" />
-
-      {/* Forehead Stripes */}
-      <rect x="11" y="6" width="2" height="2" fill="var(--bg-muted)" />
-      <rect x="9" y="7" width="1" height="1" fill="var(--bg-muted)" />
-      <rect x="14" y="7" width="1" height="1" fill="var(--bg-muted)" />
-
-      {/* Eyes & Nose */}
-      <rect x="8" y="9" width="2" height="2" fill="var(--ink-primary)" />
-      <rect x="14" y="9" width="2" height="2" fill="var(--ink-primary)" />
-      <rect x="8" y="9" width="1" height="1" fill="var(--bg-surface)" />
-      <rect x="14" y="9" width="1" height="1" fill="var(--bg-surface)" />
-      <rect x="11" y="10" width="2" height="1" fill="var(--accent-primary)" />
-      <rect x="10" y="11" width="4" height="1" fill="var(--ink-primary)" />
-
-      {/* Whiskers */}
-      <rect x="3" y="9" width="2" height="1" fill="var(--ink-primary)" />
-      <rect x="3" y="11" width="2" height="1" fill="var(--ink-primary)" />
-      <rect x="19" y="9" width="2" height="1" fill="var(--ink-primary)" />
-      <rect x="19" y="11" width="2" height="1" fill="var(--ink-primary)" />
-
-      {/* Body & Paws */}
-      <rect x="6" y="14" width="12" height="6" fill="var(--ink-primary)" />
-      <rect x="7" y="14" width="10" height="5" fill="var(--bg-surface)" />
-      <rect x="9" y="15" width="6" height="3" fill="var(--bg-muted)" />
-      <rect x="7" y="19" width="3" height="2" fill="var(--ink-primary)" />
-      <rect x="14" y="19" width="3" height="2" fill="var(--ink-primary)" />
-      <rect x="8" y="19" width="1" height="1" fill="var(--bg-surface)" />
-      <rect x="15" y="19" width="1" height="1" fill="var(--bg-surface)" />
-
-      {/* Tail */}
-      <rect x="18" y="15" width="2" height="3" fill="var(--ink-primary)" />
-      <rect x="19" y="13" width="2" height="3" fill="var(--ink-primary)" />
-      <rect x="19" y="14" width="1" height="2" fill="var(--bg-muted)" />
-    </svg>
-  );
-}
-
 export function SpinningCatModal({
   open,
   onClose,
@@ -92,9 +34,10 @@ export function SpinningCatModal({
   const [spinning, setSpinning] = useState(true);
   const [turbo, setTurbo] = useState(false);
   const [meowLoop, setMeowLoop] = useState(false);
-  const [syllableIdx, setSyllableIdx] = useState(0);
+  const [frameIdx, setFrameIdx] = useState(0);
 
   const isAnimating = open && spinning && !prefersReducedMotion;
+  const syllableIdx = frameIdx % OIIA_SYLLABLES.length;
 
   useEffect(() => {
     closingRef.current = false;
@@ -108,18 +51,19 @@ export function SpinningCatModal({
     }
 
     setSpinning(true);
+    setFrameIdx(0);
     dialog.removeAttribute('data-closing');
     if (!dialog.open) {
       dialog.showModal();
     }
   }, [open]);
 
-  // Cycle "O · I · I · A" rhythm indicator while spinning
+  // Cycle 8 fixed-width 360° ASCII spinning cat frames (zero layout shift)
   useEffect(() => {
     if (!isAnimating) return;
-    const intervalMs = turbo ? 140 : 420;
+    const intervalMs = turbo ? 55 : 150;
     const id = window.setInterval(() => {
-      setSyllableIdx((prev) => (prev + 1) % OIIA_SYLLABLES.length);
+      setFrameIdx((prev) => (prev + 1) % ASCII_CAT_FRAMES.length);
     }, intervalMs);
     return () => window.clearInterval(id);
   }, [isAnimating, turbo]);
@@ -242,6 +186,9 @@ export function SpinningCatModal({
   }
 
   const hasCustomGif = CAT_MEME_SRC.trim().length > 0;
+  const activeFrame = prefersReducedMotion
+    ? ASCII_CAT_FRAMES[0]
+    : ASCII_CAT_FRAMES[frameIdx];
 
   return (
     <dialog
@@ -264,7 +211,7 @@ export function SpinningCatModal({
               id="cat-meme-title"
               className="mt-1 font-pixel text-pixel-sm sm:text-pixel-base text-dmg-ink heading-balance"
             >
-              OIIA // SPINNING CAT
+              OIIA // ASCII CAT
             </h2>
           </div>
 
@@ -279,8 +226,8 @@ export function SpinningCatModal({
           </button>
         </div>
 
-        {/* Turntable Stage */}
-        <div className="cat-stage mt-4 border-2 border-dmg-ink bg-dmg-input p-5 text-center">
+        {/* ASCII Phosphor Stage */}
+        <div className="mt-4 border-2 border-dmg-ink bg-dmg-input p-4 sm:p-5 text-center">
           {hasCustomGif ? (
             <img
               src={CAT_MEME_SRC}
@@ -288,20 +235,14 @@ export function SpinningCatModal({
               className="pixel-photo mx-auto block max-h-[48dvh] w-full object-contain"
             />
           ) : (
-            <div className="flex flex-col items-center justify-center py-2">
-              <div
-                className={`cat-turntable ${
-                  isAnimating ? 'is-spinning' : ''
-                } ${isAnimating && turbo ? 'is-turbo' : ''}`}
+            <div className="flex flex-col items-center justify-center">
+              <pre
+                role="img"
+                aria-label="Animated ASCII spinning cat meme"
+                className="cat-ascii-stage"
               >
-                <PixelSpinningCatSprite />
-              </div>
-              <div
-                aria-hidden="true"
-                className={`cat-shadow ${
-                  isAnimating ? 'is-spinning' : ''
-                } ${isAnimating && turbo ? 'is-turbo' : ''}`}
-              />
+                {activeFrame}
+              </pre>
               <p className="mt-3 font-pixel text-pixel-sm text-dmg-accent tracking-[0.22em]">
                 {prefersReducedMotion
                   ? 'MOTION PAUSED'
