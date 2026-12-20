@@ -3,7 +3,6 @@ import { CERTIFICATIONS, CREDENTIAL_FILTERS } from '../data/projects';
 import { useRetro } from '../context/RetroContext';
 import type { CredentialFilter } from '../types/portfolio';
 import { copyTextToClipboard } from '../utils/clipboard';
-import { LinkedInProfileCard } from './LinkedInProfileCard';
 import {
   PixelChevronLeftIcon,
   PixelChevronRightIcon,
@@ -208,13 +207,10 @@ export function CertificationsSection() {
           id="certifications-heading"
           className="font-pixel text-pixel-base sm:text-pixel-lg text-dmg-ink whitespace-nowrap"
         >
-          04 / CERTIFICATIONS &amp; LINKEDIN
+          04 / CERTIFICATIONS
         </h2>
         <div className="h-[2px] flex-1 bg-dmg-ink" aria-hidden="true" />
       </div>
-
-      {/* LinkedIn Profile Summary Card */}
-      <LinkedInProfileCard />
 
       {/* Compact Filter Bar + Carousel Prev/Next Controls */}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
