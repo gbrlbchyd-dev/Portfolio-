@@ -241,7 +241,7 @@ export function SpinningCatModal({
     return null;
   }
 
-  const hasCustomGif = Boolean(CAT_MEME_SRC && CAT_MEME_SRC.trim().length > 0);
+  const hasCustomGif = CAT_MEME_SRC.trim().length > 0;
 
   return (
     <dialog
