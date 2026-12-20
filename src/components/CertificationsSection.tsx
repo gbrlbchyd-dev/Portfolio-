@@ -21,6 +21,31 @@ function padIndex(value: number): string {
   return String(value).padStart(2, '0');
 }
 
+const MAX_VISIBLE_DOTS = 5;
+
+function getDotWindow(activeIdx: number, total: number) {
+  if (total <= MAX_VISIBLE_DOTS) {
+    return {
+      start: 0,
+      end: Math.max(total - 1, 0),
+      hasMoreLeft: false,
+      hasMoreRight: false,
+    };
+  }
+  const half = Math.floor(MAX_VISIBLE_DOTS / 2);
+  const start = Math.max(
+    0,
+    Math.min(activeIdx - half, total - MAX_VISIBLE_DOTS),
+  );
+  const end = start + MAX_VISIBLE_DOTS - 1;
+  return {
+    start,
+    end,
+    hasMoreLeft: start > 0,
+    hasMoreRight: end < total - 1,
+  };
+}
+
 export function CertificationsSection() {
   const { playBlip, prefersReducedMotion } = useRetro();
   const [selectedFilter, setSelectedFilter] = useState<CredentialFilter>('all');
@@ -43,6 +68,11 @@ export function CertificationsSection() {
 
   const total = visibleItems.length;
   const safeActiveIndex = Math.min(activeIndex, Math.max(total - 1, 0));
+  const dotWindow = getDotWindow(safeActiveIndex, total);
+  const visibleDotIndices = Array.from(
+    { length: total > 0 ? dotWindow.end - dotWindow.start + 1 : 0 },
+    (_, offset) => dotWindow.start + offset,
+  );
 
   const scrollToSlide = useCallback(
     (index: number, announce = true) => {
@@ -447,14 +477,19 @@ export function CertificationsSection() {
           })}
         </div>
 
-        {/* Bottom-Center Dotted-Line Pagination Indicators */}
+        {/* Bottom-Center Windowed Dotted-Line Pagination (max 5 visible slots) */}
         {total > 1 && (
           <nav
             aria-label="Certificate slides pagination"
             className="cert-dots"
           >
-            {visibleItems.map((entry, idx) => {
+            {visibleDotIndices.map((idx) => {
+              const entry = visibleItems[idx];
               const isActive = idx === safeActiveIndex;
+              const isEdgePip =
+                (idx === dotWindow.start && dotWindow.hasMoreLeft) ||
+                (idx === dotWindow.end && dotWindow.hasMoreRight);
+              const size = isActive ? 'active' : isEdgePip ? 'sm' : 'md';
               return (
                 <button
                   key={entry.id}
@@ -466,12 +501,19 @@ export function CertificationsSection() {
                     scrollToSlide(idx);
                   }}
                   onMouseEnter={() => playBlip('hover')}
+                  data-size={size}
                   className="cert-dot-btn"
                 >
                   <span className="cert-dot-line" aria-hidden="true" />
                 </button>
               );
             })}
+            {total > MAX_VISIBLE_DOTS && (
+              <span className="sr-only">
+                Showing dots {dotWindow.start + 1} to {dotWindow.end + 1} of{' '}
+                {total}
+              </span>
+            )}
           </nav>
         )}
 
