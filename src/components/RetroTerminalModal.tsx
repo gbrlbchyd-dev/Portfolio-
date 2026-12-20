@@ -27,6 +27,7 @@ interface TerminalLine {
 interface RetroTerminalModalProps {
   open: boolean;
   onClose: () => void;
+  onTriggerCatMeme?: () => void;
 }
 
 const COMMANDS = [
@@ -44,6 +45,7 @@ const COMMANDS = [
   'theme',
   'secret',
   'flag',
+  'oiia',
   'ctf',
   'secrets',
   'clear',
@@ -103,7 +105,11 @@ const WELCOME_LINES: TerminalLine[] = [
   },
 ];
 
-export function RetroTerminalModal({ open, onClose }: RetroTerminalModalProps) {
+export function RetroTerminalModal({
+  open,
+  onClose,
+  onTriggerCatMeme,
+}: RetroTerminalModalProps) {
   const {
     theme,
     dmgUnlocked,
@@ -246,7 +252,8 @@ export function RetroTerminalModal({ open, onClose }: RetroTerminalModalProps) {
               '  skills        Tech stack & AI tools\n' +
               '  contact       Email & social links\n' +
               '  theme <name>  ice | pocket | navy | amber | dmg\n' +
-              '  secret        Reveal the hidden dotfile secret\n' +
+              '  secret        Reveal Secret #3 (Spinning Cat)\n' +
+              '  oiia          Replay spinning cat finale\n' +
               '  secrets       Check discovered secrets (X/3)\n' +
               '  clear         Clear screen\n' +
               '  exit          Close terminal',
@@ -305,7 +312,13 @@ export function RetroTerminalModal({ open, onClose }: RetroTerminalModalProps) {
         }
         if (arg === '.secret') {
           unlockSecret('ctf');
-          appendLines([{ kind: 'accent', text: reader() }]);
+          appendLines([
+            {
+              kind: 'accent',
+              text: `${reader()}\nSummoning spinning cat finale...`,
+            },
+          ]);
+          onTriggerCatMeme?.();
           return;
         }
         playBlip('click');
@@ -390,9 +403,16 @@ export function RetroTerminalModal({ open, onClose }: RetroTerminalModalProps) {
       }
 
       case 'secret':
-      case 'flag': {
+      case 'flag':
+      case 'oiia': {
         unlockSecret('ctf');
-        appendLines([{ kind: 'accent', text: VIRTUAL_FILES['.secret']() }]);
+        appendLines([
+          {
+            kind: 'accent',
+            text: `${VIRTUAL_FILES['.secret']()}\nSummoning spinning cat finale...`,
+          },
+        ]);
+        onTriggerCatMeme?.();
         return;
       }
 
@@ -402,16 +422,17 @@ export function RetroTerminalModal({ open, onClose }: RetroTerminalModalProps) {
           appendLines([
             {
               kind: 'accent',
-              text: `${VIRTUAL_FILES['.secret']()}\n(No puzzle required — running "cat .secret" works too!)`,
+              text: `${VIRTUAL_FILES['.secret']()}\nSummoning spinning cat finale...`,
             },
           ]);
+          onTriggerCatMeme?.();
           return;
         }
         playBlip('click');
         appendLines([
           {
             kind: 'out',
-            text: 'No puzzle required anymore — try running "cat .secret" or "secret".',
+            text: 'No puzzle required anymore — try running "cat .secret" or "oiia".',
           },
         ]);
         return;

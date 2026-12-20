@@ -45,11 +45,13 @@ export const TOTAL_SECRETS = SECRET_IDS.length;
 export const CTF_FLAG = 'FLAG{dmg_0x47_42}';
 export const SECRET_NOTE =
   'Always check the dotfiles. Thanks for exploring my portfolio!';
+// Optional: drop your own .gif / .webp into public/assets/ and set '/assets/spinning-cat.gif'
+export const CAT_MEME_SRC = '';
 
 export const SECRET_LABELS: Record<(typeof SECRET_IDS)[number], string> = {
   konami: 'CLASSIC DMG PALETTE UNLOCKED',
   terminal: 'RETRO TERMINAL DISCOVERED',
-  ctf: 'HIDDEN DOTFILE FOUND — NICE!',
+  ctf: 'FINAL STAGE: SPINNING CAT UNLOCKED!',
 };
 
 export const PROJECT_CATEGORIES: { id: ProjectCategory; label: string }[] = [
