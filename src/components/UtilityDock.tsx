@@ -107,6 +107,13 @@ export function UtilityDock() {
                         : 'Copy Email'}
                   </span>
                 </button>
+                <span role="status" aria-live="polite" className="sr-only">
+                  {emailCopyState === 'copied'
+                    ? 'Email address copied to clipboard.'
+                    : emailCopyState === 'failed'
+                      ? 'Failed to copy email address.'
+                      : ''}
+                </span>
               </div>
 
               <div className="grid grid-cols-2 gap-2.5">

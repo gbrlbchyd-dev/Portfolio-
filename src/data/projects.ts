@@ -110,7 +110,7 @@ export const LINKEDIN_PROFILE: LinkedInProfile = {
   url: SOCIAL_LINKS.linkedinUrl,
   availability: 'Open to full-time & contract roles',
   about:
-    'Replace this summary with your LinkedIn "About" excerpt—highlight the products you ship, domains you enjoy, and how teams can reach you.',
+    "Fourth-year BS Information Systems student majoring in System & Network Security, focused on UI/UX design, software & web development, cybersecurity, and CI/CD workflows.",
   openTo: ['Frontend Engineering', 'Full-Stack', 'Design Systems'],
 };
 
