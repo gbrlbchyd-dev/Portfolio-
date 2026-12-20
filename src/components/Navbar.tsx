@@ -213,7 +213,7 @@ export function Navbar({
       <header className="sticky top-2 z-40 px-4 pt-2 sm:px-6">
         <div className="pixel-box mx-auto max-w-6xl px-2.5 py-1.5 sm:px-3.5">
           <div className="flex flex-wrap xl:flex-nowrap items-center justify-between gap-2">
-            {/* Left: 24x24 Sprite + Handle (status pill lives in hero to avoid duplication) */}
+            {/* Left: 24x24 Sprite + Handle + Availability Pill */}
             <div className="flex items-center gap-2 min-w-0 shrink-0">
               <a
                 href="#home"
@@ -224,9 +224,14 @@ export function Navbar({
               >
                 <PixelCharacterSprite className="pixel-art-tinted h-6 w-6" />
               </a>
-              <span className="font-pixel text-pixel-xs sm:text-pixel-sm text-dmg-ink leading-none whitespace-nowrap">
-                {PROFILE.handle}
-              </span>
+              <div className="flex flex-col items-start gap-0.5 min-w-0">
+                <span className="font-pixel text-pixel-xs sm:text-pixel-sm text-dmg-ink leading-none whitespace-nowrap">
+                  {PROFILE.handle}
+                </span>
+                <span className="inline-block bg-dmg-accent px-1.5 py-0.5 font-pixel-body text-xs font-bold tracking-wide text-dmg-btn-primary-ink leading-none uppercase whitespace-nowrap">
+                  {PROFILE.statusBadge}
+                </span>
+              </div>
             </div>
 
             {/* Center: Semantic Primary Navigation (expanded at xl to avoid crowding) */}
