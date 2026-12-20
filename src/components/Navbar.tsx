@@ -47,8 +47,11 @@ export function Navbar({
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [drawerClosing, setDrawerClosing] = useState(false);
+  const [bgmToastVisible, setBgmToastVisible] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
   const closeTimerRef = useRef<number | null>(null);
+  const bgmMountedRef = useRef(false);
+  const bgmToastTimerRef = useRef<number | null>(null);
   const spriteTapCountRef = useRef(0);
   const spriteTapTimerRef = useRef<number | null>(null);
 
@@ -164,6 +167,33 @@ export function Navbar({
       window.removeEventListener('resize', handleResize);
     };
   }, [mobileMenuOpen, closeDrawer, clearCloseTimer, playBlip]);
+
+  // Brief non-blocking "Now playing" cue when BGM turns ON (skips initial mount)
+  useEffect(() => {
+    if (!bgmMountedRef.current) {
+      bgmMountedRef.current = true;
+      return;
+    }
+    if (bgmToastTimerRef.current !== null) {
+      window.clearTimeout(bgmToastTimerRef.current);
+      bgmToastTimerRef.current = null;
+    }
+    if (bgmEnabled) {
+      setBgmToastVisible(true);
+      bgmToastTimerRef.current = window.setTimeout(() => {
+        setBgmToastVisible(false);
+        bgmToastTimerRef.current = null;
+      }, 2600);
+    } else {
+      setBgmToastVisible(false);
+    }
+    return () => {
+      if (bgmToastTimerRef.current !== null) {
+        window.clearTimeout(bgmToastTimerRef.current);
+        bgmToastTimerRef.current = null;
+      }
+    };
+  }, [bgmEnabled]);
 
   return (
     <>
@@ -396,6 +426,17 @@ export function Navbar({
           </div>
         )}
       </header>
+
+      {bgmToastVisible && (
+        <aside
+          role="status"
+          aria-live="polite"
+          className="bgm-toast pixel-box font-pixel-body text-xs font-bold text-dmg-ink"
+        >
+          <PixelMusicIcon className="h-3.5 w-3.5 text-dmg-accent" />
+          <span>Now playing: Littleroot Town</span>
+        </aside>
+      )}
     </>
   );
 }

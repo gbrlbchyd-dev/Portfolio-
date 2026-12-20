@@ -116,6 +116,7 @@ html[data-theme="cyanotype"] body {
 }
 
 [data-theme="navy"] {
+  color-scheme: dark;
   --bg-canvas: #0D1924;
   --bg-surface: #142434;
   --bg-surface-hover: #1C3145;
@@ -141,6 +142,7 @@ html[data-theme="cyanotype"] body {
 }
 
 [data-theme="amber"] {
+  color-scheme: dark;
   --bg-canvas: #141210;
   --bg-surface: #1F1B17;
   --bg-surface-hover: #2B251F;
@@ -1167,7 +1169,7 @@ dialog.retro-terminal-dialog {
 .secret-toast {
   position: fixed;
   right: 1rem;
-  bottom: 1rem;
+  bottom: calc(58px + env(safe-area-inset-bottom, 0px));
   z-index: 80;
   width: min(24rem, calc(100vw - 2rem));
   opacity: 1;
@@ -1176,21 +1178,33 @@ dialog.retro-terminal-dialog {
     transform var(--dur-ui) var(--ease-smooth);
 }
 
-@media (max-width: 639px) {
-  .secret-toast {
-    bottom: 5rem;
-  }
+.bgm-toast {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(58px + env(safe-area-inset-bottom, 0px));
+  z-index: 75;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.7rem;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity var(--dur-ui) var(--ease-smooth),
+    transform var(--dur-ui) var(--ease-smooth);
 }
 
 @starting-style {
-  .secret-toast {
+  .secret-toast,
+  .bgm-toast {
     opacity: 0;
     transform: translate3d(0, 10px, 0);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .secret-toast {
+  .secret-toast,
+  .bgm-toast {
     transform: none !important;
     transition: opacity 100ms linear;
   }
