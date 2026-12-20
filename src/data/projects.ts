@@ -116,7 +116,7 @@ export const CERTIFICATIONS: CredentialEntry[] = [
     issuer: 'SkillFront',
     issued: 'Dec 2026',
     credentialId: '78313292461447',
-    credentialUrl: '',
+    credentialUrl: 'https://www.skillfront.com/Badges/78313292461447',
     skills: ['ISO 27001', 'Information Security', 'ISMS'],
     imageSrc: '/assets/certs/skillfront-iso-27001.jpg',
     imageAlt:
@@ -129,7 +129,7 @@ export const CERTIFICATIONS: CredentialEntry[] = [
     issuer: 'SkillFront',
     issued: 'Dec 2026',
     credentialId: '06828426086663',
-    credentialUrl: '',
+    credentialUrl: 'https://www.skillfront.com/Badges/06828426086663',
     skills: ['ISO 20000', 'ITSM', 'Service Management'],
     imageSrc: '/assets/certs/skillfront-iso-20000.jpg',
     imageAlt:
@@ -143,11 +143,12 @@ export const CERTIFICATIONS: CredentialEntry[] = [
     issued: 'Dec 2026',
     expires: 'No expiration',
     credentialId: '1f2d715a-1af0-4292-a86d-b79316b03395',
-    credentialUrl: '',
+    credentialUrl:
+      'https://www.apollographql.com/tutorials/certifications/1f2d715a-1af0-4292-a86d-b79316b03395',
     skills: ['GraphQL', 'Apollo Server', 'Apollo Client'],
     imageSrc: '/assets/certs/apollo-graphql-associate.jpg',
     imageAlt:
-      'Apollo Certified Graph Developer - Associate credential awarded to Gabriel Bichayda on 12/9/2026',
+      'Apollo Certified Graph Developer - Associate landscape certificate and badge awarded to Gabriel Bichayda on 12/9/2026',
   },
   {
     id: 'neo4j-graph-data-science',
@@ -169,7 +170,8 @@ export const CERTIFICATIONS: CredentialEntry[] = [
     issuer: 'Neo4j GraphAcademy',
     issued: 'Dec 2026',
     credentialId: 'f66af2b9-ff9a-4b00-900e-91597ee210d9',
-    credentialUrl: '',
+    credentialUrl:
+      'https://graphacademy.neo4j.com/c/f66af2b9-ff9a-4b00-900e-91597ee210d9',
     skills: ['Neo4j', 'Generative AI', 'GraphRAG'],
     imageSrc: '/assets/certs/neo4j-generative-ai.jpg',
     imageAlt:
@@ -239,6 +241,34 @@ export const CERTIFICATIONS: CredentialEntry[] = [
     imageSrc: '/assets/certs/splunk-cybersecurity-awareness.jpg',
     imageAlt:
       'Splunk Certificate of Completion for Introduction to Cybersecurity Awareness eLearning awarded to Gabriel Bichayda on 09-DEC-2026',
+  },
+  {
+    id: 'claude-ai-fluency',
+    kind: 'training',
+    title: 'AI Fluency: Framework and foundations',
+    issuer: 'Claude Academy',
+    issued: '13 Dec 2026',
+    credentialId: '5055623db03775f6b065358f7c8fdb36',
+    credentialUrl:
+      'https://academy.claude.com/verify/5055623db03775f6b065358f7c8fdb36',
+    skills: ['AI Fluency', 'Prompting', 'Responsible AI'],
+    imageSrc: '/assets/certs/claude-ai-fluency.jpg',
+    imageAlt:
+      'Claude Academy course completion badge for AI Fluency: Framework and foundations presented to Gabriel Bichayda on December 13, 2026',
+  },
+  {
+    id: 'google-cloud-gen-ai',
+    kind: 'training',
+    title: 'Introduction to Generative AI',
+    issuer: 'Google Cloud',
+    issued: 'Dec 2026',
+    credentialId: '30260584',
+    credentialUrl:
+      'https://www.skills.google/public_profiles/382b30f1-a403-4e4c-9634-2f5e02f2f180/badges/30260584',
+    skills: ['Generative AI', 'LLMs', 'Google Cloud'],
+    imageSrc: '/assets/certs/google-cloud-gen-ai.png',
+    imageAlt:
+      'Google Cloud completion badge for Introduction to Generative AI',
   },
 ];
 
