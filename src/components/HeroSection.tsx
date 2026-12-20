@@ -94,7 +94,7 @@ export function HeroSection({ onExploreProjects }: HeroSectionProps) {
           </p>
 
           <div
-            className="hero-enter mt-6 flex flex-wrap items-center justify-center md:justify-start gap-3"
+            className="hero-enter mt-6 grid grid-cols-2 sm:flex sm:flex-wrap items-center sm:justify-center md:justify-start gap-3"
             style={{ '--stagger-index': 4 } as React.CSSProperties}
           >
             <button
@@ -104,7 +104,7 @@ export function HeroSection({ onExploreProjects }: HeroSectionProps) {
                 onExploreProjects();
               }}
               onMouseEnter={() => playBlip('hover')}
-              className="pixel-btn pixel-btn--primary"
+              className="pixel-btn pixel-btn--primary col-span-2 w-full sm:w-auto"
             >
               <span>View Projects</span>
               <span aria-hidden="true">↓</span>
@@ -116,7 +116,7 @@ export function HeroSection({ onExploreProjects }: HeroSectionProps) {
               rel="noopener noreferrer"
               onClick={() => playBlip('click')}
               onMouseEnter={() => playBlip('hover')}
-              className="pixel-btn"
+              className="pixel-btn w-full sm:w-auto"
             >
               <span>LinkedIn</span>
               <PixelExternalIcon />
@@ -128,7 +128,7 @@ export function HeroSection({ onExploreProjects }: HeroSectionProps) {
               rel="noopener noreferrer"
               onClick={() => playBlip('click')}
               onMouseEnter={() => playBlip('hover')}
-              className="pixel-btn"
+              className="pixel-btn w-full sm:w-auto"
             >
               <PixelGitHubIcon />
               <span>GitHub</span>
