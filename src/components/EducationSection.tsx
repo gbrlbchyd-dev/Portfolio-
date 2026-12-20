@@ -22,7 +22,11 @@ export function EducationSection() {
         <div className="h-[2px] flex-1 bg-dmg-ink" aria-hidden="true" />
       </div>
 
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+      <div
+        className={`grid grid-cols-1 gap-5 ${
+          EDUCATION.length > 1 ? 'md:grid-cols-2' : ''
+        }`}
+      >
         {EDUCATION.map((edu) => (
           <article
             key={edu.id}

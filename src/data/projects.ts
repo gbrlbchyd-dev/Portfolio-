@@ -98,7 +98,8 @@ export const LINKEDIN_PROFILE: LinkedInProfile = {
   displayName: 'Gabriel Bichayda',
   headline: 'Aspiring Software Engineer · Information Systems (System & Network Security)',
   location: 'Alaminos, Laguna',
-  education: 'Replace with your school & degree from LinkedIn',
+  education:
+    'Pamantasan ng Lungsod ng San Pablo · BS Information Systems (System & Network Security)',
   handle: 'in/gabriel-bichayda-686878452',
   url: SOCIAL_LINKS.linkedinUrl,
   availability: 'Open to full-time & contract roles',
@@ -365,52 +366,37 @@ export const PROJECTS: Project[] = [
 
 export const QUEST_LOG: QuestEntry[] = [
   {
-    id: 'pixelforge-labs',
-    period: '2023 – Present',
-    role: 'Senior UI & Design Systems Engineer',
-    organization: 'PixelForge Labs',
-    location: 'Remote',
+    id: 'plsp-project-manager',
+    period: 'Nov 2025 – Present',
+    role: 'Project Manager',
+    organization: 'Pamantasan ng Lungsod ng San Pablo',
+    location: 'Philippines · Hybrid · Full-time',
     summary:
-      'Built and maintained a shared React + TypeScript component library used across product teams, reducing duplicated UI code and standardizing keyboard accessibility.',
-    stack: ['TypeScript', 'React', 'Design Systems', 'A11y'],
+      'Capstone Project: Standalone Student Violation Monitoring System Using Two-Factor Authentication Algorithm With Descriptive Analytics For Marcelino Fule Memorial College',
+    stack: [
+      'Project Management',
+      '2FA',
+      'RBAC',
+      'Descriptive Analytics',
+      'P2P / LAN',
+    ],
     status: 'CURRENT',
-  },
-  {
-    id: 'retrocloud-commerce',
-    period: '2020 – 2023',
-    role: 'Full-Stack Engineer',
-    organization: 'RetroCloud Commerce',
-    location: 'Manila, PH',
-    summary:
-      'Owned checkout API endpoints in Node.js and PostgreSQL alongside responsive storefront flows, improving reliability and mobile form usability.',
-    stack: ['Node.js', 'PostgreSQL', 'Tailwind', 'REST'],
-    status: 'PREV',
-  },
-  {
-    id: 'indiebyte-studio',
-    period: '2018 – 2020',
-    role: 'Frontend Engineer',
-    organization: 'IndieByte Studio',
-    location: 'Manila, PH',
-    summary:
-      'Shipped browser-based creative tools using Canvas, WebGL, and Web Audio APIs with a focus on low bundle weight and smooth frame pacing.',
-    stack: ['WebGL', 'WebAudio', 'Canvas', 'Vite'],
-    status: 'PREV',
   },
 ];
 
-// Replace with your exact school / degree / dates from LinkedIn Education
 export const EDUCATION: EducationEntry[] = [
   {
-    id: 'primary-school',
-    school: 'Replace With Your School / University',
-    degree: 'Replace With Your Degree / Program',
-    fieldOfStudy: 'Field of Study',
-    period: '20XX – 20XX',
-    location: 'Philippines',
-    honors: 'Replace with honors, Latin honors, or thesis topic (optional).',
-    activities: 'Organizations, clubs, or leadership roles (optional).',
-    highlights: ['Relevant Coursework', 'Capstone / Thesis'],
+    id: 'plsp-bsis',
+    school: 'Pamantasan ng Lungsod ng San Pablo',
+    degree: 'BS Information Systems',
+    fieldOfStudy: 'System and Network Security',
+    period: 'Sep 2023 – Present',
+    location: 'San Pablo City, Laguna',
+    highlights: [
+      'System & Network Security',
+      'Capstone Project Manager',
+      'Student Violation Monitoring System',
+    ],
   },
 ];
 
