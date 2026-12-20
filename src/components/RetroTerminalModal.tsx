@@ -3,13 +3,13 @@ import {
   AI_TOOLS,
   CERTIFICATIONS,
   CTF_FLAG,
-  CTF_FLAG_B64,
   EDUCATION,
   LINKEDIN_PROFILE,
   PROFILE,
   PROJECTS,
   QUEST_LOG,
   SECRET_IDS,
+  SECRET_NOTE,
   SOCIAL_LINKS,
   TECH_STACK,
   THEME_LABELS,
@@ -42,6 +42,8 @@ const COMMANDS = [
   'skills',
   'contact',
   'theme',
+  'secret',
+  'flag',
   'ctf',
   'secrets',
   'clear',
@@ -77,7 +79,7 @@ const VIRTUAL_FILES: Record<string, () => string> = {
   'contact.txt': () =>
     `Email:    ${SOCIAL_LINKS.email}\nLinkedIn: ${LINKEDIN_PROFILE.url}\nGitHub:   ${SOCIAL_LINKS.githubUrl}`,
   '.secret': () =>
-    `[HIDDEN NOTE]\nBase64 challenge: ${CTF_FLAG_B64}\nDecode it and submit with: ctf <flag>`,
+    `[HIDDEN NOTE]\n${SECRET_NOTE}\nNice find! You uncovered Secret #3.`,
 };
 
 function supportsTopLayerExit(): boolean {
@@ -244,7 +246,7 @@ export function RetroTerminalModal({ open, onClose }: RetroTerminalModalProps) {
               '  skills        Tech stack & AI tools\n' +
               '  contact       Email & social links\n' +
               '  theme <name>  ice | pocket | navy | amber | dmg\n' +
-              '  ctf <flag>    Submit mini-CTF flag\n' +
+              '  secret        Reveal the hidden dotfile secret\n' +
               '  secrets       Check discovered secrets (X/3)\n' +
               '  clear         Clear screen\n' +
               '  exit          Close terminal',
@@ -301,13 +303,13 @@ export function RetroTerminalModal({ open, onClose }: RetroTerminalModalProps) {
           appendLines([{ kind: 'err', text: `cat: ${arg}: No such file` }]);
           return;
         }
+        if (arg === '.secret') {
+          unlockSecret('ctf');
+          appendLines([{ kind: 'accent', text: reader() }]);
+          return;
+        }
         playBlip('click');
-        appendLines([
-          {
-            kind: arg === '.secret' ? 'accent' : 'out',
-            text: reader(),
-          },
-        ]);
+        appendLines([{ kind: 'out', text: reader() }]);
         return;
       }
 
@@ -387,23 +389,20 @@ export function RetroTerminalModal({ open, onClose }: RetroTerminalModalProps) {
         return;
       }
 
+      case 'secret':
+      case 'flag': {
+        unlockSecret('ctf');
+        appendLines([{ kind: 'accent', text: VIRTUAL_FILES['.secret']() }]);
+        return;
+      }
+
       case 'ctf': {
-        if (!arg) {
-          playBlip('click');
-          appendLines([
-            {
-              kind: 'out',
-              text: `Usage: ctf <flag> (Hint: run "cat .secret")`,
-            },
-          ]);
-          return;
-        }
-        if (arg === CTF_FLAG) {
+        if (!arg || arg.toLowerCase() === CTF_FLAG.toLowerCase()) {
           unlockSecret('ctf');
           appendLines([
             {
               kind: 'accent',
-              text: `ACCESS GRANTED! Flag verified: ${CTF_FLAG}\nNice recon work.`,
+              text: `${VIRTUAL_FILES['.secret']()}\n(No puzzle required — running "cat .secret" works too!)`,
             },
           ]);
           return;
@@ -411,8 +410,8 @@ export function RetroTerminalModal({ open, onClose }: RetroTerminalModalProps) {
         playBlip('click');
         appendLines([
           {
-            kind: 'err',
-            text: `Invalid flag "${arg}". Hint: inspect HTML source or "cat .secret".`,
+            kind: 'out',
+            text: 'No puzzle required anymore — try running "cat .secret" or "secret".',
           },
         ]);
         return;
@@ -571,7 +570,7 @@ export function RetroTerminalModal({ open, onClose }: RetroTerminalModalProps) {
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="help, neofetch, cat .secret, ctf <flag>"
+            placeholder="help, neofetch, ls, cat .secret"
             className="retro-terminal-input"
           />
           <button
