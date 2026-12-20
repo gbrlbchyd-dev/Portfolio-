@@ -1,6 +1,12 @@
 export type SoundEffectType = 'hover' | 'click' | 'success';
 
-export type HardwareTheme = 'blueprint' | 'pocket' | 'navy' | 'amber' | 'dmg';
+export type HardwareTheme =
+  | 'blueprint'
+  | 'cyanotype'
+  | 'pocket'
+  | 'navy'
+  | 'amber'
+  | 'dmg';
 
 export type SecretId = 'konami' | 'terminal' | 'ctf';
 

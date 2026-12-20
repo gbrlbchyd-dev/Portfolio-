@@ -17,6 +17,7 @@ import type {
 
 export const THEME_ORDER: HardwareTheme[] = [
   'blueprint',
+  'cyanotype',
   'pocket',
   'navy',
   'amber',
@@ -26,6 +27,7 @@ export const SECRET_THEME: HardwareTheme = 'dmg';
 
 export const THEME_LABELS: Record<HardwareTheme, string> = {
   blueprint: 'ICE',
+  cyanotype: 'CYANO',
   pocket: 'POCKET',
   navy: 'NAVY',
   amber: 'AMBER',
@@ -34,6 +36,7 @@ export const THEME_LABELS: Record<HardwareTheme, string> = {
 
 export const THEME_CANVAS_COLORS: Record<HardwareTheme, string> = {
   blueprint: '#E4EDF4',
+  cyanotype: '#0A366C',
   pocket: '#D3D7D4',
   navy: '#0D1924',
   amber: '#141210',
