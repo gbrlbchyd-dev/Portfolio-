@@ -392,10 +392,6 @@ export const EDUCATION: EducationEntry[] = [
     fieldOfStudy: 'Major in System and Network Security',
     period: 'Sep 2023 – Present',
     location: 'San Pablo City, Laguna',
-    highlights: [
-      'System & Network Security',
-      'Capstone Project Manager',
-      'Student Violation Monitoring System',
     ],
   },
 ];
