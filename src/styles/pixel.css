@@ -759,7 +759,7 @@ textarea:focus-visible {
 }
 
 /* ==========================================================================
-   Horizontal Selectable Credential Carousel (04 / CERTIFICATIONS)
+   Horizontal Landscape Credential Carousel & Lightbox (04 / CERTIFICATIONS)
    ========================================================================== */
 
 @property --cert-fade-start {
@@ -783,57 +783,6 @@ textarea:focus-visible {
   min-block-size: 44px;
   padding-inline: 0.55rem;
   touch-action: manipulation;
-}
-
-.cert-marker-strip {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
-  touch-action: manipulation;
-  padding: 0.15rem 0.15rem 0.45rem;
-}
-
-.cert-marker-strip::-webkit-scrollbar {
-  display: none;
-}
-
-.cert-marker {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  flex: 0 0 auto;
-  min-block-size: 40px;
-  padding: 0.35rem 0.8rem;
-  font-family: 'Pixelify Sans', 'DMG Pixel Body', monospace;
-  font-size: 0.8125rem;
-  font-weight: 700;
-  line-height: 1.15;
-  white-space: nowrap;
-  color: var(--ink-primary);
-  background-color: var(--bg-surface);
-  border: 2px solid var(--ink-primary);
-  box-shadow: 2px 2px 0px var(--shadow-ink);
-  cursor: pointer;
-  touch-action: manipulation;
-  transition: background-color var(--dur-micro) var(--ease-smooth),
-    color var(--dur-micro) var(--ease-smooth);
-}
-
-.cert-marker:hover {
-  background-color: var(--bg-surface-hover);
-}
-
-.cert-marker[aria-current='true'] {
-  background-color: var(--accent-primary);
-  color: var(--btn-primary-ink);
-}
-
-.cert-marker:active {
-  transform: translate(1px, 1px);
-  box-shadow: 1px 1px 0px var(--shadow-ink);
 }
 
 .cert-carousel-track {
@@ -899,7 +848,7 @@ textarea:focus-visible {
 }
 
 .cert-slide {
-  flex: 0 0 min(88%, 26rem);
+  flex: 0 0 min(90%, 28rem);
   scroll-snap-align: start;
   cursor: pointer;
   transition: transform var(--dur-ui) var(--ease-smooth),
@@ -922,16 +871,145 @@ textarea:focus-visible {
   }
 }
 
+.cert-slide-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  height: 100%;
+  align-items: stretch;
+}
+
 @media (min-width: 768px) {
   .cert-slide {
-    flex: 0 0 min(62%, 27rem);
+    flex: 0 0 min(88%, 44rem);
+  }
+
+  .cert-slide-grid {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    gap: 1.25rem;
   }
 }
 
 @media (min-width: 1024px) {
   .cert-slide {
-    flex: 0 0 min(46%, 28rem);
+    flex: 0 0 min(74%, 49rem);
   }
+}
+
+/* Landscape Certificate Thumbnail Trigger */
+.cert-thumb-btn {
+  display: block;
+  align-self: center;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  touch-action: manipulation;
+}
+
+.cert-thumb-btn:focus-visible {
+  outline: 3px solid var(--ink-primary);
+  outline-offset: 3px;
+}
+
+.cert-thumb-frame {
+  position: relative;
+  aspect-ratio: 16 / 11;
+  width: 100%;
+  overflow: hidden;
+  border: 2px solid var(--ink-primary);
+  background-color: var(--bg-input);
+  box-shadow: 3px 3px 0px var(--shadow-ink);
+  transition: border-color var(--dur-micro) var(--ease-smooth),
+    background-color var(--dur-micro) var(--ease-smooth);
+}
+
+.cert-thumb-btn:hover .cert-thumb-frame,
+.cert-thumb-btn:focus-visible .cert-thumb-frame {
+  border-color: var(--accent-primary);
+  background-color: var(--bg-surface-hover);
+}
+
+.cert-thumb-cue {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.5rem;
+  border: 2px solid var(--ink-primary);
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  font-family: 'Pixelify Sans', 'DMG Pixel Body', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 2px 2px 0px var(--shadow-ink);
+}
+
+.cert-thumb-btn:hover .cert-thumb-cue,
+.cert-thumb-btn:focus-visible .cert-thumb-cue {
+  background-color: var(--accent-primary);
+  color: var(--btn-primary-ink);
+}
+
+/* Bottom-Center Dotted-Line Pagination Indicators */
+.cert-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  margin-top: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.cert-dot-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 36px;
+  min-block-size: 44px;
+  padding: 0 0.35rem;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.cert-dot-line {
+  display: block;
+  inline-size: 18px;
+  block-size: 6px;
+  border: 2px solid var(--ink-primary);
+  background-color: var(--bg-surface);
+  box-shadow: 1px 1px 0px var(--shadow-ink);
+  transition: inline-size var(--dur-ui) var(--ease-smooth),
+    block-size var(--dur-ui) var(--ease-smooth),
+    background-color var(--dur-micro) var(--ease-smooth);
+}
+
+.cert-dot-btn:hover .cert-dot-line {
+  background-color: var(--bg-surface-hover);
+  inline-size: 24px;
+}
+
+.cert-dot-btn[aria-current='true'] .cert-dot-line {
+  inline-size: 42px;
+  block-size: 8px;
+  background-color: var(--accent-primary);
+}
+
+.cert-dot-btn:focus-visible {
+  outline: 3px solid var(--ink-primary);
+  outline-offset: -4px;
+}
+
+/* Wide Native <dialog> Lightbox for Landscape Certificates */
+dialog.cert-lightbox-dialog {
+  max-width: min(56rem, calc(100vw - 2rem));
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -939,7 +1017,8 @@ textarea:focus-visible {
     scroll-behavior: auto;
   }
 
-  .cert-marker,
+  .cert-dot-line,
+  .cert-thumb-frame,
   .cert-slide {
     transition: none !important;
   }

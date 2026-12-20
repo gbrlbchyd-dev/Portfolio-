@@ -118,6 +118,8 @@ export interface CredentialEntry {
   credentialUrl?: string;
   duration?: string;
   skills: string[];
+  imageSrc?: string;
+  imageAlt?: string;
 }
 
 export interface CapabilityTier {
