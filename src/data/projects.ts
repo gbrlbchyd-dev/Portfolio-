@@ -369,8 +369,8 @@ export const QUEST_LOG: QuestEntry[] = [
     id: 'plsp-project-manager',
     period: 'Nov 2025 – Present',
     role: 'Project Manager',
-    organization: 'Pamantasan ng Lungsod ng San Pablo',
-    location: 'Philippines · Hybrid · Full-time',
+    organization: 'Dalubhasaann ng Lungsod ng San Pablo',
+    location: 'Philippines',
     summary:
       'Capstone Project: Standalone Student Violation Monitoring System Using Two-Factor Authentication Algorithm With Descriptive Analytics For Marcelino Fule Memorial College',
     stack: [
@@ -387,9 +387,9 @@ export const QUEST_LOG: QuestEntry[] = [
 export const EDUCATION: EducationEntry[] = [
   {
     id: 'plsp-bsis',
-    school: 'Pamantasan ng Lungsod ng San Pablo',
+    school: 'Dalubhasaan ng Lungsod ng San Pablo',
     degree: 'BS Information Systems',
-    fieldOfStudy: 'System and Network Security',
+    fieldOfStudy: 'Major in System and Network Security',
     period: 'Sep 2023 – Present',
     location: 'San Pablo City, Laguna',
     highlights: [
