@@ -54,6 +54,7 @@ export interface AiToolEntry {
 
 export interface RetroContextValue {
   soundEnabled: boolean;
+  bgmEnabled: boolean;
   crtEnabled: boolean;
   theme: HardwareTheme;
   availableThemes: HardwareTheme[];
@@ -62,6 +63,7 @@ export interface RetroContextValue {
   secretToast: SecretToastState | null;
   prefersReducedMotion: boolean;
   toggleSound: () => void;
+  toggleBgm: () => void;
   toggleCrt: () => void;
   cycleTheme: () => void;
   setTheme: (theme: HardwareTheme) => void;
