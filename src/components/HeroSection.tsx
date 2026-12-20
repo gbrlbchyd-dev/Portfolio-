@@ -41,8 +41,8 @@ export function HeroSection({ onExploreProjects }: HeroSectionProps) {
       className="mx-auto max-w-5xl px-4 pt-10 pb-12 sm:px-6 sm:pt-14 sm:pb-16"
     >
       <div className="grid grid-cols-1 md:grid-cols-[240px_1fr] gap-8 lg:gap-10 items-center">
-        {/* Left Column: Stepped Portrait Frame + Location Badge (static, stays opacity: 1 for LCP) */}
-        <div className="relative mx-auto w-[220px] sm:w-[240px] pb-3">
+        {/* Left Column: Stepped Portrait Frame (static, stays opacity: 1 for LCP) */}
+        <div className="relative mx-auto w-[220px] sm:w-[240px]">
           <div className="pixel-box p-1.5">
             <div className="aspect-square w-full overflow-hidden border-2 border-dmg-ink bg-dmg-muted">
               <img
@@ -58,10 +58,6 @@ export function HeroSection({ onExploreProjects }: HeroSectionProps) {
               />
             </div>
           </div>
-
-          <span className="pixel-badge absolute bottom-0 left-1/2 -translate-x-1/2 whitespace-nowrap z-10">
-            {PROFILE.location}
-          </span>
         </div>
 
         {/* Right Column: Eyebrow, Fluid H1, Role, Readable Bio, Action Row */}
