@@ -142,8 +142,8 @@ export const NAV_ITEMS: NavItem[] = [
   { id: 'home', label: 'Home', href: '#home' },
   { id: 'projects', label: 'Projects', href: '#projects' },
   { id: 'experience', label: 'Experience', href: '#experience' },
+  { id: 'education', label: 'Education', href: '#education' },
   { id: 'certifications', label: 'Certs', href: '#certifications' },
-  { id: 'ai-tools', label: 'AI Tools', href: '#ai-tools' },
   { id: 'contact', label: 'Contact', href: '#contact' },
 ];
 
