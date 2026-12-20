@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
-import { RetroProvider } from './context/RetroContext';
+import { RetroProvider, useRetro } from './context/RetroContext';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { ProjectsSection } from './components/ProjectsSection';
@@ -9,18 +9,85 @@ import { CertificationsSection } from './components/CertificationsSection';
 import { UtilityDock } from './components/UtilityDock';
 import { CrtOverlay } from './components/CrtOverlay';
 import { PixelTouchPointer } from './components/PixelTouchPointer';
+import { SecretToast } from './components/SecretToast';
 import { useScrollReveal } from './hooks/useScrollReveal';
+import { useKonamiCode } from './hooks/useKonamiCode';
+import { logConsoleEasterEgg } from './utils/consoleEgg';
 import type { ModalState } from './components/ProjectDemoModal';
 import { PROFILE, SOCIAL_LINKS } from './data/projects';
 import type { NavSectionId, Project } from './types/portfolio';
 
 const ProjectDemoModal = lazy(() => import('./components/ProjectDemoModal'));
+const RetroTerminalModal = lazy(() => import('./components/RetroTerminalModal'));
+
+function isEditableElement(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  const tag = target.tagName;
+  return (
+    tag === 'INPUT' ||
+    tag === 'TEXTAREA' ||
+    tag === 'SELECT' ||
+    target.isContentEditable
+  );
+}
 
 function PortfolioShell() {
+  const { unlockSecret, playBlip } = useRetro();
   const [activeSection, setActiveSection] = useState<NavSectionId>('home');
   const [modal, setModal] = useState<ModalState>({ kind: 'closed' });
+  const [terminalOpen, setTerminalOpen] = useState(false);
 
   useScrollReveal();
+
+  // Print one-shot styled DevTools console greeting & mini-CTF clue
+  useEffect(() => {
+    logConsoleEasterEgg();
+  }, []);
+
+  // Konami Code (↑↑↓↓←→←→BA) unlocks Classic Game Boy DMG Green palette
+  const handleKonamiUnlock = useCallback(() => {
+    unlockSecret('konami');
+  }, [unlockSecret]);
+  useKonamiCode(handleKonamiUnlock);
+
+  const openTerminal = useCallback(() => {
+    playBlip('click');
+    setModal({ kind: 'closed' });
+    setTerminalOpen(true);
+    unlockSecret('terminal');
+  }, [playBlip, unlockSecret]);
+
+  // Global terminal shortcuts: ` (backtick outside inputs) or Ctrl/Cmd + K
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setTerminalOpen((prev) => {
+          const next = !prev;
+          if (next) {
+            setModal({ kind: 'closed' });
+            unlockSecret('terminal');
+          }
+          return next;
+        });
+        return;
+      }
+
+      if (
+        event.key === '`' &&
+        !event.metaKey &&
+        !event.ctrlKey &&
+        !event.altKey &&
+        !isEditableElement(event.target)
+      ) {
+        event.preventDefault();
+        openTerminal();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [openTerminal, unlockSecret]);
 
   useEffect(() => {
     const sectionIds: NavSectionId[] = [
@@ -140,6 +207,15 @@ function PortfolioShell() {
             >
               Top ↑
             </a>
+            <button
+              type="button"
+              onClick={openTerminal}
+              aria-label="Open retro terminal"
+              title="Open retro terminal (Ctrl+K or `)"
+              className="footer-egg-btn"
+            >
+              &gt;_
+            </button>
           </nav>
         </div>
       </footer>
@@ -149,6 +225,15 @@ function PortfolioShell() {
           <ProjectDemoModal modal={modal} onClose={handleCloseModal} />
         </Suspense>
       )}
+      {terminalOpen && (
+        <Suspense fallback={null}>
+          <RetroTerminalModal
+            open={terminalOpen}
+            onClose={() => setTerminalOpen(false)}
+          />
+        </Suspense>
+      )}
+      <SecretToast />
       <CrtOverlay />
       <PixelTouchPointer />
     </div>

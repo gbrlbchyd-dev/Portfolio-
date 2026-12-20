@@ -1,4 +1,13 @@
 <!doctype html>
+<!--
+  ┌──────────────────────────────────────────────────────┐
+  │  GAME BOY DMG // INSPECTOR'S NOTE                    │
+  │  Curiosity pays off! Try:                            │
+  │  • Konami Code: ↑ ↑ ↓ ↓ ← → ← → B A (or 7× sprite)   │
+  │  • Terminal:    ` or Ctrl/Cmd + K (or footer >_)     │
+  │  • Mini-CTF:    RkxBR3tkbWdfMHg0N180Mn0=             │
+  └──────────────────────────────────────────────────────┘
+-->
 <html lang="en" class="scroll-smooth" data-theme="blueprint">
   <head>
     <meta charset="UTF-8" />
@@ -26,6 +35,11 @@
         background-color: #141210;
         color: #f5e7d0;
       }
+      html[data-theme='dmg'],
+      html[data-theme='dmg'] body {
+        background-color: #c8d3a4;
+        color: #1b2613;
+      }
     </style>
     <script>
       (function () {
@@ -34,10 +48,12 @@
           pocket: '#D3D7D4',
           navy: '#0D1924',
           amber: '#141210',
+          dmg: '#C8D3A4',
         };
         try {
           var saved = window.localStorage.getItem('dmg-portfolio:theme');
-          if (saved && colors[saved]) {
+          var dmgOk = window.localStorage.getItem('dmg-portfolio:dmg-unlocked') === 'true';
+          if (saved && colors[saved] && (saved !== 'dmg' || dmgOk)) {
             document.documentElement.dataset.theme = saved;
             var meta = document.querySelector('meta[name="theme-color"]');
             if (meta) meta.setAttribute('content', colors[saved]);

@@ -126,6 +126,32 @@
   --pixel-btn-primary-active-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17' viewBox='0 0 17 17' shape-rendering='crispEdges'%3E%3Crect x='8' y='2' width='3' height='15' fill='%23080705'/%3E%3Crect x='5' y='5' width='9' height='9' fill='%23080705'/%3E%3Crect x='2' y='8' width='15' height='3' fill='%23080705'/%3E%3Crect x='6' y='0' width='3' height='15' fill='%23E2BE85'/%3E%3Crect x='3' y='3' width='9' height='9' fill='%23E2BE85'/%3E%3Crect x='0' y='6' width='15' height='3' fill='%23E2BE85'/%3E%3Crect x='6' y='3' width='3' height='9' fill='%23F7BA59'/%3E%3Crect x='3' y='6' width='9' height='3' fill='%23F7BA59'/%3E%3C/svg%3E");
 }
 
+/* Secret 5th Palette — Classic Game Boy DMG Green (Konami / 7× sprite tap) */
+[data-theme="dmg"] {
+  --bg-canvas: #C8D3A4;
+  --bg-surface: #E2E8CE;
+  --bg-surface-hover: #D6DFBE;
+  --bg-muted: #8B956D;
+  --bg-input: #D4DCBA;
+  --accent-primary: #4A5D3F;
+  --accent-primary-hover: #3B4C32;
+  --ink-primary: #1B2613;
+  --ink-secondary: #3A492E;
+  --btn-primary-ink: #E2E8CE;
+  --border-ink: #1B2613;
+  --shadow-ink: #1B2613;
+  --art-filter: sepia(0.32) hue-rotate(42deg) saturate(0.9) contrast(1.04);
+  --crt-scanline: rgba(27, 38, 19, 0.12);
+  --crt-vignette: rgba(27, 38, 19, 0.16);
+  --pixel-box-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='21' height='21' viewBox='0 0 21 21' shape-rendering='crispEdges'%3E%3Crect x='10' y='4' width='5' height='17' fill='%231B2613'/%3E%3Crect x='7' y='7' width='11' height='11' fill='%231B2613'/%3E%3Crect x='4' y='10' width='17' height='5' fill='%231B2613'/%3E%3Crect x='6' y='0' width='5' height='17' fill='%231B2613'/%3E%3Crect x='3' y='3' width='11' height='11' fill='%231B2613'/%3E%3Crect x='0' y='6' width='17' height='5' fill='%231B2613'/%3E%3Crect x='6' y='3' width='5' height='11' fill='%23E2E8CE'/%3E%3Crect x='3' y='6' width='11' height='5' fill='%23E2E8CE'/%3E%3C/svg%3E");
+  --pixel-btn-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='21' height='21' viewBox='0 0 21 21' shape-rendering='crispEdges'%3E%3Crect x='10' y='4' width='5' height='17' fill='%231B2613'/%3E%3Crect x='7' y='7' width='11' height='11' fill='%231B2613'/%3E%3Crect x='4' y='10' width='17' height='5' fill='%231B2613'/%3E%3Crect x='6' y='0' width='5' height='17' fill='%231B2613'/%3E%3Crect x='3' y='3' width='11' height='11' fill='%231B2613'/%3E%3Crect x='0' y='6' width='17' height='5' fill='%231B2613'/%3E%3Crect x='6' y='3' width='5' height='11' fill='%23E2E8CE'/%3E%3Crect x='3' y='6' width='11' height='5' fill='%23E2E8CE'/%3E%3C/svg%3E");
+  --pixel-btn-hover-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='21' height='21' viewBox='0 0 21 21' shape-rendering='crispEdges'%3E%3Crect x='10' y='4' width='5' height='17' fill='%231B2613'/%3E%3Crect x='7' y='7' width='11' height='11' fill='%231B2613'/%3E%3Crect x='4' y='10' width='17' height='5' fill='%231B2613'/%3E%3Crect x='6' y='0' width='5' height='17' fill='%231B2613'/%3E%3Crect x='3' y='3' width='11' height='11' fill='%231B2613'/%3E%3Crect x='0' y='6' width='17' height='5' fill='%231B2613'/%3E%3Crect x='6' y='3' width='5' height='11' fill='%23D6DFBE'/%3E%3Crect x='3' y='6' width='11' height='5' fill='%23D6DFBE'/%3E%3C/svg%3E");
+  --pixel-btn-active-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17' viewBox='0 0 17 17' shape-rendering='crispEdges'%3E%3Crect x='8' y='2' width='3' height='15' fill='%231B2613'/%3E%3Crect x='5' y='5' width='9' height='9' fill='%231B2613'/%3E%3Crect x='2' y='8' width='15' height='3' fill='%231B2613'/%3E%3Crect x='6' y='0' width='3' height='15' fill='%231B2613'/%3E%3Crect x='3' y='3' width='9' height='9' fill='%231B2613'/%3E%3Crect x='0' y='6' width='15' height='3' fill='%231B2613'/%3E%3Crect x='6' y='3' width='3' height='9' fill='%23D6DFBE'/%3E%3Crect x='3' y='6' width='9' height='3' fill='%23D6DFBE'/%3E%3C/svg%3E");
+  --pixel-btn-primary-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='21' height='21' viewBox='0 0 21 21' shape-rendering='crispEdges'%3E%3Crect x='10' y='4' width='5' height='17' fill='%231B2613'/%3E%3Crect x='7' y='7' width='11' height='11' fill='%231B2613'/%3E%3Crect x='4' y='10' width='17' height='5' fill='%231B2613'/%3E%3Crect x='6' y='0' width='5' height='17' fill='%231B2613'/%3E%3Crect x='3' y='3' width='11' height='11' fill='%231B2613'/%3E%3Crect x='0' y='6' width='17' height='5' fill='%231B2613'/%3E%3Crect x='6' y='3' width='5' height='11' fill='%234A5D3F'/%3E%3Crect x='3' y='6' width='11' height='5' fill='%234A5D3F'/%3E%3C/svg%3E");
+  --pixel-btn-primary-hover-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='21' height='21' viewBox='0 0 21 21' shape-rendering='crispEdges'%3E%3Crect x='10' y='4' width='5' height='17' fill='%231B2613'/%3E%3Crect x='7' y='7' width='11' height='11' fill='%231B2613'/%3E%3Crect x='4' y='10' width='17' height='5' fill='%231B2613'/%3E%3Crect x='6' y='0' width='5' height='17' fill='%231B2613'/%3E%3Crect x='3' y='3' width='11' height='11' fill='%231B2613'/%3E%3Crect x='0' y='6' width='17' height='5' fill='%231B2613'/%3E%3Crect x='6' y='3' width='5' height='11' fill='%233B4C32'/%3E%3Crect x='3' y='6' width='11' height='5' fill='%233B4C32'/%3E%3C/svg%3E");
+  --pixel-btn-primary-active-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17' viewBox='0 0 17 17' shape-rendering='crispEdges'%3E%3Crect x='8' y='2' width='3' height='15' fill='%231B2613'/%3E%3Crect x='5' y='5' width='9' height='9' fill='%231B2613'/%3E%3Crect x='2' y='8' width='15' height='3' fill='%231B2613'/%3E%3Crect x='6' y='0' width='3' height='15' fill='%231B2613'/%3E%3Crect x='3' y='3' width='9' height='9' fill='%231B2613'/%3E%3Crect x='0' y='6' width='15' height='3' fill='%231B2613'/%3E%3Crect x='6' y='3' width='3' height='9' fill='%233B4C32'/%3E%3Crect x='3' y='6' width='9' height='3' fill='%233B4C32'/%3E%3C/svg%3E");
+}
+
 /* Global pixel art crisp rendering */
 img,
 svg,
@@ -1010,6 +1036,122 @@ textarea:focus-visible {
 /* Wide Native <dialog> Lightbox for Landscape Certificates */
 dialog.cert-lightbox-dialog {
   max-width: min(56rem, calc(100vw - 2rem));
+}
+
+/* ==========================================================================
+   Easter Eggs: Retro Security Terminal & Subtle Unlock Toast
+   ========================================================================== */
+
+dialog.retro-terminal-dialog {
+  max-width: min(46rem, calc(100vw - 2rem));
+}
+
+.retro-terminal-screen {
+  border: 2px solid var(--ink-primary);
+  background-color: #0e1611;
+  color: #c8e6a8;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  padding: 0.9rem;
+  max-height: min(54dvh, 24rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.retro-terminal-line-cmd {
+  color: #f4f8fb;
+  font-weight: 700;
+}
+
+.retro-terminal-line-accent {
+  color: #8ce99a;
+}
+
+.retro-terminal-line-err {
+  color: #ffa8a8;
+}
+
+.retro-terminal-prompt {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 2px solid var(--ink-primary);
+  background-color: var(--bg-input);
+  padding: 0.25rem 0.65rem;
+  margin-top: 0.75rem;
+}
+
+.retro-terminal-input {
+  flex: 1;
+  min-width: 0;
+  min-block-size: 40px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-primary);
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.9375rem;
+  outline: none;
+}
+
+.retro-terminal-input:focus-visible {
+  outline: none;
+}
+
+.retro-terminal-prompt:focus-within {
+  outline: 3px solid var(--ink-primary);
+  outline-offset: 2px;
+}
+
+.secret-toast {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 80;
+  width: min(24rem, calc(100vw - 2rem));
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity var(--dur-ui) var(--ease-smooth),
+    transform var(--dur-ui) var(--ease-smooth);
+}
+
+@starting-style {
+  .secret-toast {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .secret-toast {
+    transform: none !important;
+    transition: opacity 100ms linear;
+  }
+}
+
+.footer-egg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 32px;
+  padding: 0.1rem 0.45rem;
+  border: 2px solid transparent;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.footer-egg-btn:hover,
+.footer-egg-btn:focus-visible {
+  color: var(--ink-primary);
+  border-color: var(--ink-primary);
+  background-color: var(--bg-surface);
 }
 
 @media (prefers-reduced-motion: reduce) {
