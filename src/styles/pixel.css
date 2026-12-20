@@ -1160,6 +1160,86 @@ dialog.retro-terminal-dialog {
   background-color: var(--bg-surface);
 }
 
+/* ==========================================================================
+   Final Stage: Spinning Cat Meme Modal
+   ========================================================================== */
+
+dialog.cat-meme-dialog {
+  max-width: min(34rem, calc(100vw - 2rem));
+}
+
+.cat-stage {
+  perspective: 700px;
+}
+
+.cat-turntable {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.cat-shadow {
+  width: 76px;
+  height: 10px;
+  margin-top: 0.35rem;
+  background-color: var(--ink-primary);
+  opacity: 0.22;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes cat-spin-turntable {
+    0% {
+      transform: rotateY(0deg) translate3d(0, 0, 0);
+    }
+    16.67% {
+      transform: rotateY(55deg) translate3d(0, -4px, 0);
+    }
+    33.33% {
+      transform: rotateY(125deg) translate3d(0, -6px, 0);
+    }
+    50% {
+      transform: rotateY(180deg) translate3d(0, -2px, 0);
+    }
+    66.67% {
+      transform: rotateY(235deg) translate3d(0, -6px, 0);
+    }
+    83.33% {
+      transform: rotateY(305deg) translate3d(0, -4px, 0);
+    }
+    100% {
+      transform: rotateY(360deg) translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes cat-shadow-pulse {
+    0%,
+    100% {
+      transform: scaleX(1);
+    }
+    50% {
+      transform: scaleX(0.72);
+    }
+  }
+
+  .cat-turntable.is-spinning {
+    animation: cat-spin-turntable 1.2s steps(1, end) infinite;
+  }
+
+  .cat-turntable.is-spinning.is-turbo {
+    animation-duration: 0.42s;
+  }
+
+  .cat-shadow.is-spinning {
+    animation: cat-shadow-pulse 0.6s steps(2, end) infinite;
+  }
+
+  .cat-shadow.is-spinning.is-turbo {
+    animation-duration: 0.21s;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cert-carousel-track {
     scroll-behavior: auto;

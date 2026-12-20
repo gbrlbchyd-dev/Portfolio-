@@ -19,6 +19,7 @@ import type { NavSectionId, Project } from './types/portfolio';
 
 const ProjectDemoModal = lazy(() => import('./components/ProjectDemoModal'));
 const RetroTerminalModal = lazy(() => import('./components/RetroTerminalModal'));
+const SpinningCatModal = lazy(() => import('./components/SpinningCatModal'));
 
 function isEditableElement(target: EventTarget | null): boolean {
   if (!(target instanceof HTMLElement)) return false;
@@ -36,6 +37,7 @@ function PortfolioShell() {
   const [activeSection, setActiveSection] = useState<NavSectionId>('home');
   const [modal, setModal] = useState<ModalState>({ kind: 'closed' });
   const [terminalOpen, setTerminalOpen] = useState(false);
+  const [catMemeOpen, setCatMemeOpen] = useState(false);
 
   useScrollReveal();
 
@@ -53,6 +55,7 @@ function PortfolioShell() {
   const openTerminal = useCallback(() => {
     playBlip('click');
     setModal({ kind: 'closed' });
+    setCatMemeOpen(false);
     setTerminalOpen(true);
     unlockSecret('terminal');
   }, [playBlip, unlockSecret]);
@@ -230,6 +233,22 @@ function PortfolioShell() {
           <RetroTerminalModal
             open={terminalOpen}
             onClose={() => setTerminalOpen(false)}
+            onTriggerCatMeme={() => {
+              setTerminalOpen(false);
+              setCatMemeOpen(true);
+            }}
+          />
+        </Suspense>
+      )}
+      {catMemeOpen && (
+        <Suspense fallback={null}>
+          <SpinningCatModal
+            open={catMemeOpen}
+            onClose={() => setCatMemeOpen(false)}
+            onBackToTerminal={() => {
+              setCatMemeOpen(false);
+              setTerminalOpen(true);
+            }}
           />
         </Suspense>
       )}
