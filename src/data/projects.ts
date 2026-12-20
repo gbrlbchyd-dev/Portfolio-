@@ -89,6 +89,8 @@ export const LINKEDIN_PROFILE: LinkedInProfile = {
   openTo: ['Frontend Engineering', 'Full-Stack', 'Design Systems'],
 };
 
+// Drop real certificate images (.png / .jpg / .webp) into public/assets/certs/
+// and set `imageSrc: '/assets/certs/your-file.png'` + descriptive `imageAlt`.
 export const CERTIFICATIONS: CredentialEntry[] = [
   {
     id: 'meta-front-end-cert',
@@ -100,6 +102,8 @@ export const CERTIFICATIONS: CredentialEntry[] = [
     credentialId: 'CRED-ID-0001',
     credentialUrl: '',
     skills: ['React', 'TypeScript', 'Web Accessibility'],
+    imageSrc: '',
+    imageAlt: '',
   },
   {
     id: 'cloud-practitioner-cert',
@@ -111,6 +115,8 @@ export const CERTIFICATIONS: CredentialEntry[] = [
     credentialId: 'CRED-ID-0002',
     credentialUrl: '',
     skills: ['Cloud Fundamentals', 'CI/CD', 'Security'],
+    imageSrc: '',
+    imageAlt: '',
   },
   {
     id: 'web-a11y-training',
@@ -122,6 +128,8 @@ export const CERTIFICATIONS: CredentialEntry[] = [
     credentialId: 'TRAIN-ID-0001',
     credentialUrl: '',
     skills: ['WCAG 2.2 AA', 'ARIA', 'Keyboard UX'],
+    imageSrc: '',
+    imageAlt: '',
   },
   {
     id: 'node-api-training',
@@ -131,6 +139,8 @@ export const CERTIFICATIONS: CredentialEntry[] = [
     issued: 'Feb 2024',
     duration: '20 hrs',
     skills: ['Node.js', 'PostgreSQL', 'REST APIs'],
+    imageSrc: '',
+    imageAlt: '',
   },
 ];
 

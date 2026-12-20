@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { CERTIFICATIONS, CREDENTIAL_FILTERS } from '../data/projects';
 import { useRetro } from '../context/RetroContext';
 import type { CredentialFilter } from '../types/portfolio';
@@ -9,7 +9,13 @@ import {
   PixelChevronRightIcon,
   PixelCopyIcon,
   PixelExternalIcon,
+  PixelEyeIcon,
+  PixelImageIcon,
 } from './PixelArtwork';
+
+const CertificatePreviewModal = lazy(
+  () => import('./CertificatePreviewModal'),
+);
 
 function padIndex(value: number): string {
   return String(value).padStart(2, '0');
@@ -19,6 +25,7 @@ export function CertificationsSection() {
   const { playBlip, prefersReducedMotion } = useRetro();
   const [selectedFilter, setSelectedFilter] = useState<CredentialFilter>('all');
   const [activeIndex, setActiveIndex] = useState(0);
+  const [previewIndex, setPreviewIndex] = useState<number | null>(null);
   const [statusMessage, setStatusMessage] = useState('');
   const [copyStatus, setCopyStatus] = useState<{
     id: string;
@@ -124,9 +131,13 @@ export function CertificationsSection() {
     }
     setSelectedFilter(nextFilter);
     setActiveIndex(0);
+    setPreviewIndex(null);
     setStatusMessage('');
     if (trackRef.current) {
-      trackRef.current.scrollTo({ left: 0, behavior: 'instant' as ScrollBehavior });
+      trackRef.current.scrollTo({
+        left: 0,
+        behavior: 'instant' as ScrollBehavior,
+      });
     }
   };
 
@@ -136,6 +147,20 @@ export function CertificationsSection() {
     setCopyStatus({ id, state: ok ? 'copied' : 'failed' });
     window.setTimeout(() => setCopyStatus(null), 2200);
   };
+
+  const handlePreviewOpen = (idx: number) => {
+    playBlip('click');
+    scrollToSlide(idx, false);
+    setPreviewIndex(idx);
+  };
+
+  const handlePreviewNavigate = useCallback(
+    (nextIdx: number) => {
+      setPreviewIndex(nextIdx);
+      scrollToSlide(nextIdx, true);
+    },
+    [scrollToSlide],
+  );
 
   const isLoopable = total >= 3;
   const disablePrev = !isLoopable && safeActiveIndex <= 0;
@@ -161,7 +186,7 @@ export function CertificationsSection() {
       {/* LinkedIn Profile Summary Card */}
       <LinkedInProfileCard />
 
-      {/* Filter Bar + Carousel Controls */}
+      {/* Compact Filter Bar + Carousel Prev/Next Controls */}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div
           className="flex flex-wrap gap-2"
@@ -225,42 +250,14 @@ export function CertificationsSection() {
         </div>
       </div>
 
-      {/* Horizontal Selectable Credential Carousel */}
+      {/* Horizontal Landscape Certificate Carousel */}
       <div
         role="region"
         aria-roledescription="carousel"
         aria-label="Certifications and training carousel"
         className="cert-carousel"
       >
-        {/* Scrollable Selectable Marker Strip */}
-        <nav
-          aria-label="Select a certificate"
-          className="cert-marker-strip mb-4"
-        >
-          {visibleItems.map((entry, idx) => {
-            const isActive = idx === safeActiveIndex;
-            return (
-              <button
-                key={entry.id}
-                type="button"
-                aria-current={isActive ? 'true' : undefined}
-                onClick={() => {
-                  playBlip('click');
-                  scrollToSlide(idx);
-                }}
-                onMouseEnter={() => playBlip('hover')}
-                className="cert-marker"
-              >
-                <span className="font-pixel text-xs">
-                  {padIndex(idx + 1)}
-                </span>
-                <span className="truncate max-w-[14rem]">{entry.title}</span>
-              </button>
-            );
-          })}
-        </nav>
-
-        {/* Scroll-Snap Horizontal Card Track */}
+        {/* Scroll-Snap Horizontal Landscape Track */}
         <div
           ref={trackRef}
           tabIndex={0}
@@ -272,6 +269,9 @@ export function CertificationsSection() {
             const isActive = idx === safeActiveIndex;
             const entryStatus =
               copyStatus?.id === entry.id ? copyStatus.state : null;
+            const hasImage = Boolean(
+              entry.imageSrc && entry.imageSrc.trim().length > 0,
+            );
             const hasValidUrl = Boolean(
               entry.credentialUrl && /^https?:\/\//i.test(entry.credentialUrl),
             );
@@ -292,115 +292,208 @@ export function CertificationsSection() {
                     scrollToSlide(idx);
                   }
                 }}
-                className="cert-slide pixel-box flex flex-col justify-between p-4 sm:p-5"
+                className="cert-slide pixel-box p-4 sm:p-5"
               >
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span
-                      className={`px-2 py-0.5 border-2 border-dmg-ink font-pixel-body text-xs font-bold uppercase ${
-                        entry.kind === 'certification'
-                          ? 'bg-dmg-accent text-dmg-btn-primary-ink'
-                          : 'bg-dmg-input text-dmg-ink'
-                      }`}
-                    >
-                      {entry.kind === 'certification'
-                        ? 'Certification'
-                        : 'Training'}
-                    </span>
-                    <span className="font-pixel-body text-xs font-bold text-dmg-ink-secondary">
-                      Issued {entry.issued}
-                      {entry.expires ? ` · ${entry.expires}` : ''}
-                      {entry.duration ? ` · ${entry.duration}` : ''}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-3 font-pixel text-pixel-sm sm:text-pixel-base text-dmg-ink heading-balance">
-                    {entry.title}
-                  </h3>
-
-                  <p className="mt-1.5 font-pixel-body text-body-sm font-bold text-dmg-ink-secondary">
-                    {entry.issuer}
-                  </p>
-
-                  {entry.credentialId && (
-                    <p className="mt-2 font-pixel-body text-xs text-dmg-ink-secondary">
-                      ID:{' '}
-                      <span className="font-bold text-dmg-ink">
-                        {entry.credentialId}
-                      </span>
-                    </p>
-                  )}
-
-                  <ul
-                    className="mt-3 flex flex-wrap gap-2"
-                    aria-label={`${entry.title} skills`}
+                <div className="cert-slide-grid">
+                  {/* Left: Landscape Certificate Thumbnail Preview Trigger */}
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handlePreviewOpen(idx);
+                    }}
+                    onMouseEnter={() => playBlip('hover')}
+                    aria-label={`Preview certificate: ${entry.title}`}
+                    className="cert-thumb-btn group"
                   >
-                    {entry.skills.map((skill) => (
-                      <li key={skill} className="pixel-tag">
-                        {skill}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                    <div className="cert-thumb-frame">
+                      {hasImage ? (
+                        <img
+                          src={entry.imageSrc}
+                          alt={entry.imageAlt || `${entry.title} certificate`}
+                          loading="lazy"
+                          decoding="async"
+                          className="pixel-photo h-full w-full object-contain bg-dmg-input"
+                        />
+                      ) : (
+                        <div className="flex h-full w-full flex-col items-center justify-center gap-2 p-4 text-center">
+                          <PixelImageIcon className="h-8 w-8 text-dmg-ink-secondary" />
+                          <span className="font-pixel text-xs text-dmg-ink">
+                            CERT IMAGE
+                          </span>
+                          <span className="font-pixel-body text-xs text-dmg-ink-secondary">
+                            Click to preview
+                          </span>
+                        </div>
+                      )}
 
-                {(entry.credentialId || hasValidUrl) && (
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 border-t-2 border-dmg-ink/20 pt-3">
-                    {entry.credentialId ? (
+                      <span
+                        aria-hidden="true"
+                        className="cert-thumb-cue"
+                      >
+                        <PixelEyeIcon className="h-3.5 w-3.5" />
+                        <span>Preview</span>
+                      </span>
+                    </div>
+                  </button>
+
+                  {/* Right: Credential Metadata & Action Bar */}
+                  <div className="flex min-w-0 flex-col justify-between">
+                    <div>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span
+                          className={`px-2 py-0.5 border-2 border-dmg-ink font-pixel-body text-xs font-bold uppercase ${
+                            entry.kind === 'certification'
+                              ? 'bg-dmg-accent text-dmg-btn-primary-ink'
+                              : 'bg-dmg-input text-dmg-ink'
+                          }`}
+                        >
+                          {entry.kind === 'certification'
+                            ? 'Certification'
+                            : 'Training'}
+                        </span>
+                        <span className="font-pixel-body text-xs font-bold text-dmg-ink-secondary">
+                          Issued {entry.issued}
+                          {entry.expires ? ` · ${entry.expires}` : ''}
+                          {entry.duration ? ` · ${entry.duration}` : ''}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-3 font-pixel text-pixel-sm sm:text-pixel-base text-dmg-ink heading-balance">
+                        {entry.title}
+                      </h3>
+
+                      <p className="mt-1.5 font-pixel-body text-body-sm font-bold text-dmg-ink-secondary">
+                        {entry.issuer}
+                      </p>
+
+                      {entry.credentialId && (
+                        <p className="mt-2 font-pixel-body text-xs text-dmg-ink-secondary">
+                          ID:{' '}
+                          <span className="font-bold text-dmg-ink">
+                            {entry.credentialId}
+                          </span>
+                        </p>
+                      )}
+
+                      <ul
+                        className="mt-3 flex flex-wrap gap-2"
+                        aria-label={`${entry.title} skills`}
+                      >
+                        {entry.skills.map((skill) => (
+                          <li key={skill} className="pixel-tag">
+                            {skill}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="mt-4 flex flex-wrap items-center gap-2.5 border-t-2 border-dmg-ink/20 pt-3">
                       <button
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
-                          void handleCopyId(entry.id, entry.credentialId!);
-                        }}
-                        onMouseEnter={() => playBlip('hover')}
-                        className="pixel-btn text-xs"
-                      >
-                        <PixelCopyIcon />
-                        <span>
-                          {entryStatus === 'copied'
-                            ? 'ID Copied'
-                            : entryStatus === 'failed'
-                              ? 'Copy Failed'
-                              : 'Copy ID'}
-                        </span>
-                      </button>
-                    ) : (
-                      <span className="font-pixel-body text-xs text-dmg-ink-secondary">
-                        Completed
-                      </span>
-                    )}
-
-                    {hasValidUrl ? (
-                      <a
-                        href={entry.credentialUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          playBlip('click');
+                          handlePreviewOpen(idx);
                         }}
                         onMouseEnter={() => playBlip('hover')}
                         className="pixel-btn pixel-btn--primary text-xs"
                       >
-                        <span>Verify</span>
-                        <PixelExternalIcon />
-                      </a>
-                    ) : (
-                      <span className="font-pixel-body text-xs font-bold text-dmg-ink-secondary">
-                        ID Listed
-                      </span>
-                    )}
+                        <PixelEyeIcon />
+                        <span>Preview</span>
+                      </button>
+
+                      {entry.credentialId && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            void handleCopyId(entry.id, entry.credentialId!);
+                          }}
+                          onMouseEnter={() => playBlip('hover')}
+                          className="pixel-btn text-xs"
+                        >
+                          <PixelCopyIcon />
+                          <span>
+                            {entryStatus === 'copied'
+                              ? 'ID Copied'
+                              : entryStatus === 'failed'
+                                ? 'Copy Failed'
+                                : 'Copy ID'}
+                          </span>
+                        </button>
+                      )}
+
+                      {hasValidUrl && (
+                        <a
+                          href={entry.credentialUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            playBlip('click');
+                          }}
+                          onMouseEnter={() => playBlip('hover')}
+                          className="pixel-btn text-xs"
+                        >
+                          <span>Verify</span>
+                          <PixelExternalIcon />
+                        </a>
+                      )}
+                    </div>
                   </div>
-                )}
+                </div>
               </article>
             );
           })}
         </div>
 
+        {/* Bottom-Center Dotted-Line Pagination Indicators */}
+        {total > 1 && (
+          <nav
+            aria-label="Certificate slides pagination"
+            className="cert-dots"
+          >
+            {visibleItems.map((entry, idx) => {
+              const isActive = idx === safeActiveIndex;
+              return (
+                <button
+                  key={entry.id}
+                  type="button"
+                  aria-current={isActive ? 'true' : undefined}
+                  aria-label={`Slide ${idx + 1} of ${total}: ${entry.title}`}
+                  onClick={() => {
+                    playBlip('click');
+                    scrollToSlide(idx);
+                  }}
+                  onMouseEnter={() => playBlip('hover')}
+                  className="cert-dot-btn"
+                >
+                  <span className="cert-dot-line" aria-hidden="true" />
+                </button>
+              );
+            })}
+          </nav>
+        )}
+
         <p className="sr-only" role="status" aria-live="polite">
           {statusMessage}
         </p>
       </div>
+
+      {previewIndex !== null && (
+        <Suspense fallback={null}>
+          <CertificatePreviewModal
+            entries={visibleItems}
+            activeIndex={previewIndex}
+            copyStatus={copyStatus}
+            onCopyId={(id, credentialId) => {
+              void handleCopyId(id, credentialId);
+            }}
+            onNavigate={handlePreviewNavigate}
+            onClose={() => setPreviewIndex(null)}
+          />
+        </Suspense>
+      )}
     </section>
   );
 }
