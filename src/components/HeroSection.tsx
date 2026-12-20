@@ -66,8 +66,6 @@ export function HeroSection({ onExploreProjects }: HeroSectionProps) {
             className="hero-enter inline-flex items-center gap-2 border-2 border-dmg-ink bg-dmg-input px-2.5 py-1 font-pixel-body text-xs font-bold uppercase tracking-wide text-dmg-ink"
             style={{ '--stagger-index': 0 } as React.CSSProperties}
           >
-            <span>{PROFILE.statusBadge}</span>
-            <span aria-hidden="true">·</span>
             <span>{PROFILE.location}</span>
           </p>
 
