@@ -29,11 +29,13 @@ export function Navbar({
 }: NavbarProps) {
   const {
     soundEnabled,
+    bgmEnabled,
     crtEnabled,
     theme,
     availableThemes,
     prefersReducedMotion,
     toggleSound,
+    toggleBgm,
     toggleCrt,
     cycleTheme,
     unlockSecret,
@@ -254,6 +256,15 @@ export function Navbar({
               >
                 <button
                   type="button"
+                  aria-pressed={bgmEnabled}
+                  aria-label={`Background music: ${bgmEnabled ? 'on' : 'off'}`}
+                  onClick={toggleBgm}
+                  className="pixel-toggle"
+                >
+                  BGM
+                </button>
+                <button
+                  type="button"
                   aria-pressed={soundEnabled}
                   aria-label={`Sound effects: ${soundEnabled ? 'on' : 'off'}`}
                   onClick={toggleSound}
@@ -334,10 +345,19 @@ export function Navbar({
               </nav>
 
               <div
-                className="mt-2.5 grid grid-cols-3 gap-2 sm:hidden border-t-2 border-dmg-ink/30 pt-2.5"
+                className="mt-2.5 grid grid-cols-2 gap-2 sm:hidden border-t-2 border-dmg-ink/30 pt-2.5"
                 role="group"
                 aria-label="Mobile retro preferences"
               >
+                <button
+                  type="button"
+                  aria-pressed={bgmEnabled}
+                  aria-label={`Background music: ${bgmEnabled ? 'on' : 'off'}`}
+                  onClick={toggleBgm}
+                  className="pixel-toggle justify-center border-dmg-ink"
+                >
+                  BGM
+                </button>
                 <button
                   type="button"
                   aria-pressed={soundEnabled}

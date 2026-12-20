@@ -47,6 +47,9 @@ export const SECRET_NOTE =
   'Always check the dotfiles. Thanks for exploring my portfolio!';
 // Optional: drop your own .gif / .webp into public/assets/ and set '/assets/spinning-cat.gif'
 export const CAT_MEME_SRC: string = '';
+// Optional: drop a licensed / royalty-free .mp3 / .ogg / .wav into public/assets/audio/
+// and set '/assets/audio/your-track.mp3' to override the built-in cozy chiptune loop.
+export const BGM_SRC: string = '';
 
 export const SECRET_LABELS: Record<(typeof SECRET_IDS)[number], string> = {
   konami: 'CLASSIC DMG PALETTE UNLOCKED',
@@ -392,7 +395,6 @@ export const EDUCATION: EducationEntry[] = [
     fieldOfStudy: 'Major in System and Network Security',
     period: 'Sep 2023 – Present',
     location: 'San Pablo City, Laguna',
-    ],
   },
 ];
 

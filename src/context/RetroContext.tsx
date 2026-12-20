@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from 'react';
 import {
+  BGM_SRC,
   SECRET_IDS,
   SECRET_LABELS,
   SECRET_THEME,
@@ -16,6 +17,7 @@ import {
   THEME_ORDER,
   TOTAL_SECRETS,
 } from '../data/projects';
+import { ChiptuneBgmEngine } from '../utils/chiptuneBgm';
 import type {
   HardwareTheme,
   RetroContextValue,
@@ -103,6 +105,7 @@ export function RetroProvider({ children }: { children: ReactNode }) {
   const [soundEnabled, setSoundEnabled] = useState<boolean>(() =>
     readStoredBoolean(STORAGE_KEYS.sound, false),
   );
+  const [bgmEnabled, setBgmEnabled] = useState<boolean>(false);
   const [crtEnabled, setCrtEnabled] = useState<boolean>(() =>
     readStoredBoolean(STORAGE_KEYS.crt, false),
   );
@@ -122,6 +125,7 @@ export function RetroProvider({ children }: { children: ReactNode }) {
   });
 
   const audioCtxRef = useRef<AudioContext | null>(null);
+  const bgmRef = useRef<ChiptuneBgmEngine | null>(null);
   const toastTimerRef = useRef<number | null>(null);
 
   const availableThemes = useMemo<HardwareTheme[]>(
@@ -279,6 +283,36 @@ export function RetroProvider({ children }: { children: ReactNode }) {
     });
   }, [prefersReducedMotion, triggerSquareTone]);
 
+  const toggleBgm = useCallback(() => {
+    if (!bgmRef.current) {
+      bgmRef.current = new ChiptuneBgmEngine(BGM_SRC);
+    }
+    const next = !bgmEnabled;
+    if (next) {
+      bgmRef.current.start();
+    } else {
+      bgmRef.current.pause();
+    }
+    if (soundEnabled && !prefersReducedMotion) {
+      triggerSquareTone('click');
+    }
+    setBgmEnabled(next);
+  }, [bgmEnabled, soundEnabled, prefersReducedMotion, triggerSquareTone]);
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const handleVisibility = () => {
+      if (!bgmRef.current) return;
+      if (document.hidden) {
+        bgmRef.current.pause();
+      } else if (bgmEnabled) {
+        bgmRef.current.start();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+    return () => document.removeEventListener('visibilitychange', handleVisibility);
+  }, [bgmEnabled]);
+
   const toggleCrt = useCallback(() => {
     setCrtEnabled((prev) => {
       const next = !prev;
@@ -319,6 +353,10 @@ export function RetroProvider({ children }: { children: ReactNode }) {
       if (toastTimerRef.current !== null) {
         window.clearTimeout(toastTimerRef.current);
       }
+      if (bgmRef.current) {
+        bgmRef.current.dispose();
+        bgmRef.current = null;
+      }
       if (audioCtxRef.current && audioCtxRef.current.state !== 'closed') {
         void audioCtxRef.current.close();
       }
@@ -328,6 +366,7 @@ export function RetroProvider({ children }: { children: ReactNode }) {
   const value = useMemo<RetroContextValue>(
     () => ({
       soundEnabled,
+      bgmEnabled,
       crtEnabled,
       theme,
       availableThemes,
@@ -336,6 +375,7 @@ export function RetroProvider({ children }: { children: ReactNode }) {
       secretToast,
       prefersReducedMotion,
       toggleSound,
+      toggleBgm,
       toggleCrt,
       cycleTheme,
       setTheme,
@@ -345,6 +385,7 @@ export function RetroProvider({ children }: { children: ReactNode }) {
     }),
     [
       soundEnabled,
+      bgmEnabled,
       crtEnabled,
       theme,
       availableThemes,
@@ -353,6 +394,7 @@ export function RetroProvider({ children }: { children: ReactNode }) {
       secretToast,
       prefersReducedMotion,
       toggleSound,
+      toggleBgm,
       toggleCrt,
       cycleTheme,
       setTheme,
