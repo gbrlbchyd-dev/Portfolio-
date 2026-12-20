@@ -10,6 +10,7 @@ import { UtilityDock } from './components/UtilityDock';
 import { CrtOverlay } from './components/CrtOverlay';
 import { PixelTouchPointer } from './components/PixelTouchPointer';
 import { SecretToast } from './components/SecretToast';
+import { AbbeyRoadCrossing } from './components/AbbeyRoadCrossing';
 import { useScrollReveal } from './hooks/useScrollReveal';
 import { useKonamiCode } from './hooks/useKonamiCode';
 import { logConsoleEasterEgg } from './utils/consoleEgg';
@@ -172,7 +173,7 @@ function PortfolioShell() {
         <UtilityDock />
       </main>
 
-      <footer className="mx-auto max-w-6xl px-4 pt-2 pb-10 sm:px-6">
+      <footer className="mx-auto max-w-6xl px-4 pt-2 pb-[calc(4.5rem+env(safe-area-inset-bottom))] sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-dmg-ink pt-5 font-pixel-body text-sm text-dmg-ink-secondary">
           <p>
             © 2026 {PROFILE.name} · {PROFILE.location}
@@ -222,6 +223,8 @@ function PortfolioShell() {
           </nav>
         </div>
       </footer>
+
+      <AbbeyRoadCrossing />
 
       {modal.kind !== 'closed' && (
         <Suspense fallback={null}>
