@@ -8,8 +8,11 @@ import { useRetro } from '../context/RetroContext';
 import type { NavSectionId } from '../types/portfolio';
 import {
   PixelCharacterSprite,
+  PixelCrtIcon,
   PixelDownloadIcon,
   PixelMenuIcon,
+  PixelMusicIcon,
+  PixelSpeakerIcon,
 } from './PixelArtwork';
 
 interface NavbarProps {
@@ -258,34 +261,38 @@ export function Navbar({
                   type="button"
                   aria-pressed={bgmEnabled}
                   aria-label={`Background music: ${bgmEnabled ? 'on' : 'off'}`}
+                  title={`BGM: ${bgmEnabled ? 'ON' : 'OFF'}`}
                   onClick={toggleBgm}
-                  className="pixel-toggle"
+                  className="pixel-toggle pixel-toggle--icon"
                 >
-                  BGM
+                  <PixelMusicIcon muted={!bgmEnabled} />
                 </button>
                 <button
                   type="button"
                   aria-pressed={soundEnabled}
                   aria-label={`Sound effects: ${soundEnabled ? 'on' : 'off'}`}
+                  title={`SFX: ${soundEnabled ? 'ON' : 'OFF'}`}
                   onClick={toggleSound}
-                  className="pixel-toggle"
+                  className="pixel-toggle pixel-toggle--icon"
                 >
-                  SFX
+                  <PixelSpeakerIcon muted={!soundEnabled} />
                 </button>
                 <button
                   type="button"
                   aria-pressed={crtEnabled}
                   aria-label={`CRT scanline overlay: ${crtEnabled ? 'on' : 'off'}`}
+                  title={`CRT: ${crtEnabled ? 'ON' : 'OFF'}`}
                   onClick={toggleCrt}
-                  className="pixel-toggle"
+                  className="pixel-toggle pixel-toggle--icon"
                 >
-                  CRT
+                  <PixelCrtIcon active={crtEnabled} />
                 </button>
                 <button
                   type="button"
                   data-active={theme !== 'blueprint' ? 'true' : 'false'}
                   onClick={cycleTheme}
                   aria-label={`Color palette: ${THEME_LABELS[theme]}. Click to switch to ${THEME_LABELS[nextTheme]}.`}
+                  title={`Palette: ${THEME_LABELS[theme]}`}
                   className="pixel-toggle"
                 >
                   PAL: {THEME_LABELS[theme]}
@@ -345,7 +352,7 @@ export function Navbar({
               </nav>
 
               <div
-                className="mt-2.5 grid grid-cols-2 gap-2 sm:hidden border-t-2 border-dmg-ink/30 pt-2.5"
+                className="mt-2.5 grid grid-cols-[44px_44px_44px_1fr] gap-2 sm:hidden border-t-2 border-dmg-ink/30 pt-2.5"
                 role="group"
                 aria-label="Mobile retro preferences"
               >
@@ -353,35 +360,39 @@ export function Navbar({
                   type="button"
                   aria-pressed={bgmEnabled}
                   aria-label={`Background music: ${bgmEnabled ? 'on' : 'off'}`}
+                  title={`BGM: ${bgmEnabled ? 'ON' : 'OFF'}`}
                   onClick={toggleBgm}
-                  className="pixel-toggle justify-center border-dmg-ink"
+                  className="pixel-toggle pixel-toggle--icon min-h-[44px] min-w-[44px] justify-center border-dmg-ink"
                 >
-                  BGM
+                  <PixelMusicIcon muted={!bgmEnabled} />
                 </button>
                 <button
                   type="button"
                   aria-pressed={soundEnabled}
                   aria-label={`Sound effects: ${soundEnabled ? 'on' : 'off'}`}
+                  title={`SFX: ${soundEnabled ? 'ON' : 'OFF'}`}
                   onClick={toggleSound}
-                  className="pixel-toggle justify-center border-dmg-ink"
+                  className="pixel-toggle pixel-toggle--icon min-h-[44px] min-w-[44px] justify-center border-dmg-ink"
                 >
-                  SFX
+                  <PixelSpeakerIcon muted={!soundEnabled} />
                 </button>
                 <button
                   type="button"
                   aria-pressed={crtEnabled}
                   aria-label={`CRT scanline overlay: ${crtEnabled ? 'on' : 'off'}`}
+                  title={`CRT: ${crtEnabled ? 'ON' : 'OFF'}`}
                   onClick={toggleCrt}
-                  className="pixel-toggle justify-center border-dmg-ink"
+                  className="pixel-toggle pixel-toggle--icon min-h-[44px] min-w-[44px] justify-center border-dmg-ink"
                 >
-                  CRT
+                  <PixelCrtIcon active={crtEnabled} />
                 </button>
                 <button
                   type="button"
                   data-active={theme !== 'blueprint' ? 'true' : 'false'}
                   onClick={cycleTheme}
                   aria-label={`Color palette: ${THEME_LABELS[theme]}. Click to switch to ${THEME_LABELS[nextTheme]}.`}
-                  className="pixel-toggle justify-center border-dmg-ink"
+                  title={`Palette: ${THEME_LABELS[theme]}`}
+                  className="pixel-toggle min-h-[44px] justify-center border-dmg-ink"
                 >
                   PAL: {THEME_LABELS[theme]}
                 </button>
