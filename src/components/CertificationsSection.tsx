@@ -240,44 +240,11 @@ export function CertificationsSection() {
           })}
         </div>
 
-        <div className="flex items-center gap-2.5">
-          <span className="font-pixel text-pixel-xs text-dmg-ink-secondary tabular-nums">
-            {total > 0
-              ? `${padIndex(safeActiveIndex + 1)} / ${padIndex(total)}`
-              : '00 / 00'}
-          </span>
-
-          <div
-            className="flex items-center gap-1.5"
-            role="group"
-            aria-label="Browse certificates horizontally"
-          >
-            <button
-              type="button"
-              onClick={() => {
-                playBlip('click');
-                scrollToSlide(safeActiveIndex - 1);
-              }}
-              disabled={disablePrev}
-              aria-label="Previous certificate"
-              className="pixel-btn cert-nav-btn px-2.5"
-            >
-              <PixelChevronLeftIcon />
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                playBlip('click');
-                scrollToSlide(safeActiveIndex + 1);
-              }}
-              disabled={disableNext}
-              aria-label="Next certificate"
-              className="pixel-btn cert-nav-btn px-2.5"
-            >
-              <PixelChevronRightIcon />
-            </button>
-          </div>
-        </div>
+        <span className="font-pixel text-pixel-xs text-dmg-ink-secondary tabular-nums">
+          {total > 0
+            ? `${padIndex(safeActiveIndex + 1)} / ${padIndex(total)}`
+            : '00 / 00'}
+        </span>
       </div>
 
       {/* Horizontal Landscape Certificate Carousel */}
@@ -356,14 +323,6 @@ export function CertificationsSection() {
                           </span>
                         </div>
                       )}
-
-                      <span
-                        aria-hidden="true"
-                        className="cert-thumb-cue"
-                      >
-                        <PixelEyeIcon className="h-3.5 w-3.5" />
-                        <span>Preview</span>
-                      </span>
                     </div>
                   </button>
 
@@ -477,44 +436,76 @@ export function CertificationsSection() {
           })}
         </div>
 
-        {/* Bottom-Center Windowed Dotted-Line Pagination (max 5 visible slots) */}
+        {/* Bottom-Center Controls: Prev | Windowed 5-Dash Indicator | Next */}
         {total > 1 && (
-          <nav
-            aria-label="Certificate slides pagination"
-            className="cert-dots"
+          <div
+            className="cert-controls"
+            role="group"
+            aria-label="Browse certificates horizontally"
           >
-            {visibleDotIndices.map((idx) => {
-              const entry = visibleItems[idx];
-              const isActive = idx === safeActiveIndex;
-              const isEdgePip =
-                (idx === dotWindow.start && dotWindow.hasMoreLeft) ||
-                (idx === dotWindow.end && dotWindow.hasMoreRight);
-              const size = isActive ? 'active' : isEdgePip ? 'sm' : 'md';
-              return (
-                <button
-                  key={entry.id}
-                  type="button"
-                  aria-current={isActive ? 'true' : undefined}
-                  aria-label={`Slide ${idx + 1} of ${total}: ${entry.title}`}
-                  onClick={() => {
-                    playBlip('click');
-                    scrollToSlide(idx);
-                  }}
-                  onMouseEnter={() => playBlip('hover')}
-                  data-size={size}
-                  className="cert-dot-btn"
-                >
-                  <span className="cert-dot-line" aria-hidden="true" />
-                </button>
-              );
-            })}
-            {total > MAX_VISIBLE_DOTS && (
-              <span className="sr-only">
-                Showing dots {dotWindow.start + 1} to {dotWindow.end + 1} of{' '}
-                {total}
-              </span>
-            )}
-          </nav>
+            <button
+              type="button"
+              onClick={() => {
+                playBlip('click');
+                scrollToSlide(safeActiveIndex - 1);
+              }}
+              disabled={disablePrev}
+              aria-label="Previous certificate"
+              className="pixel-btn cert-nav-btn"
+            >
+              <PixelChevronLeftIcon />
+            </button>
+
+            <nav
+              aria-label="Certificate slides pagination"
+              className="cert-dots"
+            >
+              {visibleDotIndices.map((idx) => {
+                const entry = visibleItems[idx];
+                const isActive = idx === safeActiveIndex;
+                const isEdgePip =
+                  (idx === dotWindow.start && dotWindow.hasMoreLeft) ||
+                  (idx === dotWindow.end && dotWindow.hasMoreRight);
+                const size = isActive ? 'active' : isEdgePip ? 'sm' : 'md';
+                return (
+                  <button
+                    key={entry.id}
+                    type="button"
+                    aria-current={isActive ? 'true' : undefined}
+                    aria-label={`Slide ${idx + 1} of ${total}: ${entry.title}`}
+                    onClick={() => {
+                      playBlip('click');
+                      scrollToSlide(idx);
+                    }}
+                    onMouseEnter={() => playBlip('hover')}
+                    data-size={size}
+                    className="cert-dot-btn"
+                  >
+                    <span className="cert-dot-line" aria-hidden="true" />
+                  </button>
+                );
+              })}
+              {total > MAX_VISIBLE_DOTS && (
+                <span className="sr-only">
+                  Showing dots {dotWindow.start + 1} to {dotWindow.end + 1} of{' '}
+                  {total}
+                </span>
+              )}
+            </nav>
+
+            <button
+              type="button"
+              onClick={() => {
+                playBlip('click');
+                scrollToSlide(safeActiveIndex + 1);
+              }}
+              disabled={disableNext}
+              aria-label="Next certificate"
+              className="pixel-btn cert-nav-btn"
+            >
+              <PixelChevronRightIcon />
+            </button>
+          </div>
         )}
 
         <p className="sr-only" role="status" aria-live="polite">

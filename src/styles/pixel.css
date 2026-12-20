@@ -958,28 +958,20 @@ textarea:focus-visible {
   background-color: var(--bg-surface-hover);
 }
 
-.cert-thumb-cue {
-  position: absolute;
-  right: 0.5rem;
-  bottom: 0.5rem;
-  display: inline-flex;
+/* Bottom-Center Carousel Controls: Prev | Windowed 5-Dash Dots | Next */
+.cert-controls {
+  display: flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.2rem 0.5rem;
-  border: 2px solid var(--ink-primary);
-  background-color: var(--bg-surface);
-  color: var(--ink-primary);
-  font-family: 'Pixelify Sans', 'DMG Pixel Body', monospace;
-  font-size: 0.75rem;
-  font-weight: 700;
-  line-height: 1;
-  box-shadow: 2px 2px 0px var(--shadow-ink);
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  flex-wrap: nowrap;
 }
 
-.cert-thumb-btn:hover .cert-thumb-cue,
-.cert-thumb-btn:focus-visible .cert-thumb-cue {
-  background-color: var(--accent-primary);
-  color: var(--btn-primary-ink);
+@media (min-width: 640px) {
+  .cert-controls {
+    gap: 0.75rem;
+  }
 }
 
 /* Bottom-Center Windowed Dotted-Line Pagination Indicators (max 5 slots) */
@@ -993,6 +985,10 @@ textarea:focus-visible {
   min-block-size: 44px;
 }
 
+.cert-controls .cert-dots {
+  margin-top: 0;
+}
+
 .cert-dot-btn {
   display: inline-flex;
   align-items: center;
@@ -1004,6 +1000,13 @@ textarea:focus-visible {
   background: transparent;
   cursor: pointer;
   touch-action: manipulation;
+}
+
+@media (max-width: 420px) {
+  .cert-controls .cert-dot-btn {
+    min-inline-size: 30px;
+    padding: 0 0.2rem;
+  }
 }
 
 .cert-dot-line {
