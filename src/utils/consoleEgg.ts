@@ -1,9 +1,9 @@
-import { CTF_FLAG_B64, LINKEDIN_PROFILE, PROFILE, SOCIAL_LINKS } from '../data/projects';
+import { LINKEDIN_PROFILE, PROFILE, SOCIAL_LINKS } from '../data/projects';
 
 let loggedOnce = false;
 
 /**
- * Prints a single styled Game Boy DMG greeting and mini-CTF clue to DevTools Console.
+ * Prints a single styled Game Boy DMG greeting and easter egg hints to DevTools Console.
  */
 export function logConsoleEasterEgg(): void {
   if (loggedOnce || typeof window === 'undefined' || !window.console) return;
@@ -19,7 +19,7 @@ export function logConsoleEasterEgg(): void {
       '%cHello, curious engineer! Secrets hidden on this page:\n' +
         '  1. Classic Palette  -> Try ↑↑↓↓←→←→BA (or tap the navbar sprite 7×)\n' +
         '  2. Retro Terminal   -> Press ` or Ctrl/Cmd + K (or click >_ in footer)\n' +
-        `  3. Mini-CTF Clue    -> Decode "${CTF_FLAG_B64}" and run: ctf <flag>\n\n` +
+        '  3. Hidden Dotfile   -> Open the terminal and run: cat .secret\n\n' +
         `LinkedIn: ${LINKEDIN_PROFILE.url}\n` +
         `GitHub:   ${SOCIAL_LINKS.githubUrl}`,
       'color:#1D5FD1;font-family:monospace;font-size:12px;line-height:1.5;',

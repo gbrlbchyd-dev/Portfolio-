@@ -1117,6 +1117,12 @@ dialog.retro-terminal-dialog {
     transform var(--dur-ui) var(--ease-smooth);
 }
 
+@media (max-width: 639px) {
+  .secret-toast {
+    bottom: 5rem;
+  }
+}
+
 @starting-style {
   .secret-toast {
     opacity: 0;
