@@ -163,7 +163,8 @@ export const CERTIFICATIONS: CredentialEntry[] = [
     issuer: 'Neo4j GraphAcademy',
     issued: 'Dec 2026',
     credentialId: 'd693a102-a6ef-4553-9f3a-7412b962dcfd',
-    credentialUrl: '',
+    credentialUrl:
+      'https://graphacademy.neo4j.com/c/d693a102-a6ef-4553-9f3a-7412b962dcfd',
     skills: ['Neo4j', 'Graph Databases', 'Data Science'],
     imageSrc: '/assets/certs/neo4j-graph-data-science.jpg',
     imageAlt:
@@ -275,6 +276,58 @@ export const CERTIFICATIONS: CredentialEntry[] = [
     imageSrc: '/assets/certs/google-cloud-gen-ai.png',
     imageAlt:
       'Google Cloud completion badge for Introduction to Generative AI',
+  },
+  {
+    id: 'udemy-mastering-c-cpp',
+    kind: 'training',
+    title: 'Mastering C & C++ Programming: From Fundamentals to Advanced',
+    issuer: 'Udemy',
+    issued: 'Oct 2024',
+    duration: '4 hrs',
+    credentialId: 'UC-291231e2-6f53-41e6-b4d4-b476dff5b367',
+    credentialUrl:
+      'https://www.udemy.com/certificate/UC-291231e2-6f53-41e6-b4d4-b476dff5b367/',
+    skills: ['C', 'C++', 'Programming Fundamentals'],
+    imageSrc: '/assets/certs/udemy-mastering-c-cpp.jpg',
+    imageAlt:
+      'Udemy Certificate of Completion for Mastering C & C++ Programming: From Fundamentals to Advanced issued Oct 23, 2024 (4 total hours)',
+  },
+  {
+    id: 'dlsp-beyond-coding-systems-mindset',
+    kind: 'training',
+    title:
+      'Beyond Coding: Developing the Systems Mindset of a Global IT Professional',
+    issuer: 'Dalubhasaan ng Lungsod ng San Pablo (CILA)',
+    issued: '23 Sep 2026',
+    credentialUrl: '',
+    skills: ['Systems Mindset', 'IT Professionalism', 'Webinar'],
+    imageSrc: '/assets/certs/dlsp-beyond-coding-systems-mindset.jpg',
+    imageAlt:
+      'Dalubhasaan ng Lungsod ng San Pablo CILA Certificate of Participation awarded to Gabriel V. Bichayda for Beyond Coding: Developing the Systems Mindset of a Global IT Professional on 23 September 2026',
+  },
+  {
+    id: 'plsp-ethical-hacking-data-security',
+    kind: 'training',
+    title: 'Ethical Hacking and Data Security',
+    issuer: 'Information Systems Club · PLSP',
+    issued: '17 Apr 2026',
+    credentialUrl: '',
+    skills: ['Ethical Hacking', 'Data Security', 'Cybersecurity'],
+    imageSrc: '/assets/certs/plsp-ethical-hacking-data-security.jpg',
+    imageAlt:
+      'Information Systems Club PLSP Certificate of Appreciation awarded to Gabriel V. Bichayda for Ethical Hacking and Data Security seminar on 17 April 2026',
+  },
+  {
+    id: 'plsp-data-analytics-accounting',
+    kind: 'training',
+    title: 'Data Analytics for Accounting and Business Decision Making',
+    issuer: 'Information Systems Club · PLSP',
+    issued: '20 Feb 2026',
+    credentialUrl: '',
+    skills: ['Data Analytics', 'Business Intelligence', 'Decision Making'],
+    imageSrc: '/assets/certs/plsp-data-analytics-accounting.jpg',
+    imageAlt:
+      'Information Systems Club PLSP Certificate of Appreciation awarded to Gabriel V. Bichayda for Data Analytics for Accounting and Business Decision Making seminar on 20 February 2026',
   },
 ];
 
