@@ -1135,77 +1135,28 @@ dialog.cert-lightbox-dialog {
   background-color: var(--bg-input);
 }
 
-/* Responsive Trophy-Case Badge Grid (auto-fill prevents 1-3 badges from stretching full width) */
-.cert-badge-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
-}
-
-@media (min-width: 480px) {
-  .cert-badge-grid {
-    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  }
-}
-
-.cert-badge-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-width: 0;
-}
-
-.cert-badge-plinth-btn {
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-  touch-action: manipulation;
-}
-
-.cert-badge-plinth-btn:focus-visible {
-  outline: 3px solid var(--ink-primary);
-  outline-offset: 3px;
-}
-
-.cert-badge-plinth {
+/* Matted Digital Badge Plaque inside the shared 16:11 carousel slide frame */
+.cert-thumb-frame--badge {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  max-width: 164px;
-  aspect-ratio: 1 / 1;
-  margin-inline: auto;
   padding: 0.75rem;
-  border: 2px solid var(--ink-primary);
-  background-color: var(--bg-input);
-  box-shadow: 3px 3px 0px var(--shadow-ink);
-  transition: border-color var(--dur-micro) var(--ease-smooth),
-    background-color var(--dur-micro) var(--ease-smooth),
-    transform var(--dur-ui) var(--ease-smooth);
 }
 
-/* Ensure dark transparent badge graphics stay legible on dark themes */
-[data-theme='cyanotype'] .cert-badge-plinth,
-[data-theme='navy'] .cert-badge-plinth,
-[data-theme='amber'] .cert-badge-plinth,
+/* Ensure dark/transparent badge graphics stay legible on dark themes (including hover/focus) */
+[data-theme='cyanotype'] .cert-thumb-frame--badge,
+[data-theme='navy'] .cert-thumb-frame--badge,
+[data-theme='amber'] .cert-thumb-frame--badge,
+[data-theme='cyanotype'] .cert-thumb-btn:hover .cert-thumb-frame--badge,
+[data-theme='navy'] .cert-thumb-btn:hover .cert-thumb-frame--badge,
+[data-theme='amber'] .cert-thumb-btn:hover .cert-thumb-frame--badge,
+[data-theme='cyanotype'] .cert-thumb-btn:focus-visible .cert-thumb-frame--badge,
+[data-theme='navy'] .cert-thumb-btn:focus-visible .cert-thumb-frame--badge,
+[data-theme='amber'] .cert-thumb-btn:focus-visible .cert-thumb-frame--badge,
 [data-theme='cyanotype'] .cert-lightbox-badge-stage,
 [data-theme='navy'] .cert-lightbox-badge-stage,
 [data-theme='amber'] .cert-lightbox-badge-stage {
   background-color: rgba(255, 255, 255, 0.92);
-}
-
-.cert-badge-plinth-btn:hover .cert-badge-plinth,
-.cert-badge-plinth-btn:focus-visible .cert-badge-plinth {
-  border-color: var(--accent-primary);
-}
-
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .cert-badge-plinth-btn:hover .cert-badge-plinth {
-    transform: translate3d(0, -2px, 0);
-  }
 }
 
 /* ==========================================================================
