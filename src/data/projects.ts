@@ -249,20 +249,6 @@ export const CERTIFICATIONS: CredentialEntry[] = [
       'Splunk Certificate of Completion for Introduction to Cybersecurity Awareness eLearning awarded to Gabriel Bichayda on 09-DEC-2026',
   },
   {
-    id: 'claude-ai-fluency',
-    kind: 'training',
-    title: 'AI Fluency: Framework and foundations',
-    issuer: 'Claude Academy',
-    issued: '13 Dec 2026',
-    credentialId: '5055623db03775f6b065358f7c8fdb36',
-    credentialUrl:
-      'https://academy.claude.com/verify/5055623db03775f6b065358f7c8fdb36',
-    skills: ['AI Fluency', 'Prompting', 'Responsible AI'],
-    imageSrc: '/assets/certs/claude-ai-fluency.jpg',
-    imageAlt:
-      'Claude Academy course completion badge for AI Fluency: Framework and foundations presented to Gabriel Bichayda on December 13, 2026',
-  },
-  {
     id: 'udemy-mastering-c-cpp',
     kind: 'training',
     title: 'Mastering C & C++ Programming: From Fundamentals to Advanced',
@@ -334,6 +320,21 @@ export const BADGES: CredentialEntry[] = [
     imageSrc: '/assets/badges/google-cloud-gen-ai.png',
     imageAlt:
       'Google Cloud completion badge for Introduction to Generative AI',
+  },
+  {
+    id: 'claude-ai-fluency',
+    kind: 'badge',
+    title: 'AI Fluency: Framework and foundations',
+    issuer: 'Claude Academy',
+    platform: 'Anthropic',
+    issued: '13 Dec 2026',
+    credentialId: '5055623db03775f6b065358f7c8fdb36',
+    credentialUrl:
+      'https://academy.claude.com/verify/5055623db03775f6b065358f7c8fdb36',
+    skills: ['AI Fluency', 'Prompting', 'Responsible AI'],
+    imageSrc: '/assets/badges/claude-ai-fluency.jpg',
+    imageAlt:
+      'Claude Academy course completion badge for AI Fluency: Framework and foundations presented to Gabriel Bichayda on December 13, 2026',
   },
 ];
 
