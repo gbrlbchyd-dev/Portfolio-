@@ -251,7 +251,7 @@ export function CertificationsSection() {
         >
           04 / CERTIFICATIONS &amp; BADGES
         </h2>
-        <div className="hidden sm:block h-[2px] flex-1 bg-dmg-ink" aria-hidden="true" />
+        <div className="h-[2px] min-w-[24px] flex-1 bg-dmg-ink" aria-hidden="true" />
       </div>
 
       {/* WAI-ARIA 2-Tab Switcher (Certificates / Badges) + Live Readout */}
