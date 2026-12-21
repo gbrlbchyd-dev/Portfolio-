@@ -761,14 +761,16 @@ textarea:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-inline-size: 1.5rem;
-  padding: 0.1rem 0.35rem;
-  font-family: 'Pixelify Sans', 'DMG Pixel Body', monospace;
+  min-inline-size: 1.65rem;
+  padding: 0.15rem 0.4rem;
+  font-family: 'DMG Pixel Display', ui-monospace, monospace;
   font-size: 0.75rem;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
   line-height: 1;
   border: 1.5px solid currentColor;
-  opacity: 0.92;
+  opacity: 0.95;
 }
 
 /* Compact bordered tag pills */
