@@ -21,9 +21,9 @@ const config: Config = {
         },
       },
       fontFamily: {
-        pixel: ['"Silkscreen"', '"DMG Pixel Display"', 'monospace'],
-        'pixel-body': ['"Pixelify Sans"', '"DMG Pixel Body"', 'monospace'],
-        mono: ['"Pixelify Sans"', '"DMG Pixel Body"', 'monospace'],
+        pixel: ['"DMG Digits"', '"Silkscreen"', '"DMG Pixel Display"', 'monospace'],
+        'pixel-body': ['"DMG Digits"', '"Pixelify Sans"', '"DMG Pixel Body"', 'monospace'],
+        mono: ['"DMG Digits"', '"Pixelify Sans"', '"DMG Pixel Body"', 'monospace'],
       },
       fontSize: {
         'pixel-xs': ['0.75rem', { lineHeight: '1.35', letterSpacing: '0.03em' }],
