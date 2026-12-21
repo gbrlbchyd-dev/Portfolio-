@@ -1,7 +1,7 @@
 import type {
   AiToolEntry,
   CredentialEntry,
-  CredentialFilter,
+  CredentialTab,
   DeveloperProfile,
   EducationEntry,
   HardwareTheme,
@@ -66,10 +66,9 @@ export const PROJECT_CATEGORIES: { id: ProjectCategory; label: string }[] = [
   { id: 'webgl', label: 'WEBGL' },
 ];
 
-export const CREDENTIAL_FILTERS: { id: CredentialFilter; label: string }[] = [
-  { id: 'all', label: 'ALL' },
-  { id: 'certification', label: 'CERTIFICATION' },
-  { id: 'training', label: 'TRAINING' },
+export const CREDENTIAL_TABS: { id: CredentialTab; label: string }[] = [
+  { id: 'certificates', label: 'CERTIFICATES' },
+  { id: 'badges', label: 'BADGES' },
 ];
 
 // ============================================================================
@@ -264,20 +263,6 @@ export const CERTIFICATIONS: CredentialEntry[] = [
       'Claude Academy course completion badge for AI Fluency: Framework and foundations presented to Gabriel Bichayda on December 13, 2026',
   },
   {
-    id: 'google-cloud-gen-ai',
-    kind: 'training',
-    title: 'Introduction to Generative AI',
-    issuer: 'Google Cloud',
-    issued: 'Dec 2026',
-    credentialId: '30260584',
-    credentialUrl:
-      'https://www.skills.google/public_profiles/382b30f1-a403-4e4c-9634-2f5e02f2f180/badges/30260584',
-    skills: ['Generative AI', 'LLMs', 'Google Cloud'],
-    imageSrc: '/assets/certs/google-cloud-gen-ai.png',
-    imageAlt:
-      'Google Cloud completion badge for Introduction to Generative AI',
-  },
-  {
     id: 'udemy-mastering-c-cpp',
     kind: 'training',
     title: 'Mastering C & C++ Programming: From Fundamentals to Advanced',
@@ -328,6 +313,27 @@ export const CERTIFICATIONS: CredentialEntry[] = [
     imageSrc: '/assets/certs/plsp-data-analytics-accounting.jpg',
     imageAlt:
       'Information Systems Club PLSP Certificate of Appreciation awarded to Gabriel V. Bichayda for Data Analytics for Accounting and Business Decision Making seminar on 20 February 2026',
+  },
+];
+
+// Digital badges stored in public/assets/badges/ (1:1 PNG/WebP emblems).
+// To add a new badge: save its image to public/assets/badges/<name>.png (or .webp)
+// and append an object below. The grid, tab count, lightbox, terminal, and resume update automatically.
+export const BADGES: CredentialEntry[] = [
+  {
+    id: 'google-cloud-gen-ai',
+    kind: 'badge',
+    title: 'Introduction to Generative AI',
+    issuer: 'Google Cloud',
+    platform: 'Google Cloud Skills Boost',
+    issued: 'Dec 2026',
+    credentialId: '30260584',
+    credentialUrl:
+      'https://www.skills.google/public_profiles/382b30f1-a403-4e4c-9634-2f5e02f2f180/badges/30260584',
+    skills: ['Generative AI', 'LLMs', 'Google Cloud'],
+    imageSrc: '/assets/badges/google-cloud-gen-ai.png',
+    imageAlt:
+      'Google Cloud completion badge for Introduction to Generative AI',
   },
 ];
 
@@ -538,6 +544,20 @@ export function formatResumeText(): string {
     return `- ${c.title} — ${c.issuer} (${meta})${linkLine}`;
   }).join('\n');
 
+  const badgeLines = BADGES.map((b) => {
+    const meta = [
+      'Badge',
+      b.platform && b.platform !== b.issuer ? b.platform : null,
+      `Issued ${b.issued}`,
+      b.expires ? `Expires ${b.expires}` : null,
+      b.credentialId ? `ID: ${b.credentialId}` : null,
+    ]
+      .filter(Boolean)
+      .join(' | ');
+    const linkLine = b.credentialUrl ? `\n  Verify: ${b.credentialUrl}` : '';
+    return `- ${b.title} — ${b.issuer} (${meta})${linkLine}`;
+  }).join('\n');
+
   const projectLines = PROJECTS.map(
     (p) =>
       `${p.number} / ${p.title} (${p.year}) — ${p.description}\n  Repo: ${p.codeUrl}`,
@@ -565,6 +585,7 @@ export function formatResumeText(): string {
     '',
     'CERTIFICATIONS & TRAINING',
     certLines,
+    ...(BADGES.length > 0 ? ['', 'DIGITAL BADGES', badgeLines] : []),
     '',
     'SELECTED PROJECTS',
     projectLines,

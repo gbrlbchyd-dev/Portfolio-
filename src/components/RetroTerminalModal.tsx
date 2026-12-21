@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   AI_TOOLS,
+  BADGES,
   CERTIFICATIONS,
   CTF_FLAG,
   EDUCATION,
@@ -69,9 +70,12 @@ const VIRTUAL_FILES: Record<string, () => string> = {
   'projects.log': () =>
     PROJECTS.map((p) => `[${p.number}] ${p.title} (${p.year}) — ${p.description}`).join('\n'),
   'certs.log': () =>
-    CERTIFICATIONS.map(
-      (c, i) => `0${i + 1}. [${c.kind.toUpperCase()}] ${c.title} — ${c.issuer} (${c.issued})`,
-    ).join('\n'),
+    [...CERTIFICATIONS, ...BADGES]
+      .map(
+        (c, i) =>
+          `${String(i + 1).padStart(2, '0')}. [${c.kind.toUpperCase()}] ${c.title} — ${c.issuer} (${c.issued})`,
+      )
+      .join('\n'),
   'skills.json': () =>
     JSON.stringify(
       {

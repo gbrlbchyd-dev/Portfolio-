@@ -148,6 +148,13 @@ export function CertificatePreviewModal({
     return null;
   }
 
+  const isBadge = entry.kind === 'badge';
+  const itemNoun = isBadge ? 'badge' : 'certificate';
+  const chipLabel = isBadge
+    ? 'Badge'
+    : entry.kind === 'certification'
+      ? 'Certification'
+      : 'Training';
   const hasImage = Boolean(entry.imageSrc && entry.imageSrc.trim().length > 0);
   const hasValidUrl = Boolean(
     entry.credentialUrl && /^https?:\/\//i.test(entry.credentialUrl),
@@ -171,12 +178,12 @@ export function CertificatePreviewModal({
             <div className="flex flex-wrap items-center gap-2">
               <span
                 className={`px-2 py-0.5 border-2 border-dmg-ink font-pixel-body text-xs font-bold uppercase ${
-                  entry.kind === 'certification'
+                  entry.kind === 'certification' || isBadge
                     ? 'bg-dmg-accent text-dmg-btn-primary-ink'
                     : 'bg-dmg-input text-dmg-ink'
                 }`}
               >
-                {entry.kind === 'certification' ? 'Certification' : 'Training'}
+                {chipLabel}
               </span>
               <span className="font-pixel-body text-xs font-bold text-dmg-ink-secondary">
                 Issued {entry.issued}
@@ -190,8 +197,11 @@ export function CertificatePreviewModal({
             >
               {entry.title}
             </h2>
-            <p className="mt-1 font-pixel-body text-sm font-bold text-dmg-ink-secondary">
+            <p className="mt-1 font-pixel-body text-sm font-bold text-dmg-ink-secondary break-all">
               {entry.issuer}
+              {entry.platform && entry.platform !== entry.issuer
+                ? ` · ${entry.platform}`
+                : ''}
               {entry.credentialId ? ` · ID: ${entry.credentialId}` : ''}
             </p>
           </div>
@@ -201,31 +211,43 @@ export function CertificatePreviewModal({
             autoFocus
             onClick={requestClose}
             className="pixel-btn shrink-0 px-3"
-            aria-label="Close certificate preview"
+            aria-label={`Close ${itemNoun} preview`}
           >
             X
           </button>
         </div>
 
-        {/* Full Landscape Preview Stage */}
-        <div className="mt-4 overflow-hidden border-2 border-dmg-ink bg-dmg-input">
+        {/* Preview Stage (Centered 1:1 Plinth for Badges / Full Landscape for Certificates) */}
+        <div
+          className={`mt-4 overflow-hidden border-2 border-dmg-ink ${
+            isBadge
+              ? 'cert-lightbox-badge-stage flex items-center justify-center p-6'
+              : 'bg-dmg-input'
+          }`}
+        >
           {hasImage ? (
             <img
               src={entry.imageSrc}
-              alt={entry.imageAlt || `${entry.title} certificate`}
-              className="pixel-photo block max-h-[58dvh] w-full object-contain bg-dmg-input p-2"
+              alt={entry.imageAlt || `${entry.title} ${itemNoun}`}
+              className={
+                isBadge
+                  ? 'block aspect-square max-h-[44dvh] w-full max-w-[320px] object-contain'
+                  : 'pixel-photo block max-h-[58dvh] w-full object-contain bg-dmg-input p-2'
+              }
             />
           ) : (
             <div className="flex aspect-[16/9] max-h-[56dvh] w-full flex-col items-center justify-center gap-3 p-5 text-center">
               <PixelImageIcon className="h-10 w-10 text-dmg-ink-secondary" />
               <div className="space-y-1">
                 <p className="font-pixel text-pixel-xs sm:text-pixel-sm text-dmg-ink">
-                  CERTIFICATE IMAGE PLACEHOLDER
+                  {isBadge
+                    ? 'BADGE IMAGE PLACEHOLDER'
+                    : 'CERTIFICATE IMAGE PLACEHOLDER'}
                 </p>
                 <p className="mx-auto max-w-md font-pixel-body text-sm text-dmg-ink-secondary">
-                  Add your certificate image to{' '}
+                  Add your {itemNoun} image to{' '}
                   <code className="border border-dmg-ink/40 bg-dmg-surface px-1 py-0.5 text-xs font-bold text-dmg-ink">
-                    public/assets/certs/
+                    {isBadge ? 'public/assets/badges/' : 'public/assets/certs/'}
                   </code>{' '}
                   and set <code className="font-bold text-dmg-ink">imageSrc</code> in{' '}
                   <code className="font-bold text-dmg-ink">src/data/projects.ts</code>.
@@ -255,7 +277,7 @@ export function CertificatePreviewModal({
                 onNavigate((safeIndex - 1 + total) % total);
               }}
               disabled={total <= 1}
-              aria-label="Previous certificate preview"
+              aria-label={`Previous ${itemNoun} preview`}
               className="pixel-btn cert-nav-btn"
             >
               <PixelChevronLeftIcon />
@@ -270,7 +292,7 @@ export function CertificatePreviewModal({
                 onNavigate((safeIndex + 1) % total);
               }}
               disabled={total <= 1}
-              aria-label="Next certificate preview"
+              aria-label={`Next ${itemNoun} preview`}
               className="pixel-btn cert-nav-btn"
             >
               <PixelChevronRightIcon />

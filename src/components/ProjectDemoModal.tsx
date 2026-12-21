@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import {
+  BADGES,
   CERTIFICATIONS,
   EDUCATION,
   formatResumeText,
@@ -248,7 +249,8 @@ export function ProjectDemoModal({ modal, onClose }: ProjectDemoModalProps) {
                 ))}
               </ul>
               <p className="pt-2 font-pixel text-xs uppercase">
-                Credentials ({CERTIFICATIONS.length}) &amp; LinkedIn
+                Credentials ({CERTIFICATIONS.length} Certs · {BADGES.length}{' '}
+                {BADGES.length === 1 ? 'Badge' : 'Badges'}) &amp; LinkedIn
               </p>
               <p className="text-xs text-dmg-ink-secondary break-all">
                 {LINKEDIN_PROFILE.url}
