@@ -351,83 +351,9 @@ export const NAV_ITEMS: NavItem[] = [
   { id: 'contact', label: 'Contact', href: '#contact' },
 ];
 
-export const PROJECTS: Project[] = [
-  {
-    id: 'bitquest-synth',
-    number: '01',
-    title: 'BITQUEST SYNTH',
-    category: 'frontend',
-    year: '2026',
-    description: 'Browser-based square-wave synthesizer with an 8-step sequencer.',
-    tags: ['React', 'WebAudio'],
-    thumbnail: '/assets/project-bitquest-synth.png',
-    thumbnailAlt:
-      'Pixel-art desktop synthesizer with an oscilloscope waveform screen, rotary knobs, sliders, and keyboard',
-    demoSummary:
-      'A dependency-free chiptune sequencer built on the Web Audio API with keyboard step controls and clean envelope shaping.',
-    metrics: [
-      { label: 'AUDIO JITTER', value: '<2 ms' },
-      { label: 'BUNDLE', value: '18 KB' },
-      { label: 'DEPS', value: '0 audio' },
-    ],
-    architectureHighlights: [
-      'Lookahead Web Audio scheduler prevents main-thread timer drift.',
-      'Four-voice oscillator graph with smooth gain ramps to avoid clicks.',
-      'Full keyboard pad control and reduced-motion friendly visuals.',
-    ],
-    codeUrl: 'https://github.com/gbrlbchyd-dev?tab=repositories',
-  },
-  {
-    id: 'chipshop-cart',
-    number: '02',
-    title: 'CHIPSHOP CART',
-    category: 'systems',
-    year: '2025',
-    description: 'Accessible storefront demo paired with a retro component kit.',
-    tags: ['Node.js', 'Tailwind'],
-    thumbnail: '/assets/project-chipshop-cart.png',
-    thumbnailAlt:
-      'Pixel-art retro storefront featuring a striped awning, glass front door, and display window',
-    demoSummary:
-      'Sample storefront engine showing optimistic cart updates, keyboard-friendly checkout steps, and high-contrast theming.',
-    metrics: [
-      { label: 'CART TTFB', value: '38 ms' },
-      { label: 'CONTRAST', value: 'WCAG AA' },
-      { label: 'FLOW', value: '3 steps' },
-    ],
-    architectureHighlights: [
-      'Optimistic cart state synced with idempotent Node.js REST endpoints.',
-      '9-slice stepped pixel borders preserve native focus-visible outlines.',
-      'Server-side inventory checks guard against stale checkout quantities.',
-    ],
-    codeUrl: 'https://github.com/gbrlbchyd-dev?tab=repositories',
-  },
-  {
-    id: 'pixelgrid-engine',
-    number: '03',
-    title: 'PIXELGRID ENGINE',
-    category: 'webgl',
-    year: '2025',
-    description: '2D isometric tile map editor built for lightweight web games.',
-    tags: ['WebGL', 'TypeScript'],
-    thumbnail: '/assets/project-pixelgrid-engine.png',
-    thumbnailAlt:
-      'Pixel-art 2D isometric tile grid with patterned terrain tiles and a raised isometric cube block',
-    demoSummary:
-      'Isometric level editor supporting layered autotiling, JSON export, and collision mask toggling right in the browser.',
-    metrics: [
-      { label: 'TARGET', value: '60 FPS' },
-      { label: 'BATCHING', value: 'Instanced' },
-      { label: 'EXPORT', value: 'JSON' },
-    ],
-    architectureHighlights: [
-      'Instanced WebGL sprite batching renders dense tile maps in one draw call.',
-      '4-bit neighbor bitmask autotiler resolves edge transitions in O(1) time.',
-      'Command-based undo/redo stack serializes compact diff snapshots.',
-    ],
-    codeUrl: 'https://github.com/gbrlbchyd-dev?tab=repositories',
-  },
-];
+// Add ongoing/completed real projects here to automatically restore the
+// category filter bar and 3-column grid in Featured Projects.
+export const PROJECTS: Project[] = [];
 
 export const QUEST_LOG: QuestEntry[] = [
   {
@@ -587,9 +513,7 @@ export function formatResumeText(): string {
     'CERTIFICATIONS & TRAINING',
     certLines,
     ...(BADGES.length > 0 ? ['', 'DIGITAL BADGES', badgeLines] : []),
-    '',
-    'SELECTED PROJECTS',
-    projectLines,
+    ...(PROJECTS.length > 0 ? ['', 'SELECTED PROJECTS', projectLines] : []),
     '',
     'TOOLKIT',
     EQUIPPED_TECH.join(', '),
