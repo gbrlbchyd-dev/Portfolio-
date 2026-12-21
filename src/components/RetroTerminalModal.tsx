@@ -68,7 +68,9 @@ const THEME_ALIASES: Record<string, HardwareTheme> = {
 const VIRTUAL_FILES: Record<string, () => string> = {
   'bio.txt': () => `${PROFILE.name} — ${PROFILE.title}\n${PROFILE.location}\n\n${PROFILE.bio}`,
   'projects.log': () =>
-    PROJECTS.map((p) => `[${p.number}] ${p.title} (${p.year}) — ${p.description}`).join('\n'),
+    PROJECTS.length > 0
+      ? PROJECTS.map((p) => `[${p.number}] ${p.title} (${p.year}) — ${p.description}`).join('\n')
+      : `[WIP] Real projects are currently in active development.\nCheck back soon or browse ${SOCIAL_LINKS.githubUrl}`,
   'certs.log': () =>
     [...CERTIFICATIONS, ...BADGES]
       .map(
