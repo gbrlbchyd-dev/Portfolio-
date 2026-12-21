@@ -219,7 +219,13 @@ html {
   background-color: var(--bg-canvas);
   color: var(--ink-primary);
   scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem;
+  scroll-padding-top: 8.5rem;
+}
+
+@media (min-width: 640px) {
+  html {
+    scroll-padding-top: 5.5rem;
+  }
 }
 
 body {
@@ -1214,8 +1220,9 @@ dialog.retro-terminal-dialog {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-block-size: 32px;
-  padding: 0.1rem 0.45rem;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  padding: 0.25rem 0.6rem;
   border: 2px solid transparent;
   background: transparent;
   color: var(--ink-secondary);

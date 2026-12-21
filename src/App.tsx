@@ -100,7 +100,6 @@ function PortfolioShell() {
       'experience',
       'education',
       'certifications',
-      'about',
       'contact',
     ];
     const elements = sectionIds
@@ -178,12 +177,12 @@ function PortfolioShell() {
           <p>
             © 2026 {PROFILE.name} · {PROFILE.location}
           </p>
-          <nav aria-label="Footer links" className="flex flex-wrap items-center gap-4">
+          <nav aria-label="Footer links" className="flex flex-wrap items-center gap-0.5 sm:gap-2.5">
             <a
               href={SOCIAL_LINKS.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="pixel-link-inline"
+              className="pixel-link-inline inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-1 sm:px-2"
             >
               LinkedIn
             </a>
@@ -191,13 +190,13 @@ function PortfolioShell() {
               href={SOCIAL_LINKS.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="pixel-link-inline"
+              className="pixel-link-inline inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-1 sm:px-2"
             >
               GitHub
             </a>
             <a
               href={`mailto:${SOCIAL_LINKS.email}`}
-              className="pixel-link-inline"
+              className="pixel-link-inline inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-1 sm:px-2"
             >
               Email
             </a>
@@ -207,7 +206,7 @@ function PortfolioShell() {
                 e.preventDefault();
                 navigateToSection('home');
               }}
-              className="pixel-link-inline"
+              className="pixel-link-inline inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-1 sm:px-2"
             >
               Top ↑
             </a>

@@ -29,7 +29,6 @@ export type NavSectionId =
   | 'experience'
   | 'education'
   | 'certifications'
-  | 'about'
   | 'contact';
 
 export type TechIconId =
@@ -143,12 +142,6 @@ export interface CredentialEntry {
   skills: string[];
   imageSrc?: string;
   imageAlt?: string;
-}
-
-export interface CapabilityTier {
-  id: string;
-  tier: 'CORE' | 'PROFICIENT' | 'FAMILIAR';
-  domains: string[];
 }
 
 export interface LinkedInProfile {
