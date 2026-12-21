@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CAPABILITY_TIERS, SOCIAL_LINKS } from '../data/projects';
+import { SOCIAL_LINKS } from '../data/projects';
 import { useRetro } from '../context/RetroContext';
 import { copyTextToClipboard } from '../utils/clipboard';
 import {
@@ -25,131 +25,101 @@ export function UtilityDock() {
 
   return (
     <section
-      id="about"
-      aria-labelledby="about-heading"
+      id="contact"
+      aria-labelledby="contact-heading"
       className="cv-section mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16"
     >
       {/* Section Header + 2px Horizontal Divider */}
       <div data-reveal className="reveal-on-scroll mb-6 flex items-center gap-4">
         <h2
-          id="about-heading"
+          id="contact-heading"
           className="font-pixel text-pixel-base sm:text-pixel-lg text-dmg-ink whitespace-nowrap"
         >
-          05 / CAPABILITIES &amp; CONTACT
+          05 / CONTACT
         </h2>
         <div className="h-[2px] flex-1 bg-dmg-ink" aria-hidden="true" />
       </div>
 
       <div data-reveal className="reveal-on-scroll pixel-box p-5 sm:p-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          {/* Column 1: CAPABILITIES */}
+        <div className="grid grid-cols-1 md:grid-cols-[1fr_minmax(0,22rem)] items-center gap-6 lg:gap-8">
+          {/* Left column: Direct contact info & invite */}
           <div>
-            <h3 className="font-pixel text-pixel-sm text-dmg-ink uppercase tracking-wide">
-              CAPABILITIES
-            </h3>
-            <dl className="mt-3.5 space-y-3">
-              {CAPABILITY_TIERS.map((group) => (
-                <div
-                  key={group.id}
-                  className="border-2 border-dmg-ink bg-dmg-input p-2.5"
-                >
-                  <dt className="font-pixel text-xs text-dmg-ink">
-                    {group.tier}
-                  </dt>
-                  <dd className="mt-1 font-pixel-body text-sm text-dmg-ink-secondary">
-                    {group.domains.join(' · ')}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-
-          {/* Column 2: CONTACT (honest email + LinkedIn + GitHub actions) */}
-          <div
-            id="contact"
-            className="border-t-2 border-dmg-ink/25 pt-5 md:border-t-0 md:border-l-2 md:pl-7 md:pt-0"
-          >
-            <h3 className="font-pixel text-pixel-sm text-dmg-ink uppercase tracking-wide">
-              CONTACT
-            </h3>
-
-            <p className="mt-3 font-pixel-body text-sm font-bold text-dmg-ink break-all">
+            <p className="font-pixel text-pixel-xs text-dmg-accent uppercase tracking-wide">
+              DIRECT OUTREACH
+            </p>
+            <p className="mt-2 font-pixel-body text-body-base font-bold text-dmg-ink break-all">
               {SOCIAL_LINKS.email}
             </p>
-            <p className="mt-0.5 font-pixel-body text-xs text-dmg-ink-secondary">
+            <p className="mt-1 font-pixel-body text-xs text-dmg-ink-secondary">
               {SOCIAL_LINKS.responseNote} · {SOCIAL_LINKS.timezone}
             </p>
+            <p className="mt-2.5 prose-pretty font-pixel-body text-sm text-dmg-ink-secondary">
+              Open to internships, junior software engineering roles, and
+              collaborations.
+            </p>
+          </div>
 
-            <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
-              <div className="grid grid-cols-2 gap-2.5">
-                <a
-                  href={`mailto:${SOCIAL_LINKS.email}`}
-                  onClick={() => playBlip('click')}
-                  onMouseEnter={() => playBlip('hover')}
-                  className="pixel-btn pixel-btn--primary w-full text-xs"
-                >
-                  <PixelMailIcon />
-                  <span>Email Me</span>
-                </a>
+          {/* Right column: Balanced 2x2 action grid */}
+          <div>
+            <div className="grid grid-cols-2 gap-2.5">
+              <a
+                href={`mailto:${SOCIAL_LINKS.email}`}
+                onClick={() => playBlip('click')}
+                onMouseEnter={() => playBlip('hover')}
+                className="pixel-btn pixel-btn--primary w-full px-2.5 text-xs whitespace-nowrap"
+              >
+                <PixelMailIcon />
+                <span>Email Me</span>
+              </a>
 
-                <button
-                  type="button"
-                  onClick={() => void handleCopyEmail()}
-                  onMouseEnter={() => playBlip('hover')}
-                  className="pixel-btn w-full text-xs"
-                >
-                  <PixelCopyIcon />
-                  <span>
-                    {emailCopyState === 'copied'
-                      ? 'Copied!'
-                      : emailCopyState === 'failed'
-                        ? 'Failed'
-                        : 'Copy Email'}
-                  </span>
-                </button>
-                <span role="status" aria-live="polite" className="sr-only">
+              <button
+                type="button"
+                onClick={() => void handleCopyEmail()}
+                onMouseEnter={() => playBlip('hover')}
+                className="pixel-btn w-full px-2.5 text-xs whitespace-nowrap"
+              >
+                <PixelCopyIcon />
+                <span>
                   {emailCopyState === 'copied'
-                    ? 'Email address copied to clipboard.'
+                    ? 'Copied!'
                     : emailCopyState === 'failed'
-                      ? 'Failed to copy email address.'
-                      : ''}
+                      ? 'Failed'
+                      : 'Copy Email'}
                 </span>
-              </div>
+              </button>
 
-              <div className="grid grid-cols-2 gap-2.5">
-                <a
-                  href={SOCIAL_LINKS.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => playBlip('click')}
-                  onMouseEnter={() => playBlip('hover')}
-                  className="pixel-btn w-full text-xs"
-                >
-                  <PixelLinkedInIcon />
-                  <span>LinkedIn</span>
-                  <PixelExternalIcon />
-                </a>
+              <a
+                href={SOCIAL_LINKS.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => playBlip('click')}
+                onMouseEnter={() => playBlip('hover')}
+                className="pixel-btn w-full px-2.5 text-xs whitespace-nowrap"
+              >
+                <PixelLinkedInIcon />
+                <span>LinkedIn</span>
+                <PixelExternalIcon />
+              </a>
 
-                <a
-                  href={SOCIAL_LINKS.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => playBlip('click')}
-                  onMouseEnter={() => playBlip('hover')}
-                  className="pixel-btn w-full text-xs"
-                >
-                  <PixelGitHubIcon />
-                  <span>GitHub</span>
-                  <PixelExternalIcon />
-                </a>
-              </div>
+              <a
+                href={SOCIAL_LINKS.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => playBlip('click')}
+                onMouseEnter={() => playBlip('hover')}
+                className="pixel-btn w-full px-2.5 text-xs whitespace-nowrap"
+              >
+                <PixelGitHubIcon />
+                <span>GitHub</span>
+                <PixelExternalIcon />
+              </a>
             </div>
 
-            <span className="sr-only" role="status" aria-live="polite">
+            <span role="status" aria-live="polite" className="sr-only">
               {emailCopyState === 'copied'
                 ? 'Email address copied to clipboard.'
                 : emailCopyState === 'failed'
-                  ? 'Could not copy email address.'
+                  ? 'Failed to copy email address.'
                   : ''}
             </span>
           </div>

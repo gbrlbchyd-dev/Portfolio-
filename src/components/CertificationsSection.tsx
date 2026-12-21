@@ -256,6 +256,28 @@ export function CertificationsSection() {
           tabIndex={0}
           role="group"
           aria-label="Certificate slides"
+          onKeyDown={(e) => {
+            if (total <= 1) return;
+            if (e.key === 'ArrowLeft') {
+              if (disablePrev) return;
+              e.preventDefault();
+              playBlip('click');
+              scrollToSlide(safeActiveIndex - 1);
+            } else if (e.key === 'ArrowRight') {
+              if (disableNext) return;
+              e.preventDefault();
+              playBlip('click');
+              scrollToSlide(safeActiveIndex + 1);
+            } else if (e.key === 'Home') {
+              e.preventDefault();
+              playBlip('click');
+              scrollToSlide(0);
+            } else if (e.key === 'End') {
+              e.preventDefault();
+              playBlip('click');
+              scrollToSlide(total - 1);
+            }
+          }}
           className="cert-carousel-track"
         >
           {visibleItems.map((entry, idx) => {
@@ -355,7 +377,7 @@ export function CertificationsSection() {
                       {entry.credentialId && (
                         <p className="mt-2 font-pixel-body text-xs text-dmg-ink-secondary">
                           ID:{' '}
-                          <span className="font-bold text-dmg-ink">
+                          <span className="font-bold text-dmg-ink break-all">
                             {entry.credentialId}
                           </span>
                         </p>

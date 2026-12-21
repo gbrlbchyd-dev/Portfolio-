@@ -1,6 +1,5 @@
 import type {
   AiToolEntry,
-  CapabilityTier,
   CredentialEntry,
   CredentialFilter,
   DeveloperProfile,
@@ -401,24 +400,6 @@ export const EDUCATION: EducationEntry[] = [
   },
 ];
 
-export const CAPABILITY_TIERS: CapabilityTier[] = [
-  {
-    id: 'core',
-    tier: 'CORE',
-    domains: ['React & TypeScript', 'Accessible UI (WCAG)', 'Design Systems'],
-  },
-  {
-    id: 'proficient',
-    tier: 'PROFICIENT',
-    domains: ['Node.js REST APIs', 'PostgreSQL', 'Tailwind CSS & Vite'],
-  },
-  {
-    id: 'familiar',
-    tier: 'FAMILIAR',
-    domains: ['WebGL / Canvas', 'Web Audio API', 'CI/CD & Cloud'],
-  },
-];
-
 export const TECH_STACK: TechStackItem[] = [
   { name: 'TypeScript', icon: 'typescript' },
   { name: 'React', icon: 'react' },
@@ -509,10 +490,6 @@ export function formatResumeText(): string {
       `${p.number} / ${p.title} (${p.year}) — ${p.description}\n  Repo: ${p.codeUrl}`,
   ).join('\n\n');
 
-  const tierLines = CAPABILITY_TIERS.map(
-    (t) => `- ${t.tier}: ${t.domains.join(', ')}`,
-  ).join('\n');
-
   const aiToolLines = AI_TOOLS.map(
     (t) => `- ${t.name} (${t.provider}): ${t.role} — ${t.workflows.join(', ')}`,
   ).join('\n');
@@ -538,9 +515,6 @@ export function formatResumeText(): string {
     '',
     'SELECTED PROJECTS',
     projectLines,
-    '',
-    'CAPABILITIES',
-    tierLines,
     '',
     'TOOLKIT',
     EQUIPPED_TECH.join(', '),

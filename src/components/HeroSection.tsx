@@ -38,7 +38,7 @@ export function HeroSection({ onExploreProjects }: HeroSectionProps) {
     <section
       id="home"
       aria-labelledby="hero-heading"
-      className="mx-auto max-w-5xl px-4 pt-10 pb-12 sm:px-6 sm:pt-14 sm:pb-16"
+      className="mx-auto max-w-6xl px-4 pt-10 pb-12 sm:px-6 sm:pt-14 sm:pb-16"
     >
       <div className="grid grid-cols-1 md:grid-cols-[240px_1fr] gap-8 lg:gap-10 items-center">
         {/* Left Column: Stepped Portrait Frame (static, stays opacity: 1 for LCP) */}
@@ -180,7 +180,7 @@ export function HeroSection({ onExploreProjects }: HeroSectionProps) {
           {TECH_STACK.map((item) => (
             <li
               key={item.name}
-              className="pixel-card-hover flex items-center gap-2.5 border-2 border-dmg-ink bg-dmg-input px-3 py-2.5 font-pixel-body text-sm font-bold text-dmg-ink"
+              className="flex items-center gap-2.5 border-2 border-dmg-ink bg-dmg-input px-3 py-2.5 font-pixel-body text-sm font-bold text-dmg-ink"
             >
               <TechLogo
                 icon={item.icon}
@@ -215,7 +215,7 @@ export function HeroSection({ onExploreProjects }: HeroSectionProps) {
           {AI_TOOLS.map((tool) => (
             <li
               key={tool.id}
-              className="pixel-card-hover flex items-center gap-2.5 border-2 border-dmg-ink bg-dmg-input px-3 py-2.5 font-pixel-body text-sm font-bold text-dmg-ink"
+              className="flex items-center gap-2.5 border-2 border-dmg-ink bg-dmg-input px-3 py-2.5 font-pixel-body text-sm font-bold text-dmg-ink"
             >
               <AiToolLogo
                 icon={tool.id}

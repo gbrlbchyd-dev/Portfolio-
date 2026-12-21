@@ -1,5 +1,4 @@
 import { QUEST_LOG } from '../data/projects';
-import { PixelBriefcaseIcon } from './PixelArtwork';
 
 export function QuestLogSection() {
   return (
@@ -10,9 +9,6 @@ export function QuestLogSection() {
     >
       {/* Section Header + 2px Horizontal Divider */}
       <div data-reveal className="reveal-on-scroll mb-6 flex items-center gap-4">
-        <span className="inline-flex h-8 w-8 items-center justify-center border-2 border-dmg-ink bg-dmg-accent text-dmg-btn-primary-ink shrink-0">
-          <PixelBriefcaseIcon />
-        </span>
         <h2
           id="experience-heading"
           className="font-pixel text-pixel-base sm:text-pixel-lg text-dmg-ink whitespace-nowrap"
@@ -37,7 +33,7 @@ export function QuestLogSection() {
 
             <article
               data-reveal
-              className="reveal-on-scroll pixel-card-hover pixel-box p-4 sm:p-5"
+              className="reveal-on-scroll pixel-box p-4 sm:p-5"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2.5">
