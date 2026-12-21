@@ -19,9 +19,9 @@ export interface SecretToastState {
 
 export type ProjectCategory = 'all' | 'frontend' | 'systems' | 'webgl';
 
-export type CredentialKind = 'certification' | 'training';
+export type CredentialKind = 'certification' | 'training' | 'badge';
 
-export type CredentialFilter = 'all' | CredentialKind;
+export type CredentialTab = 'certificates' | 'badges';
 
 export type NavSectionId =
   | 'home'
@@ -134,6 +134,7 @@ export interface CredentialEntry {
   kind: CredentialKind;
   title: string;
   issuer: string;
+  platform?: string;
   issued: string;
   expires?: string;
   credentialId?: string;
