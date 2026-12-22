@@ -1343,9 +1343,122 @@ dialog.retro-terminal-dialog {
     transform var(--dur-ui) var(--ease-smooth);
 }
 
+[data-bgm='playing'] .bgm-toast {
+  right: calc(1rem + 64px);
+  bottom: calc(66px + env(safe-area-inset-bottom, 0px));
+  max-width: calc(100vw - 6rem);
+}
+
+[data-bgm='playing'] .secret-toast {
+  bottom: calc(126px + env(safe-area-inset-bottom, 0px));
+}
+
+/* ==========================================================================
+   BGM-Only Retro Pixel Spinning Vinyl Record (Fixed Bottom-Right, z: 40)
+   ========================================================================== */
+
+.vinyl-widget {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(58px + env(safe-area-inset-bottom, 0px));
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  contain: layout style;
+  filter: drop-shadow(3px 3px 0px var(--shadow-ink));
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity var(--dur-ui) var(--ease-smooth),
+    transform var(--dur-ui) var(--ease-smooth);
+}
+
+@media (min-width: 640px) {
+  .vinyl-widget {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+.vinyl-widget:hover {
+  transform: translate3d(0, -2px, 0);
+}
+
+.vinyl-widget:active {
+  transform: translate3d(1px, 1px, 0);
+  filter: drop-shadow(1px 1px 0px var(--shadow-ink));
+}
+
+.vinyl-widget:focus-visible {
+  outline: 3px solid var(--ink-primary);
+  outline-offset: 4px;
+}
+
+.vinyl-disc-wrap {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 50%;
+  will-change: transform;
+  animation: vinyl-spin 3.2s steps(24, end) infinite;
+}
+
+.vinyl-disc-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.vinyl-note {
+  position: absolute;
+  top: -8px;
+  left: -6px;
+  pointer-events: none;
+  font-family: var(--font-pixel-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent-primary);
+  text-shadow: 1px 1px 0px var(--shadow-ink);
+  animation: vinyl-note-bob 1.2s steps(4, end) infinite;
+}
+
+.vinyl-widget[data-paused='true'] .vinyl-disc-wrap,
+.vinyl-widget[data-paused='true'] .vinyl-note {
+  animation-play-state: paused;
+}
+
+@keyframes vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes vinyl-note-bob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.95;
+  }
+  50% {
+    transform: translate3d(-2px, -4px, 0);
+    opacity: 0.65;
+  }
+}
+
 @starting-style {
   .secret-toast,
-  .bgm-toast {
+  .bgm-toast,
+  .vinyl-widget {
     opacity: 0;
     transform: translate3d(0, 10px, 0);
   }
@@ -1353,9 +1466,15 @@ dialog.retro-terminal-dialog {
 
 @media (prefers-reduced-motion: reduce) {
   .secret-toast,
-  .bgm-toast {
+  .bgm-toast,
+  .vinyl-widget {
     transform: none !important;
     transition: opacity 100ms linear;
+  }
+
+  .vinyl-disc-wrap,
+  .vinyl-note {
+    animation: none !important;
   }
 }
 
@@ -1594,6 +1713,7 @@ dialog.cat-meme-dialog {
 @media print {
   header,
   .abbey-road-lane,
+  .vinyl-widget,
   .crt-overlay,
   .scroll-progress-bar,
   .pixel-btn,
