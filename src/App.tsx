@@ -11,6 +11,7 @@ import { CrtOverlay } from './components/CrtOverlay';
 import { PixelTouchPointer } from './components/PixelTouchPointer';
 import { SecretToast } from './components/SecretToast';
 import { AbbeyRoadCrossing } from './components/AbbeyRoadCrossing';
+import { SpinningVinyl } from './components/SpinningVinyl';
 import { useScrollReveal } from './hooks/useScrollReveal';
 import { useKonamiCode } from './hooks/useKonamiCode';
 import { logConsoleEasterEgg } from './utils/consoleEgg';
@@ -224,6 +225,7 @@ function PortfolioShell() {
       </footer>
 
       <AbbeyRoadCrossing />
+      <SpinningVinyl />
 
       {modal.kind !== 'closed' && (
         <Suspense fallback={null}>

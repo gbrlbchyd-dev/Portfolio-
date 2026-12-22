@@ -144,6 +144,15 @@ export function RetroProvider({ children }: { children: ReactNode }) {
   }, [theme]);
 
   useEffect(() => {
+    if (typeof document === 'undefined') return;
+    if (bgmEnabled) {
+      document.documentElement.dataset.bgm = 'playing';
+    } else {
+      delete document.documentElement.dataset.bgm;
+    }
+  }, [bgmEnabled]);
+
+  useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return;
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     const handleChange = (event: MediaQueryListEvent) => {
