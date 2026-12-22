@@ -5,6 +5,7 @@ import {
   CERTIFICATIONS,
   CTF_FLAG,
   EDUCATION,
+  IDE_TOOLS,
   LINKEDIN_PROFILE,
   PROFILE,
   PROJECTS,
@@ -82,6 +83,7 @@ const VIRTUAL_FILES: Record<string, () => string> = {
     JSON.stringify(
       {
         techStack: TECH_STACK.map((t) => t.name),
+        ides: IDE_TOOLS.map((i) => i.name),
         aiTools: AI_TOOLS.map((a) => `${a.name} (${a.provider})`),
       },
       null,

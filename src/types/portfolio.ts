@@ -33,19 +33,40 @@ export type NavSectionId =
 
 export type TechIconId =
   | 'typescript'
+  | 'javascript'
   | 'react'
-  | 'nodejs'
-  | 'postgresql'
   | 'html'
   | 'css'
+  | 'nodejs'
+  | 'postgresql'
+  | 'supabase'
+  | 'restapi'
+  | 'vercel'
+  | 'cloudflare'
   | 'git'
   | 'electron';
 
+export type IdeIconId = 'antigravity' | 'vscode';
+
 export type AiToolIconId = 'chatgpt' | 'claude' | 'gemini';
+
+export type TechGroupId = 'frontend' | 'backend' | 'cloud';
 
 export interface TechStackItem {
   name: string;
   icon: TechIconId;
+}
+
+export interface TechStackGroup {
+  id: TechGroupId;
+  label: string;
+  items: TechStackItem[];
+}
+
+export interface IdeEntry {
+  id: IdeIconId;
+  name: string;
+  provider: string;
 }
 
 export interface AiToolEntry {

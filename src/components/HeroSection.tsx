@@ -1,13 +1,14 @@
 import {
   AI_TOOLS,
+  IDE_TOOLS,
   LINKEDIN_PROFILE,
   PROFILE,
   SOCIAL_LINKS,
-  TECH_STACK,
+  TECH_STACK_GROUPS,
 } from '../data/projects';
 import { useRetro } from '../context/RetroContext';
 import { PixelExternalIcon, PixelGitHubIcon } from './PixelArtwork';
-import { AiToolLogo, TechLogo } from './TechIcons';
+import { AiToolLogo, IdeLogo, TechLogo } from './TechIcons';
 
 interface HeroSectionProps {
   onExploreProjects: () => void;
@@ -157,77 +158,96 @@ export function HeroSection({ onExploreProjects }: HeroSectionProps) {
         ))}
       </dl>
 
-      {/* Tech Stack With Brand Icons (placed immediately after personal details) */}
+      {/* Unified Compact Spec-Sheet: Tech Stack + IDEs + AI Tools */}
       <div
-        aria-labelledby="tech-stack-heading"
-        className="hero-enter pixel-box mt-5 p-4 sm:p-5"
+        aria-labelledby="toolkit-heading"
+        className="hero-enter pixel-box mt-5 overflow-hidden"
         style={{ '--stagger-index': 6 } as React.CSSProperties}
       >
-        <div className="mb-3.5 flex items-center gap-3">
+        <div className="flex items-center gap-3 px-4 pt-3.5 pb-2.5 sm:px-5 border-b-2 border-dmg-ink/20">
           <h2
-            id="tech-stack-heading"
+            id="toolkit-heading"
             className="font-pixel text-pixel-xs sm:text-pixel-sm text-dmg-ink uppercase tracking-wide whitespace-nowrap"
           >
-            TECH STACK
+            TOOLKIT &amp; WORKFLOW
           </h2>
-          <div className="h-[2px] flex-1 bg-dmg-ink/25" aria-hidden="true" />
+          <div className="h-[2px] flex-1 bg-dmg-ink/20" aria-hidden="true" />
+          <span className="font-pixel text-[10px] sm:text-pixel-xs text-dmg-ink-secondary tabular-nums whitespace-nowrap">
+            {TECH_STACK_GROUPS.reduce((sum, g) => sum + g.items.length, 0) +
+              IDE_TOOLS.length +
+              AI_TOOLS.length}{' '}
+            TOOLS
+          </span>
         </div>
 
-        <ul
-          className="grid grid-cols-2 sm:grid-cols-4 gap-2.5"
-          aria-label="Core technologies and tools"
-        >
-          {TECH_STACK.map((item) => (
-            <li
-              key={item.name}
-              className="flex items-center gap-2.5 border-2 border-dmg-ink bg-dmg-input px-3 py-2.5 font-pixel-body text-sm font-bold text-dmg-ink"
-            >
-              <TechLogo
-                icon={item.icon}
-                className="h-5 w-5 text-dmg-accent"
-              />
-              <span className="truncate">{item.name}</span>
-            </li>
+        <dl className="divide-y-2 divide-dmg-ink/15">
+          {TECH_STACK_GROUPS.map((group) => (
+            <div key={group.id} className="toolkit-row">
+              <dt className="toolkit-label">{group.label}</dt>
+              <dd className="min-w-0 flex-1">
+                <ul
+                  className="flex flex-wrap gap-1.5 sm:gap-2"
+                  aria-label={group.label}
+                >
+                  {group.items.map((item) => (
+                    <li key={item.name} className="toolkit-chip">
+                      <TechLogo icon={item.icon} />
+                      <span>{item.name}</span>
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
           ))}
-        </ul>
-      </div>
 
-      {/* AI Tools Strip (compact matching panel directly underneath Tech Stack) */}
-      <div
-        aria-labelledby="ai-tools-heading"
-        className="hero-enter pixel-box mt-4 p-4 sm:p-5"
-        style={{ '--stagger-index': 7 } as React.CSSProperties}
-      >
-        <div className="mb-3.5 flex items-center gap-3">
-          <h2
-            id="ai-tools-heading"
-            className="font-pixel text-pixel-xs sm:text-pixel-sm text-dmg-ink uppercase tracking-wide whitespace-nowrap"
-          >
-            AI TOOLS
-          </h2>
-          <div className="h-[2px] flex-1 bg-dmg-ink/25" aria-hidden="true" />
-        </div>
+          {/* Bottom Split Row: IDEs | AI Tools */}
+          <div className="grid grid-cols-1 md:grid-cols-[auto_1fr] divide-y-2 md:divide-y-0 md:divide-x-2 divide-dmg-ink/15">
+            <div className="toolkit-row">
+              <dt className="toolkit-label toolkit-label--short">IDEs</dt>
+              <dd className="min-w-0 flex-1">
+                <ul
+                  className="flex flex-wrap gap-1.5 sm:gap-2"
+                  aria-label="IDEs and code editors"
+                >
+                  {IDE_TOOLS.map((ide) => (
+                    <li
+                      key={ide.id}
+                      className="toolkit-chip"
+                      title={`${ide.name} (${ide.provider})`}
+                    >
+                      <IdeLogo icon={ide.id} />
+                      <span>{ide.name}</span>
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
 
-        <ul
-          className="grid grid-cols-1 sm:grid-cols-3 gap-2.5"
-          aria-label="AI tools used in workflow"
-        >
-          {AI_TOOLS.map((tool) => (
-            <li
-              key={tool.id}
-              className="flex items-center gap-2.5 border-2 border-dmg-ink bg-dmg-input px-3 py-2.5 font-pixel-body text-sm font-bold text-dmg-ink"
-            >
-              <AiToolLogo
-                icon={tool.id}
-                className="h-5 w-5 text-dmg-accent"
-              />
-              <span className="truncate">{tool.name}</span>
-              <span className="ml-auto font-pixel-body text-xs font-normal text-dmg-ink-secondary">
-                {tool.provider}
-              </span>
-            </li>
-          ))}
-        </ul>
+            <div className="toolkit-row">
+              <dt className="toolkit-label toolkit-label--short">AI TOOLS</dt>
+              <dd className="min-w-0 flex-1">
+                <ul
+                  className="flex flex-wrap gap-1.5 sm:gap-2"
+                  aria-label="AI tools used in workflow"
+                >
+                  {AI_TOOLS.map((tool) => (
+                    <li
+                      key={tool.id}
+                      className="toolkit-chip"
+                      title={`${tool.name} (${tool.provider})`}
+                    >
+                      <AiToolLogo icon={tool.id} />
+                      <span>{tool.name}</span>
+                      <span className="hidden sm:inline font-pixel-body text-[11px] font-normal text-dmg-ink-secondary">
+                        · {tool.provider}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          </div>
+        </dl>
       </div>
     </section>
   );

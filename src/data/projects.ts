@@ -5,12 +5,14 @@ import type {
   DeveloperProfile,
   EducationEntry,
   HardwareTheme,
+  IdeEntry,
   LinkedInProfile,
   NavItem,
   Project,
   ProjectCategory,
   QuestEntry,
   SocialLinks,
+  TechStackGroup,
   TechStackItem,
 } from '../types/portfolio';
 
@@ -386,18 +388,50 @@ export const EDUCATION: EducationEntry[] = [
   },
 ];
 
-export const TECH_STACK: TechStackItem[] = [
-  { name: 'TypeScript', icon: 'typescript' },
-  { name: 'React', icon: 'react' },
-  { name: 'Node.js', icon: 'nodejs' },
-  { name: 'PostgreSQL', icon: 'postgresql' },
-  { name: 'HTML', icon: 'html' },
-  { name: 'CSS', icon: 'css' },
-  { name: 'Git', icon: 'git' },
-  { name: 'Electron.js', icon: 'electron' },
+export const TECH_STACK_GROUPS: TechStackGroup[] = [
+  {
+    id: 'frontend',
+    label: 'LANGUAGES & UI',
+    items: [
+      { name: 'TypeScript', icon: 'typescript' },
+      { name: 'JavaScript', icon: 'javascript' },
+      { name: 'React', icon: 'react' },
+      { name: 'HTML5', icon: 'html' },
+      { name: 'CSS3', icon: 'css' },
+    ],
+  },
+  {
+    id: 'backend',
+    label: 'BACKEND & DATA',
+    items: [
+      { name: 'Node.js', icon: 'nodejs' },
+      { name: 'PostgreSQL', icon: 'postgresql' },
+      { name: 'Supabase', icon: 'supabase' },
+      { name: 'REST API', icon: 'restapi' },
+    ],
+  },
+  {
+    id: 'cloud',
+    label: 'CLOUD & TOOLS',
+    items: [
+      { name: 'Vercel', icon: 'vercel' },
+      { name: 'Cloudflare', icon: 'cloudflare' },
+      { name: 'Git', icon: 'git' },
+      { name: 'Electron.js', icon: 'electron' },
+    ],
+  },
 ];
 
+export const TECH_STACK: TechStackItem[] = TECH_STACK_GROUPS.flatMap(
+  (group) => group.items,
+);
+
 export const EQUIPPED_TECH: string[] = TECH_STACK.map((item) => item.name);
+
+export const IDE_TOOLS: IdeEntry[] = [
+  { id: 'antigravity', name: 'Antigravity', provider: 'Google' },
+  { id: 'vscode', name: 'Visual Studio Code', provider: 'Microsoft' },
+];
 
 export const AI_TOOLS: AiToolEntry[] = [
   {
@@ -517,6 +551,9 @@ export function formatResumeText(): string {
     '',
     'TOOLKIT',
     EQUIPPED_TECH.join(', '),
+    '',
+    'IDEs',
+    IDE_TOOLS.map((ide) => `${ide.name} (${ide.provider})`).join(', '),
     '',
     'AI TOOLS',
     aiToolLines,
