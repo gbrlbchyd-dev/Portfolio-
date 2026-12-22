@@ -1219,34 +1219,33 @@ dialog.cert-lightbox-dialog {
   color: var(--ink-primary);
 }
 
-.icon-react {
-  color: #087EA4;
+/* Keep official monochrome/dark SVG logos crisp across light and dark themes */
+.icon-react-img {
+  filter: brightness(0.78) saturate(1.25);
 }
 
-.icon-pg {
-  color: #336791;
+[data-theme='cyanotype'] .icon-invert-dark,
+[data-theme='navy'] .icon-invert-dark,
+[data-theme='amber'] .icon-invert-dark {
+  filter: brightness(0) invert(1);
 }
 
-.icon-electron {
-  color: #2B5B66;
+[data-theme='cyanotype'] .icon-react-img,
+[data-theme='navy'] .icon-react-img,
+[data-theme='amber'] .icon-react-img {
+  filter: none;
 }
 
-[data-theme='cyanotype'] .icon-react,
-[data-theme='navy'] .icon-react,
-[data-theme='amber'] .icon-react {
-  color: #61DAFB;
+[data-theme='cyanotype'] .icon-pg-img,
+[data-theme='navy'] .icon-pg-img,
+[data-theme='amber'] .icon-pg-img {
+  filter: brightness(1.38) contrast(1.05);
 }
 
-[data-theme='cyanotype'] .icon-pg,
-[data-theme='navy'] .icon-pg,
-[data-theme='amber'] .icon-pg {
-  color: #8FC0EA;
-}
-
-[data-theme='cyanotype'] .icon-electron,
-[data-theme='navy'] .icon-electron,
-[data-theme='amber'] .icon-electron {
-  color: #9FEAF9;
+[data-theme='cyanotype'] .icon-boost-dark,
+[data-theme='navy'] .icon-boost-dark,
+[data-theme='amber'] .icon-boost-dark {
+  filter: brightness(1.45) saturate(1.1);
 }
 
 /* ==========================================================================
