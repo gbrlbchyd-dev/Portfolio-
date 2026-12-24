@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.wrangler/
+.vercel/
+package-lock.json
+public/assets/
+*.woff
+*.woff2
+*.png
+*.jpg
+*.jpeg
+*.webp
