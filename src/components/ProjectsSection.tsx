@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   PROJECT_CATEGORIES,
   PROJECTS,
+  QUEST_LOG,
   SOCIAL_LINKS,
 } from '../data/projects';
 import { useRetro } from '../context/RetroContext';
@@ -19,6 +20,7 @@ export function ProjectsSection({ onOpenDemo }: ProjectsSectionProps) {
     useState<ProjectCategory>('all');
 
   const hasProjects = PROJECTS.length > 0;
+  const latestWork = QUEST_LOG[0];
   const filteredProjects =
     selectedCategory === 'all'
       ? PROJECTS
@@ -92,47 +94,80 @@ export function ProjectsSection({ onOpenDemo }: ProjectsSectionProps) {
       ) : (
         <div
           data-reveal
-          className="reveal-on-scroll pixel-box px-5 py-8 sm:px-8 sm:py-10 text-center"
+          className="reveal-on-scroll pixel-box p-5 sm:p-7"
         >
-          <span className="inline-block border-2 border-dmg-ink bg-dmg-accent px-2.5 py-0.5 font-pixel-body text-xs font-bold uppercase text-dmg-btn-primary-ink">
-            In Progress
-          </span>
-          <h3 className="mt-3 font-pixel text-pixel-sm sm:text-pixel-base text-dmg-ink heading-balance">
-            PROJECTS COMING SOON
-          </h3>
-          <p className="mx-auto mt-3 max-w-xl prose-pretty font-pixel-body text-body-sm sm:text-body-base text-dmg-ink-secondary leading-[1.6]">
-            Real-world projects are currently in active development and will be
-            featured here as they ship. In the meantime, check out my latest
-            work and experiments on GitHub.
-          </p>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-            <a
-              href={SOCIAL_LINKS.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => playBlip('click')}
-              onMouseEnter={() => playBlip('hover')}
-              className="pixel-btn pixel-btn--primary min-h-[44px]"
-            >
-              <PixelGitHubIcon />
-              <span>GitHub</span>
-              <PixelExternalIcon />
-            </a>
-            <a
-              href="#experience"
-              onClick={(e) => {
-                e.preventDefault();
-                playBlip('click');
-                document
-                  .getElementById('experience')
-                  ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              }}
-              onMouseEnter={() => playBlip('hover')}
-              className="pixel-btn min-h-[44px]"
-            >
-              <span>See Experience</span>
-              <span aria-hidden="true">↓</span>
-            </a>
+          <div className="grid grid-cols-1 md:grid-cols-[1.35fr_1fr] gap-6 items-start">
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-block border-2 border-dmg-ink bg-dmg-accent px-2.5 py-0.5 font-pixel-body text-xs font-bold uppercase text-dmg-btn-primary-ink">
+                  Currently Building
+                </span>
+                <span className="font-pixel-body text-xs font-bold text-dmg-ink-secondary">
+                  Showcase case studies coming soon
+                </span>
+              </div>
+              <h3 className="mt-3 font-pixel text-pixel-sm sm:text-pixel-base text-dmg-ink heading-balance">
+                REAL-WORLD BUILDS IN ACTIVE DEVELOPMENT
+              </h3>
+              <p className="mt-2.5 prose-pretty font-pixel-body text-body-sm text-dmg-ink-secondary leading-[1.6]">
+                Full project write-ups, architecture notes, and live demos will
+                land here as each build ships. Explore active repositories on
+                GitHub or jump straight to my capstone experience below.
+              </p>
+              <div className="mt-5 flex flex-wrap items-center gap-3">
+                <a
+                  href={SOCIAL_LINKS.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => playBlip('click')}
+                  onMouseEnter={() => playBlip('hover')}
+                  className="pixel-btn pixel-btn--primary min-h-[44px]"
+                >
+                  <PixelGitHubIcon />
+                  <span>GitHub</span>
+                  <PixelExternalIcon />
+                </a>
+                <a
+                  href="#experience"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    playBlip('click');
+                    document
+                      .getElementById('experience')
+                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }}
+                  onMouseEnter={() => playBlip('hover')}
+                  className="pixel-btn min-h-[44px]"
+                >
+                  <span>See Experience</span>
+                  <span aria-hidden="true">↓</span>
+                </a>
+              </div>
+            </div>
+
+            {latestWork && (
+              <div className="pixel-card-flat p-4">
+                <p className="font-pixel text-xs text-dmg-accent uppercase tracking-wide">
+                  CAPSTONE SPOTLIGHT · {latestWork.period}
+                </p>
+                <p className="mt-1.5 font-pixel-body text-body-sm font-bold text-dmg-ink">
+                  {latestWork.role}
+                </p>
+                <p className="mt-1 font-pixel-body text-xs text-dmg-ink-secondary leading-relaxed">
+                  {latestWork.summary}
+                </p>
+                <ul
+                  className="mt-3 flex flex-wrap gap-1.5"
+                  aria-label="Capstone stack"
+                >
+                  {latestWork.stack.map((tech) => (
+                    <li key={tech} className="pixel-tag text-xs">
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </div>
       )}

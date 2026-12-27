@@ -30,6 +30,7 @@
 
 :root,
 [data-theme="blueprint"] {
+  color-scheme: light;
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-pixel: steps(4, end);
   --dur-micro: 120ms;
@@ -100,6 +101,7 @@ html[data-theme="cyanotype"] body {
 }
 
 [data-theme="pocket"] {
+  color-scheme: light;
   --bg-canvas: #D3D7D4;
   --bg-surface: #EEF0EE;
   --bg-surface-hover: #E1E5E2;
@@ -176,8 +178,36 @@ html[data-theme="cyanotype"] body {
   --pixel-btn-primary-active-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17' viewBox='0 0 17 17' shape-rendering='crispEdges'%3E%3Crect x='8' y='2' width='3' height='15' fill='%23080705'/%3E%3Crect x='5' y='5' width='9' height='9' fill='%23080705'/%3E%3Crect x='2' y='8' width='15' height='3' fill='%23080705'/%3E%3Crect x='6' y='0' width='3' height='15' fill='%23E2BE85'/%3E%3Crect x='3' y='3' width='9' height='9' fill='%23E2BE85'/%3E%3Crect x='0' y='6' width='15' height='3' fill='%23E2BE85'/%3E%3Crect x='6' y='3' width='3' height='9' fill='%23F7BA59'/%3E%3Crect x='3' y='6' width='9' height='3' fill='%23F7BA59'/%3E%3C/svg%3E");
 }
 
-/* Secret 5th Palette — Classic Game Boy DMG Green (Konami / 7× sprite tap) */
+/* Monochrome Noir Palette (Obsidian + Warm Ivory Drafting Ink, WCAG AAA) */
+[data-theme="noir"] {
+  color-scheme: dark;
+  --bg-canvas: #0D0D0F;
+  --bg-surface: #17171A;
+  --bg-surface-hover: #222226;
+  --bg-muted: #2A2A2F;
+  --bg-input: #121215;
+  --accent-primary: #E8E8E2;
+  --accent-primary-hover: #FFFFFF;
+  --ink-primary: #F2F2EE;
+  --ink-secondary: #B4B4AE;
+  --btn-primary-ink: #0D0D0F;
+  --border-ink: #D4D4CE;
+  --shadow-ink: #050506;
+  --art-filter: grayscale(100%) contrast(1.12) brightness(0.96);
+  --crt-scanline: rgba(0, 0, 0, 0.34);
+  --crt-vignette: rgba(0, 0, 0, 0.44);
+  --pixel-box-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='21' height='21' viewBox='0 0 21 21' shape-rendering='crispEdges'%3E%3Crect x='10' y='4' width='5' height='17' fill='%23050506'/%3E%3Crect x='7' y='7' width='11' height='11' fill='%23050506'/%3E%3Crect x='4' y='10' width='17' height='5' fill='%23050506'/%3E%3Crect x='6' y='0' width='5' height='17' fill='%23D4D4CE'/%3E%3Crect x='3' y='3' width='11' height='11' fill='%23D4D4CE'/%3E%3Crect x='0' y='6' width='17' height='5' fill='%23D4D4CE'/%3E%3Crect x='6' y='3' width='5' height='11' fill='%2317171A'/%3E%3Crect x='3' y='6' width='11' height='5' fill='%2317171A'/%3E%3C/svg%3E");
+  --pixel-btn-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='21' height='21' viewBox='0 0 21 21' shape-rendering='crispEdges'%3E%3Crect x='10' y='4' width='5' height='17' fill='%23050506'/%3E%3Crect x='7' y='7' width='11' height='11' fill='%23050506'/%3E%3Crect x='4' y='10' width='17' height='5' fill='%23050506'/%3E%3Crect x='6' y='0' width='5' height='17' fill='%23D4D4CE'/%3E%3Crect x='3' y='3' width='11' height='11' fill='%23D4D4CE'/%3E%3Crect x='0' y='6' width='17' height='5' fill='%23D4D4CE'/%3E%3Crect x='6' y='3' width='5' height='11' fill='%2317171A'/%3E%3Crect x='3' y='6' width='11' height='5' fill='%2317171A'/%3E%3C/svg%3E");
+  --pixel-btn-hover-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='21' height='21' viewBox='0 0 21 21' shape-rendering='crispEdges'%3E%3Crect x='10' y='4' width='5' height='17' fill='%23050506'/%3E%3Crect x='7' y='7' width='11' height='11' fill='%23050506'/%3E%3Crect x='4' y='10' width='17' height='5' fill='%23050506'/%3E%3Crect x='6' y='0' width='5' height='17' fill='%23D4D4CE'/%3E%3Crect x='3' y='3' width='11' height='11' fill='%23D4D4CE'/%3E%3Crect x='0' y='6' width='17' height='5' fill='%23D4D4CE'/%3E%3Crect x='6' y='3' width='5' height='11' fill='%23222226'/%3E%3Crect x='3' y='6' width='11' height='5' fill='%23222226'/%3E%3C/svg%3E");
+  --pixel-btn-active-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17' viewBox='0 0 17 17' shape-rendering='crispEdges'%3E%3Crect x='8' y='2' width='3' height='15' fill='%23050506'/%3E%3Crect x='5' y='5' width='9' height='9' fill='%23050506'/%3E%3Crect x='2' y='8' width='15' height='3' fill='%23050506'/%3E%3Crect x='6' y='0' width='3' height='15' fill='%23D4D4CE'/%3E%3Crect x='3' y='3' width='9' height='9' fill='%23D4D4CE'/%3E%3Crect x='0' y='6' width='15' height='3' fill='%23D4D4CE'/%3E%3Crect x='6' y='3' width='3' height='9' fill='%23222226'/%3E%3Crect x='3' y='6' width='9' height='3' fill='%23222226'/%3E%3C/svg%3E");
+  --pixel-btn-primary-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='21' height='21' viewBox='0 0 21 21' shape-rendering='crispEdges'%3E%3Crect x='10' y='4' width='5' height='17' fill='%23050506'/%3E%3Crect x='7' y='7' width='11' height='11' fill='%23050506'/%3E%3Crect x='4' y='10' width='17' height='5' fill='%23050506'/%3E%3Crect x='6' y='0' width='5' height='17' fill='%23D4D4CE'/%3E%3Crect x='3' y='3' width='11' height='11' fill='%23D4D4CE'/%3E%3Crect x='0' y='6' width='17' height='5' fill='%23D4D4CE'/%3E%3Crect x='6' y='3' width='5' height='11' fill='%23E8E8E2'/%3E%3Crect x='3' y='6' width='11' height='5' fill='%23E8E8E2'/%3E%3C/svg%3E");
+  --pixel-btn-primary-hover-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='21' height='21' viewBox='0 0 21 21' shape-rendering='crispEdges'%3E%3Crect x='10' y='4' width='5' height='17' fill='%23050506'/%3E%3Crect x='7' y='7' width='11' height='11' fill='%23050506'/%3E%3Crect x='4' y='10' width='17' height='5' fill='%23050506'/%3E%3Crect x='6' y='0' width='5' height='17' fill='%23D4D4CE'/%3E%3Crect x='3' y='3' width='11' height='11' fill='%23D4D4CE'/%3E%3Crect x='0' y='6' width='17' height='5' fill='%23D4D4CE'/%3E%3Crect x='6' y='3' width='5' height='11' fill='%23FFFFFF'/%3E%3Crect x='3' y='6' width='11' height='5' fill='%23FFFFFF'/%3E%3C/svg%3E");
+  --pixel-btn-primary-active-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17' viewBox='0 0 17 17' shape-rendering='crispEdges'%3E%3Crect x='8' y='2' width='3' height='15' fill='%23050506'/%3E%3Crect x='5' y='5' width='9' height='9' fill='%23050506'/%3E%3Crect x='2' y='8' width='15' height='3' fill='%23050506'/%3E%3Crect x='6' y='0' width='3' height='15' fill='%23D4D4CE'/%3E%3Crect x='3' y='3' width='9' height='9' fill='%23D4D4CE'/%3E%3Crect x='0' y='6' width='15' height='3' fill='%23D4D4CE'/%3E%3Crect x='6' y='3' width='3' height='9' fill='%23FFFFFF'/%3E%3Crect x='3' y='6' width='9' height='3' fill='%23FFFFFF'/%3E%3C/svg%3E");
+}
+
+/* Secret Palette — Classic Game Boy DMG Green (Konami / 7× sprite tap) */
 [data-theme="dmg"] {
+  color-scheme: light;
   --bg-canvas: #C8D3A4;
   --bg-surface: #E2E8CE;
   --bg-surface-hover: #D6DFBE;
@@ -244,7 +274,6 @@ body {
   font-family: 'DMG Digits', 'Pixelify Sans', 'DMG Pixel Body', monospace;
   font-size: 1rem;
   line-height: 1.6;
-  font-size-adjust: from-font;
   -webkit-font-smoothing: none;
   overflow-x: hidden;
   text-align: start;
@@ -350,6 +379,7 @@ dialog.pixel-dialog[open]:where(:not([data-closing])) {
 
 dialog.pixel-dialog[open]:where(:not([data-closing]))::backdrop {
   background: rgba(10, 18, 28, 0.72);
+  background: color-mix(in srgb, var(--shadow-ink) 72%, transparent);
 }
 
 @starting-style {
@@ -476,6 +506,7 @@ dialog.pixel-dialog[open]:where(:not([data-closing]))::backdrop {
   inset: 0;
   z-index: 30;
   background-color: rgba(10, 18, 28, 0.36);
+  background-color: color-mix(in srgb, var(--shadow-ink) 42%, transparent);
   opacity: 1;
   transition: opacity var(--dur-ui) var(--ease-smooth);
 }
@@ -635,6 +666,13 @@ textarea:focus-visible {
   border-image-repeat: stretch;
 }
 
+/* Secondary elevation tier: crisp hairline panel without heavy outset border-image */
+.pixel-card-flat {
+  border: 2px solid var(--ink-primary);
+  background-color: var(--bg-surface);
+  box-shadow: 2px 2px 0px var(--shadow-ink);
+}
+
 /* Tactile 8-bit Button (Fitts's Law: min-block-size 44px, never fixed height) */
 .pixel-btn {
   display: inline-flex;
@@ -728,9 +766,91 @@ textarea:focus-visible {
 }
 
 .pixel-toggle--icon {
-  min-inline-size: 36px;
-  min-block-size: 36px;
+  min-inline-size: 40px;
+  min-block-size: 40px;
   padding-inline: 0;
+}
+
+@media (pointer: coarse) {
+  .pixel-toggle--icon {
+    min-inline-size: 44px;
+    min-block-size: 44px;
+  }
+}
+
+
+/* Theme Swatch Picker Popover (native popover="auto" + progressive styling) */
+.theme-popover {
+  margin: 0;
+  padding: 0.65rem;
+  min-width: 14.5rem;
+  max-width: min(19rem, calc(100vw - 2rem));
+  border: 3px solid var(--ink-primary);
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  box-shadow: 4px 4px 0px var(--shadow-ink);
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity var(--dur-micro) var(--ease-smooth),
+    transform var(--dur-micro) var(--ease-smooth);
+}
+
+.theme-popover-fallback {
+  position: fixed;
+  top: 4.75rem;
+  right: 1rem;
+  z-index: 65;
+}
+
+@starting-style {
+  .theme-popover:popover-open,
+  .theme-popover-fallback {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.theme-swatch-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-block-size: 40px;
+  padding: 0.35rem 0.55rem;
+  border: 2px solid color-mix(in srgb, var(--ink-primary) 35%, transparent);
+  background-color: var(--bg-input);
+  color: var(--ink-primary);
+  font-family: var(--font-pixel-body);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: left;
+  cursor: pointer;
+}
+
+.theme-swatch-btn:hover {
+  background-color: var(--bg-surface-hover);
+  border-color: var(--ink-primary);
+}
+
+.theme-swatch-btn[aria-checked='true'] {
+  border-color: var(--accent-primary);
+  background-color: var(--bg-surface-hover);
+  box-shadow: inset 0 0 0 1px var(--accent-primary);
+}
+
+.theme-swatch-dot {
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--ink-primary);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.theme-swatch-dot > span {
+  flex: 1;
+  height: 100%;
 }
 
 /* Category Filter Pills (Fitts's Law: min-block-size 44px) */
@@ -963,6 +1083,19 @@ textarea:focus-visible {
 .cert-slide[data-active='true'] {
   outline: 3px solid var(--accent-primary);
   outline-offset: 1px;
+  cursor: default;
+}
+
+.cert-view-btn {
+  min-inline-size: 40px;
+  min-block-size: 40px;
+  padding: 0.25rem 0.65rem;
+}
+
+@media (pointer: coarse) {
+  .cert-view-btn {
+    min-block-size: 44px;
+  }
 }
 
 .cert-slide[data-active='false'] {
@@ -1155,7 +1288,11 @@ dialog.cert-lightbox-dialog {
 [data-theme='amber'] .cert-thumb-btn:focus-visible .cert-thumb-frame--badge,
 [data-theme='cyanotype'] .cert-lightbox-badge-stage,
 [data-theme='navy'] .cert-lightbox-badge-stage,
-[data-theme='amber'] .cert-lightbox-badge-stage {
+[data-theme='amber'] .cert-lightbox-badge-stage,
+[data-theme='noir'] .cert-thumb-frame--badge,
+[data-theme='noir'] .cert-thumb-btn:hover .cert-thumb-frame--badge,
+[data-theme='noir'] .cert-thumb-btn:focus-visible .cert-thumb-frame--badge,
+[data-theme='noir'] .cert-lightbox-badge-stage {
   background-color: rgba(255, 255, 255, 0.92);
 }
 
@@ -1226,25 +1363,29 @@ dialog.cert-lightbox-dialog {
 
 [data-theme='cyanotype'] .icon-invert-dark,
 [data-theme='navy'] .icon-invert-dark,
-[data-theme='amber'] .icon-invert-dark {
+[data-theme='amber'] .icon-invert-dark,
+[data-theme='noir'] .icon-invert-dark {
   filter: brightness(0) invert(1);
 }
 
 [data-theme='cyanotype'] .icon-react-img,
 [data-theme='navy'] .icon-react-img,
-[data-theme='amber'] .icon-react-img {
+[data-theme='amber'] .icon-react-img,
+[data-theme='noir'] .icon-react-img {
   filter: none;
 }
 
 [data-theme='cyanotype'] .icon-pg-img,
 [data-theme='navy'] .icon-pg-img,
-[data-theme='amber'] .icon-pg-img {
+[data-theme='amber'] .icon-pg-img,
+[data-theme='noir'] .icon-pg-img {
   filter: brightness(1.38) contrast(1.05);
 }
 
 [data-theme='cyanotype'] .icon-boost-dark,
 [data-theme='navy'] .icon-boost-dark,
-[data-theme='amber'] .icon-boost-dark {
+[data-theme='amber'] .icon-boost-dark,
+[data-theme='noir'] .icon-boost-dark {
   filter: brightness(1.45) saturate(1.1);
 }
 
@@ -1706,6 +1847,32 @@ dialog.cat-meme-dialog {
 
   .beatle-out-of-step .beatle-frame-b {
     opacity: 1;
+  }
+}
+
+/* Give compact mobile screens extra reading room while keeping the lane crisp */
+@media (max-height: 700px) {
+  .abbey-road-lane {
+    height: calc(38px + env(safe-area-inset-bottom, 0px));
+  }
+  .abbey-road-track {
+    height: 38px;
+  }
+  .abbey-road-walkers {
+    bottom: 6px;
+    transform-origin: bottom left;
+  }
+  .abbey-road-surface::after {
+    bottom: 5px;
+  }
+  .vinyl-widget {
+    bottom: calc(48px + env(safe-area-inset-bottom, 0px));
+  }
+  [data-bgm='playing'] .bgm-toast {
+    bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+  }
+  [data-bgm='playing'] .secret-toast {
+    bottom: calc(114px + env(safe-area-inset-bottom, 0px));
   }
 }
 

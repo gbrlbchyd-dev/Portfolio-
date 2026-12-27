@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   NAV_ITEMS,
   PROFILE,
+  THEME_ACCENT_COLORS,
+  THEME_CANVAS_COLORS,
   THEME_LABELS,
 } from '../data/projects';
 import { useRetro } from '../context/RetroContext';
@@ -40,23 +42,23 @@ export function Navbar({
     toggleSound,
     toggleBgm,
     toggleCrt,
-    cycleTheme,
+    setTheme,
     unlockSecret,
     playBlip,
   } = useRetro();
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [drawerClosing, setDrawerClosing] = useState(false);
+  const [themePickerOpen, setThemePickerOpen] = useState(false);
   const [bgmToastVisible, setBgmToastVisible] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
+  const themePickerRef = useRef<HTMLDivElement | null>(null);
+  const mobileThemePickerRef = useRef<HTMLDivElement | null>(null);
   const closeTimerRef = useRef<number | null>(null);
   const bgmMountedRef = useRef(false);
   const bgmToastTimerRef = useRef<number | null>(null);
   const spriteTapCountRef = useRef(0);
   const spriteTapTimerRef = useRef<number | null>(null);
-
-  const nextTheme =
-    availableThemes[(availableThemes.indexOf(theme) + 1) % availableThemes.length];
 
   const clearCloseTimer = useCallback(() => {
     if (closeTimerRef.current !== null) {
@@ -75,6 +77,7 @@ export function Navbar({
     (restoreFocus = false) => {
       if (!mobileMenuOpen && !drawerClosing) return;
       clearCloseTimer();
+      setThemePickerOpen(false);
       setDrawerClosing(true);
       const delay = prefersReducedMotion ? 100 : DRAWER_EXIT_MS;
       closeTimerRef.current = window.setTimeout(() => {
@@ -106,6 +109,33 @@ export function Navbar({
       }
     };
   }, [clearCloseTimer]);
+
+  // Dismiss theme swatch menu on outside click or Escape
+  useEffect(() => {
+    if (!themePickerOpen) return;
+    const handlePointerDown = (event: PointerEvent) => {
+      const target = event.target as Node;
+      if (
+        themePickerRef.current?.contains(target) ||
+        mobileThemePickerRef.current?.contains(target)
+      ) {
+        return;
+      }
+      setThemePickerOpen(false);
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.stopPropagation();
+        setThemePickerOpen(false);
+      }
+    };
+    document.addEventListener('pointerdown', handlePointerDown);
+    window.addEventListener('keydown', handleKeyDown, true);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      window.removeEventListener('keydown', handleKeyDown, true);
+    };
+  }, [themePickerOpen]);
 
   const handleNavClick = useCallback(
     (event: React.MouseEvent<HTMLAnchorElement>, id: NavSectionId) => {
@@ -145,7 +175,7 @@ export function Navbar({
     if (!mobileMenuOpen) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+      if (event.key === 'Escape' && !themePickerOpen) {
         event.preventDefault();
         playBlip('click');
         closeDrawer(true);
@@ -166,7 +196,7 @@ export function Navbar({
       window.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener('resize', handleResize);
     };
-  }, [mobileMenuOpen, closeDrawer, clearCloseTimer, playBlip]);
+  }, [mobileMenuOpen, themePickerOpen, closeDrawer, clearCloseTimer, playBlip]);
 
   // Brief non-blocking "Now playing" cue when BGM turns ON (skips initial mount)
   useEffect(() => {
@@ -195,6 +225,48 @@ export function Navbar({
     };
   }, [bgmEnabled]);
 
+  const renderSwatchMenu = (className = '') => (
+    <div
+      role="menu"
+      aria-label="Choose color palette"
+      className={`theme-popover ${className}`}
+    >
+      <p className="mb-2 font-pixel text-xs text-dmg-ink-secondary uppercase tracking-wide">
+        Color Palette
+      </p>
+      <div className="grid grid-cols-2 gap-1.5">
+        {availableThemes.map((t) => {
+          const isSelected = theme === t;
+          return (
+            <button
+              key={t}
+              type="button"
+              role="menuitemradio"
+              aria-checked={isSelected}
+              onClick={() => {
+                setTheme(t);
+                setThemePickerOpen(false);
+              }}
+              onMouseEnter={() => playBlip('hover')}
+              className="theme-swatch-btn"
+            >
+              <span className="theme-swatch-dot" aria-hidden="true">
+                <span style={{ backgroundColor: THEME_CANVAS_COLORS[t] }} />
+                <span style={{ backgroundColor: THEME_ACCENT_COLORS[t] }} />
+              </span>
+              <span className="flex-1 truncate">{THEME_LABELS[t]}</span>
+              {isSelected && (
+                <span aria-hidden="true" className="text-dmg-accent">
+                  ✓
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+
   return (
     <>
       {/* Backdrop scrim behind the sticky header (catches outside clicks without shifting <main>) */}
@@ -213,7 +285,7 @@ export function Navbar({
       <header className="sticky top-2 z-40 px-4 pt-2 sm:px-6">
         <div className="pixel-box mx-auto max-w-6xl px-2.5 py-1.5 sm:px-3.5">
           <div className="flex flex-wrap xl:flex-nowrap items-center justify-between gap-2">
-            {/* Left: 24x24 Sprite + Handle + Availability Pill */}
+            {/* Left: 24x24 Sprite + Short Handle + Availability Pill */}
             <div className="flex items-center gap-2 min-w-0 shrink-0">
               <a
                 href="#home"
@@ -266,7 +338,7 @@ export function Navbar({
               })}
             </nav>
 
-            {/* Right: Resume CTA + Compact Horizontal SFX / CRT / PAL Row */}
+            {/* Right: Resume CTA + Compact Horizontal BGM / SFX / CRT / Palette Picker */}
             <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
@@ -317,16 +389,33 @@ export function Navbar({
                 >
                   <PixelCrtIcon active={crtEnabled} />
                 </button>
-                <button
-                  type="button"
-                  data-active={theme !== 'blueprint' ? 'true' : 'false'}
-                  onClick={cycleTheme}
-                  aria-label={`Color palette: ${THEME_LABELS[theme]}. Click to switch to ${THEME_LABELS[nextTheme]}.`}
-                  title={`Palette: ${THEME_LABELS[theme]}`}
-                  className="pixel-toggle"
-                >
-                  PAL: {THEME_LABELS[theme]}
-                </button>
+
+                <div ref={themePickerRef} className="relative">
+                  <button
+                    type="button"
+                    aria-haspopup="menu"
+                    aria-expanded={themePickerOpen}
+                    data-active={themePickerOpen ? 'true' : 'false'}
+                    onClick={() => {
+                      playBlip('click');
+                      setThemePickerOpen((prev) => !prev);
+                    }}
+                    aria-label={`Color palette: ${THEME_LABELS[theme]}. Open palette picker.`}
+                    title={`Palette: ${THEME_LABELS[theme]}`}
+                    className="pixel-toggle min-h-[40px] gap-1.5"
+                  >
+                    <span className="theme-swatch-dot !w-3.5 !h-3.5" aria-hidden="true">
+                      <span style={{ backgroundColor: THEME_CANVAS_COLORS[theme] }} />
+                      <span style={{ backgroundColor: THEME_ACCENT_COLORS[theme] }} />
+                    </span>
+                    <span>{THEME_LABELS[theme]}</span>
+                    <span aria-hidden="true" className="text-[10px]">
+                      {themePickerOpen ? '▲' : '▼'}
+                    </span>
+                  </button>
+                  {themePickerOpen &&
+                    renderSwatchMenu('absolute right-0 top-[calc(100%+0.5rem)] z-50')}
+                </div>
               </div>
 
               {/* Mobile / Tablet Nav Drawer Button */}
@@ -382,50 +471,67 @@ export function Navbar({
               </nav>
 
               <div
-                className="mt-2.5 grid grid-cols-[44px_44px_44px_1fr] gap-2 sm:hidden border-t-2 border-dmg-ink/30 pt-2.5"
+                ref={mobileThemePickerRef}
+                className="mt-2.5 sm:hidden border-t-2 border-dmg-ink/30 pt-2.5"
                 role="group"
                 aria-label="Mobile retro preferences"
               >
-                <button
-                  type="button"
-                  aria-pressed={bgmEnabled}
-                  aria-label={`Background music: ${bgmEnabled ? 'on' : 'off'}`}
-                  title={`BGM: ${bgmEnabled ? 'ON' : 'OFF'}`}
-                  onClick={toggleBgm}
-                  className="pixel-toggle pixel-toggle--icon min-h-[44px] min-w-[44px] justify-center border-dmg-ink"
-                >
-                  <PixelMusicIcon muted={!bgmEnabled} />
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={soundEnabled}
-                  aria-label={`Sound effects: ${soundEnabled ? 'on' : 'off'}`}
-                  title={`SFX: ${soundEnabled ? 'ON' : 'OFF'}`}
-                  onClick={toggleSound}
-                  className="pixel-toggle pixel-toggle--icon min-h-[44px] min-w-[44px] justify-center border-dmg-ink"
-                >
-                  <PixelSpeakerIcon muted={!soundEnabled} />
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={crtEnabled}
-                  aria-label={`CRT scanline overlay: ${crtEnabled ? 'on' : 'off'}`}
-                  title={`CRT: ${crtEnabled ? 'ON' : 'OFF'}`}
-                  onClick={toggleCrt}
-                  className="pixel-toggle pixel-toggle--icon min-h-[44px] min-w-[44px] justify-center border-dmg-ink"
-                >
-                  <PixelCrtIcon active={crtEnabled} />
-                </button>
-                <button
-                  type="button"
-                  data-active={theme !== 'blueprint' ? 'true' : 'false'}
-                  onClick={cycleTheme}
-                  aria-label={`Color palette: ${THEME_LABELS[theme]}. Click to switch to ${THEME_LABELS[nextTheme]}.`}
-                  title={`Palette: ${THEME_LABELS[theme]}`}
-                  className="pixel-toggle min-h-[44px] justify-center border-dmg-ink"
-                >
-                  PAL: {THEME_LABELS[theme]}
-                </button>
+                <div className="grid grid-cols-[44px_44px_44px_1fr] gap-2">
+                  <button
+                    type="button"
+                    aria-pressed={bgmEnabled}
+                    aria-label={`Background music: ${bgmEnabled ? 'on' : 'off'}`}
+                    title={`BGM: ${bgmEnabled ? 'ON' : 'OFF'}`}
+                    onClick={toggleBgm}
+                    className="pixel-toggle pixel-toggle--icon min-h-[44px] min-w-[44px] justify-center border-dmg-ink"
+                  >
+                    <PixelMusicIcon muted={!bgmEnabled} />
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={soundEnabled}
+                    aria-label={`Sound effects: ${soundEnabled ? 'on' : 'off'}`}
+                    title={`SFX: ${soundEnabled ? 'ON' : 'OFF'}`}
+                    onClick={toggleSound}
+                    className="pixel-toggle pixel-toggle--icon min-h-[44px] min-w-[44px] justify-center border-dmg-ink"
+                  >
+                    <PixelSpeakerIcon muted={!soundEnabled} />
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={crtEnabled}
+                    aria-label={`CRT scanline overlay: ${crtEnabled ? 'on' : 'off'}`}
+                    title={`CRT: ${crtEnabled ? 'ON' : 'OFF'}`}
+                    onClick={toggleCrt}
+                    className="pixel-toggle pixel-toggle--icon min-h-[44px] min-w-[44px] justify-center border-dmg-ink"
+                  >
+                    <PixelCrtIcon active={crtEnabled} />
+                  </button>
+                  <button
+                    type="button"
+                    aria-haspopup="menu"
+                    aria-expanded={themePickerOpen}
+                    data-active={themePickerOpen ? 'true' : 'false'}
+                    onClick={() => {
+                      playBlip('click');
+                      setThemePickerOpen((prev) => !prev);
+                    }}
+                    aria-label={`Color palette: ${THEME_LABELS[theme]}. Open palette picker.`}
+                    className="pixel-toggle min-h-[44px] justify-center gap-1.5 border-dmg-ink"
+                  >
+                    <span className="theme-swatch-dot !w-3.5 !h-3.5" aria-hidden="true">
+                      <span style={{ backgroundColor: THEME_CANVAS_COLORS[theme] }} />
+                      <span style={{ backgroundColor: THEME_ACCENT_COLORS[theme] }} />
+                    </span>
+                    <span>{THEME_LABELS[theme]}</span>
+                    <span aria-hidden="true" className="text-[10px]">
+                      {themePickerOpen ? '▲' : '▼'}
+                    </span>
+                  </button>
+                </div>
+                {themePickerOpen && (
+                  <div className="mt-2">{renderSwatchMenu('w-full !min-w-0 !max-w-none !shadow-none border-2')}</div>
+                )}
               </div>
             </div>
           </div>
