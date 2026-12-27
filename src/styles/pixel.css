@@ -867,6 +867,12 @@ textarea:focus-visible {
   box-shadow: inset 0 0 0 1px var(--accent-primary);
 }
 
+@media (pointer: coarse) {
+  .theme-swatch-btn {
+    min-block-size: 44px;
+  }
+}
+
 .theme-swatch-dot {
   display: inline-flex;
   width: 18px;
@@ -1114,15 +1120,56 @@ textarea:focus-visible {
   cursor: default;
 }
 
-.cert-view-btn {
-  min-inline-size: 40px;
-  min-block-size: 40px;
-  padding: 0.25rem 0.65rem;
+.cert-view-switch {
+  display: inline-flex;
+  align-items: stretch;
+  box-shadow: 2px 2px 0px var(--shadow-ink);
 }
 
-@media (pointer: coarse) {
+.cert-view-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: 0;
+  border: 2px solid var(--ink-primary);
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 80ms linear, color 80ms linear;
+}
+
+.cert-view-btn + .cert-view-btn {
+  margin-inline-start: -2px;
+}
+
+.cert-view-btn:hover:not([aria-pressed='true']) {
+  background-color: var(--bg-surface-hover);
+}
+
+.cert-view-btn[aria-pressed='true'] {
+  z-index: 1;
+  background-color: var(--accent-primary);
+  color: var(--btn-primary-ink);
+}
+
+.cert-view-btn:active {
+  transform: translate(1px, 1px);
+}
+
+.cert-view-btn:focus-visible {
+  z-index: 2;
+  outline: 3px solid var(--ink-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
   .cert-view-btn {
-    min-block-size: 44px;
+    transition: none !important;
+    transform: none !important;
   }
 }
 

@@ -9,7 +9,9 @@ import {
 import { useRetro } from '../context/RetroContext';
 import type { NavSectionId } from '../types/portfolio';
 import {
+  PixelCaretIcon,
   PixelCharacterSprite,
+  PixelCheckIcon,
   PixelCrtIcon,
   PixelDownloadIcon,
   PixelMenuIcon,
@@ -256,9 +258,7 @@ export function Navbar({
               </span>
               <span className="flex-1 truncate">{THEME_LABELS[t]}</span>
               {isSelected && (
-                <span aria-hidden="true" className="text-dmg-accent">
-                  ✓
-                </span>
+                <PixelCheckIcon className="h-3.5 w-3.5 text-dmg-accent" />
               )}
             </button>
           );
@@ -409,9 +409,7 @@ export function Navbar({
                       <span style={{ backgroundColor: THEME_ACCENT_COLORS[theme] }} />
                     </span>
                     <span>{THEME_LABELS[theme]}</span>
-                    <span aria-hidden="true" className="text-[10px]">
-                      {themePickerOpen ? '▲' : '▼'}
-                    </span>
+                    <PixelCaretIcon open={themePickerOpen} className="h-3.5 w-3.5" />
                   </button>
                   {themePickerOpen &&
                     renderSwatchMenu('absolute right-0 top-[calc(100%+0.5rem)] z-50')}
@@ -524,9 +522,7 @@ export function Navbar({
                       <span style={{ backgroundColor: THEME_ACCENT_COLORS[theme] }} />
                     </span>
                     <span>{THEME_LABELS[theme]}</span>
-                    <span aria-hidden="true" className="text-[10px]">
-                      {themePickerOpen ? '▲' : '▼'}
-                    </span>
+                    <PixelCaretIcon open={themePickerOpen} className="h-3.5 w-3.5" />
                   </button>
                 </div>
                 {themePickerOpen && (

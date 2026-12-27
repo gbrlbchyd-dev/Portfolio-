@@ -470,3 +470,128 @@ export function PixelCrtIcon({
     </svg>
   );
 }
+
+/** Stepped solid pixel caret (points down when closed, up when open). */
+export function PixelCaretIcon({
+  open = false,
+  className = '',
+}: {
+  open?: boolean;
+  className?: string;
+}) {
+  return (
+    <svg
+      width={14}
+      height={14}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+      focusable="false"
+      className={`pixel-svg shrink-0 pointer-events-none ${className}`}
+    >
+      {open ? (
+        <>
+          <rect x="11" y="8" width="2" height="2" />
+          <rect x="9" y="10" width="6" height="2" />
+          <rect x="7" y="12" width="10" height="2" />
+          <rect x="5" y="14" width="14" height="2" />
+        </>
+      ) : (
+        <>
+          <rect x="5" y="9" width="14" height="2" />
+          <rect x="7" y="11" width="10" height="2" />
+          <rect x="9" y="13" width="6" height="2" />
+          <rect x="11" y="15" width="2" height="2" />
+        </>
+      )}
+    </svg>
+  );
+}
+
+/** Bold connected 2x3 pixel staircase checkmark for active selections. */
+export function PixelCheckIcon({ className = '' }: { className?: string }) {
+  return (
+    <svg
+      width={14}
+      height={14}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+      focusable="false"
+      className={`pixel-svg shrink-0 pointer-events-none ${className}`}
+    >
+      <rect x="4" y="11" width="2" height="3" />
+      <rect x="6" y="13" width="2" height="3" />
+      <rect x="8" y="15" width="2" height="3" />
+      <rect x="10" y="13" width="2" height="3" />
+      <rect x="12" y="11" width="2" height="3" />
+      <rect x="14" y="9" width="2" height="3" />
+      <rect x="16" y="7" width="2" height="3" />
+      <rect x="18" y="5" width="2" height="3" />
+    </svg>
+  );
+}
+
+/** Center framed slide with peeking side edges for Carousel view toggle. */
+export function PixelCarouselIcon({ className = '' }: { className?: string }) {
+  return (
+    <svg
+      width={18}
+      height={18}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+      focusable="false"
+      className={`pixel-svg shrink-0 pointer-events-none ${className}`}
+    >
+      {/* Center framed slide */}
+      <rect x="6" y="5" width="12" height="2" />
+      <rect x="6" y="17" width="12" height="2" />
+      <rect x="6" y="7" width="2" height="10" />
+      <rect x="16" y="7" width="2" height="10" />
+      {/* Peeking adjacent slides */}
+      <rect x="2" y="7" width="2" height="10" />
+      <rect x="20" y="7" width="2" height="10" />
+    </svg>
+  );
+}
+
+/** Symmetric 2x2 outlined pixel tiles for Grid view toggle. */
+export function PixelGridIcon({ className = '' }: { className?: string }) {
+  return (
+    <svg
+      width={18}
+      height={18}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+      focusable="false"
+      className={`pixel-svg shrink-0 pointer-events-none ${className}`}
+    >
+      {/* Top-left tile */}
+      <rect x="3" y="3" width="8" height="2" />
+      <rect x="3" y="9" width="8" height="2" />
+      <rect x="3" y="5" width="2" height="4" />
+      <rect x="9" y="5" width="2" height="4" />
+      {/* Top-right tile */}
+      <rect x="13" y="3" width="8" height="2" />
+      <rect x="13" y="9" width="8" height="2" />
+      <rect x="13" y="5" width="2" height="4" />
+      <rect x="19" y="5" width="2" height="4" />
+      {/* Bottom-left tile */}
+      <rect x="3" y="13" width="8" height="2" />
+      <rect x="3" y="19" width="8" height="2" />
+      <rect x="3" y="15" width="2" height="4" />
+      <rect x="9" y="15" width="2" height="4" />
+      {/* Bottom-right tile */}
+      <rect x="13" y="13" width="8" height="2" />
+      <rect x="13" y="19" width="8" height="2" />
+      <rect x="13" y="15" width="2" height="4" />
+      <rect x="19" y="15" width="2" height="4" />
+    </svg>
+  );
+}
