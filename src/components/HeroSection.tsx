@@ -137,17 +137,6 @@ export function HeroSection({ onExploreProjects }: HeroSectionProps) {
               <PixelExternalIcon />
             </a>
           </div>
-
-          <p
-            className="hero-enter mt-3 font-pixel-body text-xs text-dmg-ink-secondary"
-            style={{ '--stagger-index': 4 } as React.CSSProperties}
-          >
-            Tip: 3 hidden easter eggs are tucked inside — try the{' '}
-            <kbd className="border border-dmg-ink/40 bg-dmg-input px-1 py-0.5 font-mono text-xs font-bold text-dmg-ink">
-              &gt;_
-            </kbd>{' '}
-            terminal in the footer.
-          </p>
         </div>
       </div>
 
