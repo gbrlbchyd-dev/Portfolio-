@@ -37,12 +37,33 @@ export function PixelTouchPointer() {
 
       const tx = `${Math.round(clientX - 18)}px`;
       const ty = `${Math.round(clientY - 18)}px`;
+      node.style.transform = `translate3d(${tx}, ${ty}, 0)`;
+      if (typeof node.animate === 'function') {
+        node.getAnimations().forEach((anim) => anim.cancel());
+        node.animate(
+          [
+            {
+              opacity: 1,
+              transform: `translate3d(${tx}, ${ty}, 0) scale(0.45)`,
+            },
+            {
+              opacity: 0.95,
+              transform: `translate3d(${tx}, ${ty}, 0) scale(1.05)`,
+              offset: 0.55,
+            },
+            {
+              opacity: 0,
+              transform: `translate3d(${tx}, ${ty}, 0) scale(1.35)`,
+            },
+          ],
+          { duration: 280, easing: 'steps(4, end)' },
+        );
+        return;
+      }
       node.style.setProperty('--tx', tx);
       node.style.setProperty('--ty', ty);
-      node.style.transform = `translate3d(${tx}, ${ty}, 0)`;
       node.classList.remove('is-firing');
-      // Force reflow so rapid consecutive taps retrigger the stepped burst
-      void node.getBoundingClientRect();
+      void node.offsetWidth;
       node.classList.add('is-firing');
     };
 

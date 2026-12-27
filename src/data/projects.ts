@@ -22,6 +22,7 @@ export const THEME_ORDER: HardwareTheme[] = [
   'pocket',
   'navy',
   'amber',
+  'noir',
 ];
 
 export const SECRET_THEME: HardwareTheme = 'dmg';
@@ -32,6 +33,7 @@ export const THEME_LABELS: Record<HardwareTheme, string> = {
   pocket: 'POCKET',
   navy: 'NAVY',
   amber: 'AMBER',
+  noir: 'NOIR',
   dmg: 'DMG',
 };
 
@@ -41,7 +43,18 @@ export const THEME_CANVAS_COLORS: Record<HardwareTheme, string> = {
   pocket: '#D3D7D4',
   navy: '#0D1924',
   amber: '#141210',
+  noir: '#0D0D0F',
   dmg: '#C8D3A4',
+};
+
+export const THEME_ACCENT_COLORS: Record<HardwareTheme, string> = {
+  blueprint: '#1D5FD1',
+  cyanotype: '#F2F7FC',
+  pocket: '#2F3631',
+  navy: '#4FD1C5',
+  amber: '#F0A83C',
+  noir: '#E8E8E2',
+  dmg: '#4A5D3F',
 };
 
 export const SECRET_IDS = ['konami', 'terminal', 'ctf'] as const;
@@ -82,11 +95,11 @@ export const CREDENTIAL_TABS: { id: CredentialTab; label: string }[] = [
 
 export const PROFILE: DeveloperProfile = {
   name: 'GABRIEL BICHAYDA',
-  handle: 'GABRIEL BICHAYDA',
+  handle: 'GB.DEV',
   title: 'Aspiring Software Engineer',
   statusBadge: 'Open to work',
   location: 'Alaminos, Laguna',
-  bio: "Hello, I'm Gabriel! A Fourth-Year student who pursue Bachelor's degree in Information Systems specialized in System & Network Security. A hungry-learner and adaptable to fast-paced changes in technological landscape, utilizing my technical skills to cater software solutions to solve real-world problems. Focusing on UI/UX Designing, Software & Web Development, Cybersecurity and CI/CD Workflows. Good Luck for finding 3 hidden easter eggs XD GLHF!",
+  bio: '4th-year BS Information Systems student majoring in System & Network Security. I design and build reliable, accessible web applications with React, TypeScript, and Node.js—focused on UI/UX clarity, cybersecurity fundamentals, and CI/CD workflows.',
   avatarSrc: '/assets/gabriel-avatar.png',
   avatarAlt:
     'Retro pixel-art portrait of Gabriel Bichayda smiling in a collared shirt, tie, and graduation stole',

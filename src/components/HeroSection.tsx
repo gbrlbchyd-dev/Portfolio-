@@ -19,16 +19,19 @@ const QUICK_FACTS = [
     label: 'DEGREE TRACK',
     value: 'BS Information Systems',
     detail: 'System & Network Security',
+    href: '#education',
   },
   {
     label: 'FOCUS AREAS',
     value: 'UI/UX · Full-Stack',
     detail: 'React, TypeScript & Security',
+    href: '#toolkit-heading',
   },
   {
     label: 'AVAILABILITY',
     value: 'Open to Roles',
     detail: 'Internships & Junior SWE',
+    href: '#contact',
   },
 ] as const;
 
@@ -134,34 +137,63 @@ export function HeroSection({ onExploreProjects }: HeroSectionProps) {
               <PixelExternalIcon />
             </a>
           </div>
+
+          <p
+            className="hero-enter mt-3 font-pixel-body text-xs text-dmg-ink-secondary"
+            style={{ '--stagger-index': 4 } as React.CSSProperties}
+          >
+            Tip: 3 hidden easter eggs are tucked inside — try the{' '}
+            <kbd className="border border-dmg-ink/40 bg-dmg-input px-1 py-0.5 font-mono text-xs font-bold text-dmg-ink">
+              &gt;_
+            </kbd>{' '}
+            terminal in the footer.
+          </p>
         </div>
       </div>
 
-      {/* Quick-Facts Strip */}
-      <dl
+      {/* Actionable Quick-Facts Strip (each card jumps straight to its section) */}
+      <nav
         aria-label="Quick profile facts"
         className="hero-enter pixel-box mt-8 sm:mt-10 grid grid-cols-1 sm:grid-cols-3 divide-y-2 sm:divide-y-0 sm:divide-x-2 divide-dmg-ink/25"
         style={{ '--stagger-index': 5 } as React.CSSProperties}
       >
         {QUICK_FACTS.map((fact) => (
-          <div key={fact.label} className="p-4 text-center sm:text-left">
-            <dt className="font-pixel text-pixel-xs text-dmg-ink-secondary uppercase tracking-wide">
-              {fact.label}
-            </dt>
-            <dd className="mt-1 font-pixel-body text-body-base font-bold text-dmg-ink">
+          <a
+            key={fact.label}
+            href={fact.href}
+            onClick={(e) => {
+              e.preventDefault();
+              playBlip('click');
+              document
+                .getElementById(fact.href.slice(1))
+                ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }}
+            onMouseEnter={() => playBlip('hover')}
+            className="group block p-4 text-center sm:text-left transition-colors hover:bg-dmg-surface-hover focus-visible:outline-offset-[-3px]"
+          >
+            <span className="flex items-center justify-center sm:justify-between font-pixel text-pixel-xs text-dmg-ink-secondary uppercase tracking-wide gap-2">
+              <span>{fact.label}</span>
+              <span
+                aria-hidden="true"
+                className="opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 text-dmg-accent"
+              >
+                ↓
+              </span>
+            </span>
+            <span className="mt-1 block font-pixel-body text-body-base font-bold text-dmg-ink">
               {fact.value}
-            </dd>
-            <dd className="mt-0.5 font-pixel-body text-sm text-dmg-ink-secondary">
+            </span>
+            <span className="mt-0.5 block font-pixel-body text-sm text-dmg-ink-secondary">
               {fact.detail}
-            </dd>
-          </div>
+            </span>
+          </a>
         ))}
-      </dl>
+      </nav>
 
-      {/* Unified Compact Spec-Sheet: Tech Stack + IDEs + AI Tools */}
+      {/* Unified Compact Spec-Sheet (secondary elevation tier to keep focal hierarchy sharp) */}
       <div
         aria-labelledby="toolkit-heading"
-        className="hero-enter pixel-box mt-5 overflow-hidden"
+        className="hero-enter pixel-card-flat mt-5 overflow-hidden"
         style={{ '--stagger-index': 6 } as React.CSSProperties}
       >
         <div className="flex items-center gap-3 px-4 pt-3.5 pb-2.5 sm:px-5 border-b-2 border-dmg-ink/20">
@@ -172,7 +204,7 @@ export function HeroSection({ onExploreProjects }: HeroSectionProps) {
             TOOLKIT &amp; WORKFLOW
           </h2>
           <div className="h-[2px] flex-1 bg-dmg-ink/20" aria-hidden="true" />
-          <span className="font-pixel text-[10px] sm:text-pixel-xs text-dmg-ink-secondary tabular-nums whitespace-nowrap">
+          <span className="font-pixel text-xs text-dmg-ink-secondary tabular-nums whitespace-nowrap">
             {TECH_STACK_GROUPS.reduce((sum, g) => sum + g.items.length, 0) +
               IDE_TOOLS.length +
               AI_TOOLS.length}{' '}
@@ -238,7 +270,7 @@ export function HeroSection({ onExploreProjects }: HeroSectionProps) {
                     >
                       <AiToolLogo icon={tool.id} />
                       <span>{tool.name}</span>
-                      <span className="hidden sm:inline font-pixel-body text-[11px] font-normal text-dmg-ink-secondary">
+                      <span className="hidden sm:inline font-pixel-body text-xs font-normal text-dmg-ink-secondary">
                         · {tool.provider}
                       </span>
                     </li>

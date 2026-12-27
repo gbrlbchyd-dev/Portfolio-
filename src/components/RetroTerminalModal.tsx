@@ -63,6 +63,7 @@ const THEME_ALIASES: Record<string, HardwareTheme> = {
   pocket: 'pocket',
   navy: 'navy',
   amber: 'amber',
+  noir: 'noir',
   dmg: 'dmg',
 };
 
@@ -262,7 +263,7 @@ export function RetroTerminalModal({
               '  certs         Certifications & training\n' +
               '  skills        Tech stack & AI tools\n' +
               '  contact       Email & social links\n' +
-              '  theme <name>  ice | cyano | pocket | navy | amber | dmg\n' +
+              '  theme <name>  ice | cyano | pocket | navy | amber | noir | dmg\n' +
               '  secret        Reveal Secret #3 (Spinning Cat)\n' +
               '  oiia          Replay spinning cat finale\n' +
               '  secrets       Check discovered secrets (X/3)\n' +
@@ -388,7 +389,7 @@ export function RetroTerminalModal({
           appendLines([
             {
               kind: 'err',
-              text: 'Usage: theme <ice|cyano|pocket|navy|amber|dmg>',
+              text: 'Usage: theme <ice|cyano|pocket|navy|amber|noir|dmg>',
             },
           ]);
           return;

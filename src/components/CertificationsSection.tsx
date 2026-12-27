@@ -53,9 +53,40 @@ function getDotWindow(activeIdx: number, total: number) {
   };
 }
 
+type CertTopicFilter = 'all' | 'security' | 'ai' | 'data' | 'systems';
+type CertViewMode = 'carousel' | 'grid';
+
+const CERT_TOPICS: { id: CertTopicFilter; label: string }[] = [
+  { id: 'all', label: 'All' },
+  { id: 'security', label: 'Security' },
+  { id: 'ai', label: 'AI' },
+  { id: 'data', label: 'Graph & Data' },
+  { id: 'systems', label: 'Systems' },
+];
+
+function matchesTopic(
+  entry: { title: string; skills: string[]; issuer: string },
+  topic: CertTopicFilter,
+): boolean {
+  if (topic === 'all') return true;
+  const hay = `${entry.title} ${entry.issuer} ${entry.skills.join(' ')}`.toLowerCase();
+  if (topic === 'security') {
+    return /security|iso|owasp|hacking|vmdr|qualys|splunk|appsec|infosec/.test(hay);
+  }
+  if (topic === 'ai') {
+    return /\bai\b|generative|genai|claude|llm|graphrag|startup/.test(hay);
+  }
+  if (topic === 'data') {
+    return /graph|neo4j|graphql|apollo|data|analytics/.test(hay);
+  }
+  return /itsm|20000|service|systems|c\/c\+\+|c\+\+|coding|mindset/.test(hay);
+}
+
 export function CertificationsSection() {
   const { playBlip, prefersReducedMotion } = useRetro();
   const [activeTab, setActiveTab] = useState<CredentialTab>('certificates');
+  const [viewMode, setViewMode] = useState<CertViewMode>('carousel');
+  const [topicFilter, setTopicFilter] = useState<CertTopicFilter>('all');
   const [activeIndices, setActiveIndices] = useState<
     Record<CredentialTab, number>
   >({
@@ -80,7 +111,10 @@ export function CertificationsSection() {
   });
 
   const isBadgesTab = activeTab === 'badges';
-  const activeEntries = isBadgesTab ? BADGES : CERTIFICATIONS;
+  const rawEntries = isBadgesTab ? BADGES : CERTIFICATIONS;
+  const activeEntries = isBadgesTab
+    ? rawEntries
+    : rawEntries.filter((entry) => matchesTopic(entry, topicFilter));
   const total = activeEntries.length;
   const safeActiveIndex = Math.min(
     activeIndices[activeTab],
@@ -145,8 +179,9 @@ export function CertificationsSection() {
     );
   }, [activeTab, total]);
 
-  // Restore remembered slide position immediately when switching tabs
+  // Restore remembered slide position immediately when switching tabs or view mode
   useEffect(() => {
+    if (viewMode !== 'carousel') return;
     const track = trackRef.current;
     if (!track || total === 0) return;
     const remembered = Math.min(
@@ -157,10 +192,10 @@ export function CertificationsSection() {
     if (slide) {
       track.scrollTo({
         left: Math.max(0, slide.offsetLeft - track.offsetLeft),
-        behavior: 'auto',
+        behavior: 'instant' as ScrollBehavior,
       });
     }
-  }, [activeTab, total]);
+  }, [activeTab, viewMode, topicFilter, total]);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -278,8 +313,8 @@ export function CertificationsSection() {
         />
       </div>
 
-      {/* WAI-ARIA 2-Tab Switcher (Certificates / Badges) + Live Slide Counter */}
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+      {/* WAI-ARIA 2-Tab Switcher (Certificates / Badges) + View Toggle & Counter */}
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <div
           className="flex flex-wrap gap-2"
           role="tablist"
@@ -313,14 +348,84 @@ export function CertificationsSection() {
           })}
         </div>
 
-        <span className="font-pixel text-pixel-xs text-dmg-ink-secondary tabular-nums">
-          {total > 0
-            ? `${padIndex(safeActiveIndex + 1)} / ${padIndex(total)}`
-            : '00 / 00'}
-        </span>
+        <div className="flex items-center gap-2.5">
+          {viewMode === 'carousel' && (
+            <span className="font-pixel text-pixel-xs text-dmg-ink-secondary tabular-nums">
+              {total > 0
+                ? `${padIndex(safeActiveIndex + 1)} / ${padIndex(total)}`
+                : '00 / 00'}
+            </span>
+          )}
+          <div
+            role="group"
+            aria-label="Credential layout mode"
+            className="inline-flex border-2 border-dmg-ink bg-dmg-surface"
+          >
+            <button
+              type="button"
+              aria-pressed={viewMode === 'carousel'}
+              onClick={() => {
+                playBlip('click');
+                setViewMode('carousel');
+              }}
+              className="pixel-toggle cert-view-btn border-0"
+            >
+              Carousel
+            </button>
+            <button
+              type="button"
+              aria-pressed={viewMode === 'grid'}
+              onClick={() => {
+                playBlip('click');
+                setViewMode('grid');
+              }}
+              className="pixel-toggle cert-view-btn border-0 border-l-2 border-dmg-ink"
+            >
+              Grid
+            </button>
+          </div>
+        </div>
       </div>
 
-      {/* Unified Horizontal Scroll-Snap Carousel (Certificates & Badges) */}
+      {/* Topic filter chips for fast scanning of the 14 certificates */}
+      {!isBadgesTab && (
+        <div
+          className="mb-4 flex flex-wrap items-center gap-2"
+          role="group"
+          aria-label="Filter certificates by topic"
+        >
+          {CERT_TOPICS.map((topic) => {
+            const isSelected = topicFilter === topic.id;
+            const count =
+              topic.id === 'all'
+                ? CERTIFICATIONS.length
+                : CERTIFICATIONS.filter((c) => matchesTopic(c, topic.id)).length;
+            return (
+              <button
+                key={topic.id}
+                type="button"
+                aria-pressed={isSelected}
+                onClick={() => {
+                  playBlip('click');
+                  slideRefs.current = [];
+                  setTopicFilter(topic.id);
+                  setActiveIndices((prev) => ({ ...prev, certificates: 0 }));
+                  setPreviewIndex(null);
+                }}
+                className={`min-h-[36px] border-2 border-dmg-ink px-2.5 py-1 font-pixel-body text-xs font-bold transition-colors ${
+                  isSelected
+                    ? 'bg-dmg-accent text-dmg-btn-primary-ink'
+                    : 'bg-dmg-input text-dmg-ink hover:bg-dmg-surface-hover'
+                }`}
+              >
+                {topic.label} <span className="opacity-80 tabular-nums">({count})</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Unified Credential View (Horizontal Carousel or Scannable Grid) */}
       <div
         id={`panel-${activeTab}`}
         role="tabpanel"
@@ -329,27 +434,130 @@ export function CertificationsSection() {
         {total === 0 ? (
           <div className="pixel-box p-6 text-center">
             <p className="font-pixel text-pixel-sm text-dmg-ink">
-              {isBadgesTab ? 'BADGE CASE READY' : 'CERTIFICATES READY'}
+              {!isBadgesTab && topicFilter !== 'all'
+                ? 'NO MATCHING CERTIFICATES'
+                : isBadgesTab
+                  ? 'BADGE CASE READY'
+                  : 'CERTIFICATES READY'}
             </p>
             <p className="mx-auto mt-2 max-w-md font-pixel-body text-sm text-dmg-ink-secondary">
-              Save {itemNoun} images to{' '}
-              <code className="border border-dmg-ink/40 bg-dmg-input px-1 py-0.5 text-xs font-bold text-dmg-ink">
-                {isBadgesTab ? 'public/assets/badges/' : 'public/assets/certs/'}
-              </code>{' '}
-              and add entries to{' '}
-              <code className="font-bold text-dmg-ink">
-                {isBadgesTab ? 'BADGES' : 'CERTIFICATIONS'}
-              </code>{' '}
-              in{' '}
-              <code className="font-bold text-dmg-ink">
-                src/data/projects.ts
-              </code>
-              .
+              {!isBadgesTab && topicFilter !== 'all' ? (
+                <button
+                  type="button"
+                  onClick={() => setTopicFilter('all')}
+                  className="pixel-btn mt-2"
+                >
+                  Reset Filter
+                </button>
+              ) : (
+                <>
+                  Save {itemNoun} images to{' '}
+                  <code className="border border-dmg-ink/40 bg-dmg-input px-1 py-0.5 text-xs font-bold text-dmg-ink">
+                    {isBadgesTab ? 'public/assets/badges/' : 'public/assets/certs/'}
+                  </code>{' '}
+                  and add entries to{' '}
+                  <code className="font-bold text-dmg-ink">
+                    {isBadgesTab ? 'BADGES' : 'CERTIFICATIONS'}
+                  </code>{' '}
+                  in{' '}
+                  <code className="font-bold text-dmg-ink">
+                    src/data/projects.ts
+                  </code>
+                  .
+                </>
+              )}
             </p>
+          </div>
+        ) : viewMode === 'grid' ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {activeEntries.map((entry, idx) => {
+              const isBadge = entry.kind === 'badge';
+              const entryNoun = isBadge ? 'badge' : 'certificate';
+              const hasImage = Boolean(
+                entry.imageSrc && entry.imageSrc.trim().length > 0,
+              );
+              const hasValidUrl = Boolean(
+                entry.credentialUrl &&
+                  /^https?:\/\//i.test(entry.credentialUrl),
+              );
+              return (
+                <article
+                  key={entry.id}
+                  className="pixel-card-flat flex flex-col p-3.5 transition-transform hover:-translate-y-0.5"
+                >
+                  <button
+                    type="button"
+                    onClick={() => handlePreviewOpen(idx)}
+                    aria-label={`Preview ${entryNoun}: ${entry.title}`}
+                    className="cert-thumb-btn"
+                  >
+                    <div
+                      className={
+                        isBadge
+                          ? 'cert-thumb-frame cert-thumb-frame--badge'
+                          : 'cert-thumb-frame'
+                      }
+                    >
+                      {hasImage ? (
+                        <img
+                          src={entry.imageSrc}
+                          alt={entry.imageAlt || `${entry.title} ${entryNoun}`}
+                          loading="lazy"
+                          decoding="async"
+                          className={
+                            isBadge
+                              ? 'h-full w-full object-contain'
+                              : 'pixel-photo h-full w-full object-contain bg-dmg-input'
+                          }
+                        />
+                      ) : (
+                        <div className="flex h-full w-full items-center justify-center">
+                          <PixelImageIcon className="h-7 w-7 text-dmg-ink-secondary" />
+                        </div>
+                      )}
+                    </div>
+                  </button>
+
+                  <div className="mt-3 flex flex-1 flex-col justify-between gap-2">
+                    <div>
+                      <p className="font-pixel-body text-xs font-bold text-dmg-ink-secondary">
+                        {entry.issuer} · {entry.issued}
+                      </p>
+                      <h3 className="mt-1 font-pixel text-xs text-dmg-ink heading-balance leading-snug">
+                        {entry.title}
+                      </h3>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2 border-t border-dmg-ink/20 pt-2.5">
+                      <button
+                        type="button"
+                        onClick={() => handlePreviewOpen(idx)}
+                        className="pixel-btn pixel-btn--primary text-xs px-2.5"
+                      >
+                        <PixelEyeIcon />
+                        <span>Preview</span>
+                      </button>
+                      {hasValidUrl && (
+                        <a
+                          href={entry.credentialUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => playBlip('click')}
+                          className="pixel-btn text-xs px-2.5"
+                        >
+                          <span>Verify</span>
+                          <PixelExternalIcon />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         ) : (
           <div
-            key={activeTab}
+            key={`${activeTab}-${topicFilter}`}
             role="region"
             aria-roledescription="carousel"
             aria-label={
