@@ -23,6 +23,7 @@ export const THEME_ORDER: HardwareTheme[] = [
   'navy',
   'amber',
   'noir',
+  'cedar',
 ];
 
 export const SECRET_THEME: HardwareTheme = 'dmg';
@@ -34,6 +35,7 @@ export const THEME_LABELS: Record<HardwareTheme, string> = {
   navy: 'NAVY',
   amber: 'AMBER',
   noir: 'NOIR',
+  cedar: 'CEDAR',
   dmg: 'DMG',
 };
 
@@ -44,6 +46,7 @@ export const THEME_CANVAS_COLORS: Record<HardwareTheme, string> = {
   navy: '#0D1924',
   amber: '#141210',
   noir: '#0D0D0F',
+  cedar: '#112F2C',
   dmg: '#C8D3A4',
 };
 
@@ -54,6 +57,7 @@ export const THEME_ACCENT_COLORS: Record<HardwareTheme, string> = {
   navy: '#4FD1C5',
   amber: '#F0A83C',
   noir: '#E8E8E2',
+  cedar: '#E2B540',
   dmg: '#4A5D3F',
 };
 

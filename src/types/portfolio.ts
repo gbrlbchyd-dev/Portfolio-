@@ -7,6 +7,7 @@ export type HardwareTheme =
   | 'navy'
   | 'amber'
   | 'noir'
+  | 'cedar'
   | 'dmg';
 
 export type SecretId = 'konami' | 'terminal' | 'ctf';
