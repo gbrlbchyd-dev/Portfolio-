@@ -63,7 +63,7 @@ export function PixelTouchPointer() {
       node.style.setProperty('--tx', tx);
       node.style.setProperty('--ty', ty);
       node.classList.remove('is-firing');
-      void node.offsetWidth;
+      void node.getBoundingClientRect();
       node.classList.add('is-firing');
     };
 
