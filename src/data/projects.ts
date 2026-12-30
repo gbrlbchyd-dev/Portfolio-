@@ -372,7 +372,37 @@ export const NAV_ITEMS: NavItem[] = [
 
 // Add ongoing/completed real projects here to automatically restore the
 // category filter bar and 3-column grid in Featured Projects.
-export const PROJECTS: Project[] = [];
+export const PROJECTS: Project[] = [
+  {
+    id: 'paymargin',
+    number: '01',
+    title: 'PAYMARGIN',
+    category: 'systems',
+    year: '2026',
+    description:
+      'Multi-device personal finance ledger centered on Safe-to-Spend math with integer minor units, PostgreSQL RLS, Argon2id auth, Google OAuth PKCE, and optional TOTP 2FA.',
+    tags: ['TypeScript', 'React', 'Hono', 'PostgreSQL', 'Security'],
+    thumbnail: '/assets/paymargin-thumbnail.png',
+    thumbnailAlt:
+      'Retro pixel-art preview of Paymargin Safe-to-Spend personal finance ledger showing PHP balance, wallet allocations, upcoming bills, and security badges',
+    thumbnailIsPhoto: true,
+    demoSummary:
+      'Full-stack personal finance tracker built as a pnpm monorepo (packages/shared, apps/api, apps/web). Computes Safe-to-Spend (Total Liquid Balance minus Active Bills & Installments Due Before Next Payday) using BIGINT minor units and ISO 8601 dates to eliminate rounding and timezone drift.',
+    metrics: [
+      { label: 'Auth', value: 'Argon2id' },
+      { label: 'MFA', value: 'TOTP 2FA' },
+      { label: 'Math', value: 'ISO 4217' },
+    ],
+    architectureHighlights: [
+      'Single-origin Hono + React SPA served from Node.js 22 on Render with split CSP headers',
+      'Optional Google OAuth 2.0 / OIDC with S256 PKCE, constant-time state checks & JWKS RS256 verification',
+      'PostgreSQL tenant isolation with composite foreign keys, parameterized queries & RLS enabled',
+      'RFC 4180 formula-safe CSV exports and secret-scrubbed JSON backups (no hashes or TOTP secrets)',
+    ],
+    codeUrl: 'https://github.com/gbrlbchyd-dev/Finance-Tracker-',
+    liveUrl: 'https://finance-tracker-th0r.onrender.com',
+  },
+];
 
 export const QUEST_LOG: QuestEntry[] = [
   {
