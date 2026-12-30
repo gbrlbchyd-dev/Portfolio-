@@ -1,5 +1,7 @@
 import {
   AI_TOOLS,
+  BADGES,
+  CERTIFICATIONS,
   IDE_TOOLS,
   LINKEDIN_PROFILE,
   PROFILE,
@@ -7,12 +9,17 @@ import {
   TECH_STACK_GROUPS,
 } from '../data/projects';
 import { useRetro } from '../context/RetroContext';
+import { scrollToElement } from '../utils/scroll';
 import { PixelExternalIcon, PixelGitHubIcon } from './PixelArtwork';
 import { AiToolLogo, IdeLogo, TechLogo } from './TechIcons';
 
 interface HeroSectionProps {
   onExploreProjects: () => void;
 }
+
+const CREDENTIALS_SUMMARY = `${CERTIFICATIONS.length} Certs · ${BADGES.length} ${
+  BADGES.length === 1 ? 'Badge' : 'Badges'
+}`;
 
 const QUICK_FACTS = [
   {
@@ -28,15 +35,15 @@ const QUICK_FACTS = [
     href: '#toolkit-heading',
   },
   {
-    label: 'AVAILABILITY',
-    value: 'Open to Roles',
-    detail: 'Internships & Junior SWE',
-    href: '#contact',
+    label: 'CREDENTIALS',
+    value: CREDENTIALS_SUMMARY,
+    detail: 'Cybersecurity, Cloud & AI',
+    href: '#certifications',
   },
 ] as const;
 
 export function HeroSection({ onExploreProjects }: HeroSectionProps) {
-  const { playBlip } = useRetro();
+  const { playBlip, prefersReducedMotion } = useRetro();
 
   return (
     <section
@@ -153,9 +160,7 @@ export function HeroSection({ onExploreProjects }: HeroSectionProps) {
             onClick={(e) => {
               e.preventDefault();
               playBlip('click');
-              document
-                .getElementById(fact.href.slice(1))
-                ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              scrollToElement(fact.href.slice(1), prefersReducedMotion);
             }}
             onMouseEnter={() => playBlip('hover')}
             className="group block p-4 text-center sm:text-left transition-colors hover:bg-dmg-surface-hover focus-visible:outline-offset-[-3px]"

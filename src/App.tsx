@@ -15,6 +15,7 @@ import { SpinningVinyl } from './components/SpinningVinyl';
 import { useScrollReveal } from './hooks/useScrollReveal';
 import { useKonamiCode } from './hooks/useKonamiCode';
 import { logConsoleEasterEgg } from './utils/consoleEgg';
+import { scrollToElement } from './utils/scroll';
 import type { ModalState } from './components/ProjectDemoModal';
 import { PROFILE, SOCIAL_LINKS } from './data/projects';
 import type { NavSectionId, Project } from './types/portfolio';
@@ -35,7 +36,7 @@ function isEditableElement(target: EventTarget | null): boolean {
 }
 
 function PortfolioShell() {
-  const { unlockSecret, playBlip } = useRetro();
+  const { unlockSecret, playBlip, prefersReducedMotion } = useRetro();
   const [activeSection, setActiveSection] = useState<NavSectionId>('home');
   const [modal, setModal] = useState<ModalState>({ kind: 'closed' });
   const [terminalOpen, setTerminalOpen] = useState(false);
@@ -125,16 +126,30 @@ function PortfolioShell() {
     );
 
     elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+
+    const handleBottomScroll = () => {
+      const reachedBottom =
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 32;
+      if (reachedBottom) {
+        setActiveSection('contact');
+      }
+    };
+
+    window.addEventListener('scroll', handleBottomScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', handleBottomScroll);
+    };
   }, []);
 
-  const navigateToSection = useCallback((id: NavSectionId) => {
-    setActiveSection(id);
-    const target = document.getElementById(id);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }, []);
+  const navigateToSection = useCallback(
+    (id: NavSectionId) => {
+      setActiveSection(id);
+      scrollToElement(id, prefersReducedMotion);
+    },
+    [prefersReducedMotion],
+  );
 
   const handleOpenDemo = useCallback((project: Project) => {
     setModal({ kind: 'project', project });

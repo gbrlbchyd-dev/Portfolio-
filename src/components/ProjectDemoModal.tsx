@@ -7,9 +7,11 @@ import {
   getResumeFilename,
   LINKEDIN_PROFILE,
   PROFILE,
+  PROJECTS,
   QUEST_LOG,
 } from '../data/projects';
 import { useRetro } from '../context/RetroContext';
+import { usePixelDialog } from '../hooks/usePixelDialog';
 import type { Project } from '../types/portfolio';
 import { copyTextToClipboard } from '../utils/clipboard';
 import { PixelExternalIcon } from './PixelArtwork';
@@ -24,154 +26,65 @@ interface ProjectDemoModalProps {
   onClose: () => void;
 }
 
-const SYNTH_NOTES = [
-  { label: 'C4', freq: 261.63 },
-  { label: 'D4', freq: 293.66 },
-  { label: 'E4', freq: 329.63 },
-  { label: 'G4', freq: 392.0 },
-  { label: 'A4', freq: 440.0 },
-  { label: 'C5', freq: 523.25 },
-  { label: 'D5', freq: 587.33 },
-  { label: 'E5', freq: 659.25 },
-] as const;
-
-function supportsTopLayerExit(): boolean {
-  if (typeof window === 'undefined' || !window.CSS?.supports) return false;
-  return (
-    window.CSS.supports('overlay', 'auto') &&
-    window.CSS.supports('transition-behavior', 'allow-discrete')
-  );
+function isHttpUrl(url?: string): url is string {
+  return Boolean(url && /^https?:\/\//i.test(url));
 }
 
 export function ProjectDemoModal({ modal, onClose }: ProjectDemoModalProps) {
   const { playBlip } = useRetro();
-  const dialogRef = useRef<HTMLDialogElement | null>(null);
-  const closingRef = useRef(false);
-  const [activePad, setActivePad] = useState<number | null>(null);
-  const [cartQty, setCartQty] = useState<number>(1);
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>(
     'idle',
   );
-  const [gridCells, setGridCells] = useState<boolean[]>(() => [
-    false, false, true, false,
-    false, true, true, false,
-    true, false, false, false,
-    false, false, false, true,
-  ]);
+  const copyTimerRef = useRef<number | null>(null);
+
+  const isOpen = modal.kind !== 'closed';
+  const {
+    dialogRef,
+    requestClose,
+    handleNativeCancel,
+    handleNativeClose,
+    handleDialogClick,
+  } = usePixelDialog({
+    open: isOpen,
+    onClose,
+    playBlip,
+  });
 
   useEffect(() => {
     setCopyState('idle');
-    closingRef.current = false;
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-
-    if (modal.kind === 'closed') {
-      if (dialog.open) {
-        dialog.close();
-      }
-      return;
-    }
-
-    dialog.removeAttribute('data-closing');
-    if (!dialog.open) {
-      dialog.showModal();
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = null;
     }
   }, [modal.kind]);
 
-  const requestClose = () => {
-    const dialog = dialogRef.current;
-    if (!dialog || !dialog.open) {
-      onClose();
-      return;
-    }
-    if (closingRef.current) return;
-    playBlip('click');
-
-    if (supportsTopLayerExit()) {
-      dialog.close();
-      return;
-    }
-
-    closingRef.current = true;
-    dialog.setAttribute('data-closing', '');
-    const animations = dialog.getAnimations({ subtree: true });
-    if (animations.length === 0) {
-      dialog.removeAttribute('data-closing');
-      closingRef.current = false;
-      dialog.close();
-      return;
-    }
-    void Promise.race([
-      Promise.allSettled(animations.map((a) => a.finished)),
-      new Promise((resolve) => window.setTimeout(resolve, 400)),
-    ]).then(() => {
-      if (!dialog.hasAttribute('data-closing')) return;
-      dialog.removeAttribute('data-closing');
-      closingRef.current = false;
-      if (dialog.open) {
-        dialog.close();
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+        copyTimerRef.current = null;
       }
-    });
-  };
-
-  const handleNativeCancel = (event: React.SyntheticEvent<HTMLDialogElement>) => {
-    if (!supportsTopLayerExit()) {
-      event.preventDefault();
-      requestClose();
-    }
-  };
-
-  const handleNativeClose = () => {
-    closingRef.current = false;
-    if (dialogRef.current) {
-      dialogRef.current.removeAttribute('data-closing');
-      dialogRef.current.returnValue = '';
-    }
-    onClose();
-  };
-
-  const handleDialogClick = (event: React.MouseEvent<HTMLDialogElement>) => {
-    if (event.target === dialogRef.current) {
-      requestClose();
-    }
-  };
+    };
+  }, []);
 
   if (modal.kind === 'closed') {
     return null;
   }
 
-  const playNotePad = (index: number, freq: number) => {
-    setActivePad(index);
-    const AudioCtx =
-      window.AudioContext ??
-      (window as Window & { webkitAudioContext?: typeof AudioContext })
-        .webkitAudioContext;
-    if (AudioCtx) {
-      try {
-        const ctx = new AudioCtx();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'square';
-        osc.frequency.setValueAtTime(freq, ctx.currentTime);
-        gain.gain.setValueAtTime(0.06, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.18);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.19);
-        window.setTimeout(() => void ctx.close(), 250);
-      } catch {
-        // Ignore audio errors cleanly
-      }
-    }
-    window.setTimeout(() => setActivePad(null), 180);
-  };
-
   const handleCopyLink = async (project: Project) => {
-    const ok = await copyTextToClipboard(project.codeUrl);
+    const targetUrl = isHttpUrl(project.liveUrl)
+      ? project.liveUrl
+      : project.codeUrl;
+    const ok = await copyTextToClipboard(targetUrl);
     playBlip(ok ? 'success' : 'click');
     setCopyState(ok ? 'copied' : 'failed');
-    window.setTimeout(() => setCopyState('idle'), 2200);
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+    }
+    copyTimerRef.current = window.setTimeout(() => {
+      setCopyState('idle');
+      copyTimerRef.current = null;
+    }, 2200);
   };
 
   const handleDownloadResume = () => {
@@ -189,6 +102,9 @@ export function ProjectDemoModal({ modal, onClose }: ProjectDemoModalProps) {
     URL.revokeObjectURL(url);
   };
 
+  const hasLiveUrl =
+    modal.kind === 'project' && isHttpUrl(modal.project.liveUrl);
+
   return (
     <dialog
       ref={dialogRef}
@@ -201,12 +117,42 @@ export function ProjectDemoModal({ modal, onClose }: ProjectDemoModalProps) {
     >
       <div className="pixel-box w-full p-5">
         <div className="flex items-start justify-between gap-4 border-b-2 border-dmg-ink pb-3">
-          <div>
-            <p className="font-pixel-body text-xs font-bold uppercase text-dmg-ink-secondary">
-              {modal.kind === 'resume'
-                ? 'Resume Summary & Export'
-                : `Case Study ${modal.project.number} · ${modal.project.year}`}
-            </p>
+          <div className="min-w-0">
+            <nav aria-label="Breadcrumb">
+              <ol className="flex flex-wrap items-center gap-1.5 font-pixel-body text-xs font-bold uppercase text-dmg-ink-secondary">
+                <li>
+                  <button
+                    type="button"
+                    onClick={requestClose}
+                    className="underline decoration-1 underline-offset-2 hover:text-dmg-ink"
+                  >
+                    Portfolio
+                  </button>
+                </li>
+                <li aria-hidden="true">/</li>
+                {modal.kind === 'resume' ? (
+                  <li aria-current="page" className="text-dmg-ink">
+                    Resume
+                  </li>
+                ) : (
+                  <>
+                    <li>
+                      <button
+                        type="button"
+                        onClick={requestClose}
+                        className="underline decoration-1 underline-offset-2 hover:text-dmg-ink"
+                      >
+                        Projects
+                      </button>
+                    </li>
+                    <li aria-hidden="true">/</li>
+                    <li aria-current="page" className="text-dmg-ink">
+                      {modal.project.number} · {modal.project.year}
+                    </li>
+                  </>
+                )}
+              </ol>
+            </nav>
             <h2
               id="modal-title"
               className="mt-1 font-pixel text-pixel-base sm:text-pixel-lg text-dmg-ink heading-balance"
@@ -219,7 +165,7 @@ export function ProjectDemoModal({ modal, onClose }: ProjectDemoModalProps) {
             type="button"
             autoFocus
             onClick={requestClose}
-            className="pixel-btn px-3"
+            className="pixel-btn shrink-0 px-3"
             aria-label="Close modal"
           >
             X
@@ -232,7 +178,36 @@ export function ProjectDemoModal({ modal, onClose }: ProjectDemoModalProps) {
             <p>{PROFILE.bio}</p>
 
             <div className="border-2 border-dmg-ink bg-dmg-input p-3 text-sm text-dmg-ink space-y-2">
-              <p className="font-pixel text-xs uppercase">Experience</p>
+              {PROJECTS.length > 0 && (
+                <>
+                  <p className="font-pixel text-xs uppercase">
+                    Selected Projects
+                  </p>
+                  <ul className="space-y-1.5">
+                    {PROJECTS.map((project) => (
+                      <li key={project.id}>
+                        • {project.title} ({project.year})
+                        {isHttpUrl(project.liveUrl) ? (
+                          <>
+                            {' — '}
+                            <a
+                              href={project.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="pixel-link-inline"
+                            >
+                              Live App
+                            </a>
+                          </>
+                        ) : null}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              <p className={`${PROJECTS.length > 0 ? 'pt-2 ' : ''}font-pixel text-xs uppercase`}>
+                Experience
+              </p>
               <ul className="space-y-1.5">
                 {QUEST_LOG.map((entry) => (
                   <li key={entry.id}>
@@ -250,7 +225,7 @@ export function ProjectDemoModal({ modal, onClose }: ProjectDemoModalProps) {
               </ul>
               <p className="pt-2 font-pixel text-xs uppercase">
                 Credentials ({CERTIFICATIONS.length} Certs · {BADGES.length}{' '}
-                {BADGES.length === 1 ? 'Badge' : 'Badges'}) &amp; LinkedIn
+                {BADGES.length === 1 ? 'Badge' : 'Badges'})
               </p>
               <p className="text-xs text-dmg-ink-secondary break-all">
                 {LINKEDIN_PROFILE.url}
@@ -317,99 +292,6 @@ export function ProjectDemoModal({ modal, onClose }: ProjectDemoModalProps) {
               </ul>
             </div>
 
-            {modal.project.id === 'bitquest-synth' && (
-              <div className="border-2 border-dmg-ink bg-dmg-input p-3">
-                <p className="mb-2 font-pixel text-xs text-dmg-ink">
-                  Interactive Synth Pads
-                </p>
-                <div className="grid grid-cols-4 gap-2">
-                  {SYNTH_NOTES.map((note, idx) => (
-                    <button
-                      key={note.label}
-                      type="button"
-                      onClick={() => playNotePad(idx, note.freq)}
-                      className={`pixel-btn text-xs ${
-                        activePad === idx ? 'pixel-btn--primary' : ''
-                      }`}
-                    >
-                      {note.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {modal.project.id === 'chipshop-cart' && (
-              <div className="border-2 border-dmg-ink bg-dmg-input p-3">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div>
-                    <p className="font-pixel text-xs text-dmg-ink">
-                      Sample Cart State
-                    </p>
-                    <p className="font-pixel-body text-sm text-dmg-ink-secondary">
-                      Total: ${cartQty * 24}.00 ({cartQty} item
-                      {cartQty > 1 ? 's' : ''})
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        playBlip('click');
-                        setCartQty((q) => Math.max(1, q - 1));
-                      }}
-                      className="pixel-btn px-3"
-                      aria-label="Decrease cart quantity"
-                    >
-                      -
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        playBlip('success');
-                        setCartQty((q) => Math.min(9, q + 1));
-                      }}
-                      className="pixel-btn pixel-btn--primary px-3"
-                      aria-label="Increase cart quantity"
-                    >
-                      +
-                    </button>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {modal.project.id === 'pixelgrid-engine' && (
-              <div className="border-2 border-dmg-ink bg-dmg-input p-3">
-                <p className="mb-2 font-pixel text-xs text-dmg-ink">
-                  Tile Elevation Preview
-                </p>
-                <div className="mx-auto grid w-44 grid-cols-4 gap-1">
-                  {gridCells.map((raised, idx) => (
-                    <button
-                      key={idx}
-                      type="button"
-                      aria-pressed={raised}
-                      aria-label={`Tile ${idx + 1}`}
-                      onClick={() => {
-                        playBlip('click');
-                        setGridCells((prev) =>
-                          prev.map((val, i) => (i === idx ? !val : val)),
-                        );
-                      }}
-                      className={`h-9 border-2 border-dmg-ink font-pixel-body text-sm font-bold ${
-                        raised
-                          ? 'bg-dmg-accent text-dmg-btn-primary-ink'
-                          : 'bg-dmg-surface text-dmg-ink'
-                      }`}
-                    >
-                      {raised ? '■' : '·'}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-
             <div className="flex flex-wrap items-center justify-end gap-3 pt-1">
               <button
                 type="button"
@@ -420,7 +302,9 @@ export function ProjectDemoModal({ modal, onClose }: ProjectDemoModalProps) {
                   ? 'Copied!'
                   : copyState === 'failed'
                     ? 'Copy Failed'
-                    : 'Copy Link'}
+                    : hasLiveUrl
+                      ? 'Copy Live Link'
+                      : 'Copy Repo Link'}
               </button>
               <a
                 href={modal.project.codeUrl}
@@ -431,28 +315,22 @@ export function ProjectDemoModal({ modal, onClose }: ProjectDemoModalProps) {
               >
                 Open Repo
               </a>
-              {modal.project.liveUrl &&
-                /^https?:\/\//i.test(modal.project.liveUrl) && (
-                  <a
-                    href={modal.project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => playBlip('click')}
-                    className="pixel-btn pixel-btn--primary"
-                  >
-                    <span>Live Site</span>
-                    <PixelExternalIcon />
-                  </a>
-                )}
+              {hasLiveUrl && (
+                <a
+                  href={modal.project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => playBlip('click')}
+                  className="pixel-btn pixel-btn--primary"
+                >
+                  <span>Live App</span>
+                  <PixelExternalIcon />
+                </a>
+              )}
               <button
                 type="button"
                 onClick={requestClose}
-                className={`pixel-btn ${
-                  modal.project.liveUrl &&
-                  /^https?:\/\//i.test(modal.project.liveUrl)
-                    ? ''
-                    : 'pixel-btn--primary'
-                }`}
+                className={`pixel-btn ${hasLiveUrl ? '' : 'pixel-btn--primary'}`}
               >
                 Close
               </button>

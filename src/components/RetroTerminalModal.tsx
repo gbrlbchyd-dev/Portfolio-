@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   AI_TOOLS,
   BADGES,
@@ -18,6 +18,7 @@ import {
   TOTAL_SECRETS,
 } from '../data/projects';
 import { useRetro } from '../context/RetroContext';
+import { usePixelDialog } from '../hooks/usePixelDialog';
 import type { HardwareTheme } from '../types/portfolio';
 
 interface TerminalLine {
@@ -99,14 +100,6 @@ const VIRTUAL_FILES: Record<string, () => string> = {
     `[HIDDEN NOTE]\n${SECRET_NOTE}\nNice find! You uncovered Secret #3.`,
 };
 
-function supportsTopLayerExit(): boolean {
-  if (typeof window === 'undefined' || !window.CSS?.supports) return false;
-  return (
-    window.CSS.supports('overlay', 'auto') &&
-    window.CSS.supports('transition-behavior', 'allow-discrete')
-  );
-}
-
 const WELCOME_LINES: TerminalLine[] = [
   {
     id: 1,
@@ -134,33 +127,55 @@ export function RetroTerminalModal({
     playBlip,
   } = useRetro();
 
-  const dialogRef = useRef<HTMLDialogElement | null>(null);
   const screenRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const nextIdRef = useRef(10);
-  const closingRef = useRef(false);
+  const focusTimerRef = useRef<number | null>(null);
 
   const [lines, setLines] = useState<TerminalLine[]>(WELCOME_LINES);
   const [inputValue, setInputValue] = useState('');
   const [history, setHistory] = useState<string[]>([]);
   const [historyIdx, setHistoryIdx] = useState<number>(-1);
 
+  const handleOpen = useCallback(() => {
+    if (focusTimerRef.current !== null) {
+      window.clearTimeout(focusTimerRef.current);
+    }
+    focusTimerRef.current = window.setTimeout(() => {
+      inputRef.current?.focus();
+      focusTimerRef.current = null;
+    }, 0);
+  }, []);
+
+  const handleBeforeClose = useCallback(() => {
+    if (focusTimerRef.current !== null) {
+      window.clearTimeout(focusTimerRef.current);
+      focusTimerRef.current = null;
+    }
+  }, []);
+
+  const {
+    dialogRef,
+    requestClose,
+    handleNativeCancel,
+    handleNativeClose,
+    handleDialogClick,
+  } = usePixelDialog({
+    open,
+    onClose,
+    playBlip,
+    onOpen: handleOpen,
+    onBeforeClose: handleBeforeClose,
+  });
+
   useEffect(() => {
-    closingRef.current = false;
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-
-    if (!open) {
-      if (dialog.open) dialog.close();
-      return;
-    }
-
-    dialog.removeAttribute('data-closing');
-    if (!dialog.open) {
-      dialog.showModal();
-    }
-    window.setTimeout(() => inputRef.current?.focus(), 0);
-  }, [open]);
+    return () => {
+      if (focusTimerRef.current !== null) {
+        window.clearTimeout(focusTimerRef.current);
+        focusTimerRef.current = null;
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (screenRef.current) {
@@ -177,62 +192,6 @@ export function RetroTerminalModal({
         return { ...item, id };
       }),
     ]);
-  };
-
-  const requestClose = () => {
-    const dialog = dialogRef.current;
-    if (!dialog || !dialog.open) {
-      onClose();
-      return;
-    }
-    if (closingRef.current) return;
-    playBlip('click');
-
-    if (supportsTopLayerExit()) {
-      dialog.close();
-      return;
-    }
-
-    closingRef.current = true;
-    dialog.setAttribute('data-closing', '');
-    const animations = dialog.getAnimations({ subtree: true });
-    if (animations.length === 0) {
-      dialog.removeAttribute('data-closing');
-      closingRef.current = false;
-      dialog.close();
-      return;
-    }
-    void Promise.race([
-      Promise.allSettled(animations.map((a) => a.finished)),
-      new Promise((resolve) => window.setTimeout(resolve, 400)),
-    ]).then(() => {
-      if (!dialog.hasAttribute('data-closing')) return;
-      dialog.removeAttribute('data-closing');
-      closingRef.current = false;
-      if (dialog.open) dialog.close();
-    });
-  };
-
-  const handleNativeCancel = (event: React.SyntheticEvent<HTMLDialogElement>) => {
-    if (!supportsTopLayerExit()) {
-      event.preventDefault();
-      requestClose();
-    }
-  };
-
-  const handleNativeClose = () => {
-    closingRef.current = false;
-    if (dialogRef.current) {
-      dialogRef.current.removeAttribute('data-closing');
-      dialogRef.current.returnValue = '';
-    }
-    onClose();
-  };
-
-  const handleDialogClick = (event: React.MouseEvent<HTMLDialogElement>) => {
-    if (event.target === dialogRef.current) {
-      requestClose();
-    }
   };
 
   const runCommand = (raw: string) => {

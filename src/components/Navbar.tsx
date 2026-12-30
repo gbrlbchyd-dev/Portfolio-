@@ -81,7 +81,14 @@ export function Navbar({
       clearCloseTimer();
       setThemePickerOpen(false);
       setDrawerClosing(true);
-      const delay = prefersReducedMotion ? 100 : DRAWER_EXIT_MS;
+      if (prefersReducedMotion) {
+        setMobileMenuOpen(false);
+        setDrawerClosing(false);
+        if (restoreFocus) {
+          menuButtonRef.current?.focus();
+        }
+        return;
+      }
       closeTimerRef.current = window.setTimeout(() => {
         setMobileMenuOpen(false);
         setDrawerClosing(false);
@@ -89,7 +96,7 @@ export function Navbar({
         if (restoreFocus) {
           menuButtonRef.current?.focus();
         }
-      }, delay);
+      }, DRAWER_EXIT_MS);
     },
     [mobileMenuOpen, drawerClosing, prefersReducedMotion, clearCloseTimer],
   );
@@ -172,7 +179,7 @@ export function Navbar({
     [handleNavClick, unlockSecret],
   );
 
-  // Close overlay on Escape (returning focus to burger button) or resize >= xl
+  // Close overlay on Escape (returning focus to burger button) or resize >= lg
   useEffect(() => {
     if (!mobileMenuOpen) return;
 
@@ -185,7 +192,7 @@ export function Navbar({
     };
 
     const handleResize = () => {
-      if (window.innerWidth >= 1280) {
+      if (window.innerWidth >= 1024) {
         clearCloseTimer();
         setMobileMenuOpen(false);
         setDrawerClosing(false);
@@ -272,7 +279,7 @@ export function Navbar({
       {/* Backdrop scrim behind the sticky header (catches outside clicks without shifting <main>) */}
       {mobileMenuOpen && (
         <div
-          className="nav-overlay-scrim xl:hidden"
+          className="nav-overlay-scrim lg:hidden"
           data-closing={drawerClosing ? '' : undefined}
           aria-hidden="true"
           onClick={() => {
@@ -284,7 +291,7 @@ export function Navbar({
 
       <header className="sticky top-2 z-40 px-4 pt-2 sm:px-6">
         <div className="pixel-box mx-auto max-w-6xl px-2.5 py-1.5 sm:px-3.5">
-          <div className="flex flex-wrap xl:flex-nowrap items-center justify-between gap-2">
+          <div className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-2">
             {/* Left: 24x24 Sprite + Short Handle + Availability Pill */}
             <div className="flex items-center gap-2 min-w-0 shrink-0">
               <a
@@ -306,10 +313,34 @@ export function Navbar({
               </div>
             </div>
 
-            {/* Center: Semantic Primary Navigation (expanded at xl to avoid crowding) */}
+            {/* Tablet-only live section indicator (zero extra vertical height) */}
+            {(() => {
+              const activeIdx = Math.max(
+                0,
+                NAV_ITEMS.findIndex((item) => item.id === activeSection),
+              );
+              const activeItem = NAV_ITEMS[activeIdx] ?? NAV_ITEMS[0];
+              const code = String(activeIdx).padStart(2, '0');
+              return (
+                <button
+                  type="button"
+                  onClick={toggleDrawer}
+                  aria-controls="mobile-nav-drawer"
+                  aria-expanded={mobileMenuOpen && !drawerClosing}
+                  aria-label={`Current section: ${activeItem.label}. Open navigation menu.`}
+                  className="hidden sm:inline-flex lg:hidden items-center gap-1.5 border-2 border-dmg-ink/40 bg-dmg-input px-2.5 py-1 font-pixel-body text-xs font-bold uppercase tracking-wide text-dmg-ink whitespace-nowrap hover:border-dmg-ink hover:bg-dmg-surface-hover"
+                >
+                  <span className="text-dmg-accent tabular-nums">{code}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{activeItem.label}</span>
+                </button>
+              );
+            })()}
+
+            {/* Center: Semantic Primary Navigation (expanded at lg / 1024px) */}
             <nav
               aria-label="Primary navigation"
-              className="hidden xl:flex items-center gap-3 2xl:gap-4"
+              className="hidden lg:flex items-center gap-2.5 xl:gap-4"
             >
               {NAV_ITEMS.map((item) => {
                 const isActive = activeSection === item.id;
@@ -428,7 +459,7 @@ export function Navbar({
                     : 'Open navigation menu'
                 }
                 onClick={toggleDrawer}
-                className="pixel-btn xl:hidden px-2.5"
+                className="pixel-btn lg:hidden px-2.5"
               >
                 <PixelMenuIcon open={mobileMenuOpen && !drawerClosing} />
               </button>
@@ -441,7 +472,7 @@ export function Navbar({
           <div
             id="mobile-nav-drawer"
             data-closing={drawerClosing ? '' : undefined}
-            className="nav-overlay-drawer xl:hidden"
+            className="nav-overlay-drawer lg:hidden"
           >
             <div className="pixel-box mx-auto max-w-6xl p-3 sm:p-4">
               <nav

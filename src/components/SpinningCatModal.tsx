@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ASCII_CAT_FRAMES } from '../data/catAsciiFrames';
 import { CAT_MEME_SRC, SECRET_NOTE } from '../data/projects';
 import { useRetro } from '../context/RetroContext';
+import { usePixelDialog } from '../hooks/usePixelDialog';
 
 interface SpinningCatModalProps {
   open: boolean;
@@ -12,22 +13,12 @@ interface SpinningCatModalProps {
 const OIIA_NOTES = [523.25, 659.25, 587.33, 783.99] as const;
 const OIIA_SYLLABLES = ['O', 'I', 'I', 'A'] as const;
 
-function supportsTopLayerExit(): boolean {
-  if (typeof window === 'undefined' || !window.CSS?.supports) return false;
-  return (
-    window.CSS.supports('overlay', 'auto') &&
-    window.CSS.supports('transition-behavior', 'allow-discrete')
-  );
-}
-
 export function SpinningCatModal({
   open,
   onClose,
   onBackToTerminal,
 }: SpinningCatModalProps) {
   const { prefersReducedMotion, playBlip } = useRetro();
-  const dialogRef = useRef<HTMLDialogElement | null>(null);
-  const closingRef = useRef(false);
   const audioCtxRef = useRef<AudioContext | null>(null);
   const stepRef = useRef(0);
 
@@ -39,22 +30,32 @@ export function SpinningCatModal({
   const isAnimating = open && spinning && !prefersReducedMotion;
   const syllableIdx = frameIdx % OIIA_SYLLABLES.length;
 
-  useEffect(() => {
-    closingRef.current = false;
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-
-    if (!open) {
-      setMeowLoop(false);
-      if (dialog.open) dialog.close();
-      return;
-    }
-
+  const handleOpen = useCallback(() => {
     setSpinning(true);
     setFrameIdx(0);
-    dialog.removeAttribute('data-closing');
-    if (!dialog.open) {
-      dialog.showModal();
+  }, []);
+
+  const handleBeforeClose = useCallback(() => {
+    setMeowLoop(false);
+  }, []);
+
+  const {
+    dialogRef,
+    requestClose,
+    handleNativeCancel,
+    handleNativeClose,
+    handleDialogClick,
+  } = usePixelDialog({
+    open,
+    onClose,
+    playBlip,
+    onOpen: handleOpen,
+    onBeforeClose: handleBeforeClose,
+  });
+
+  useEffect(() => {
+    if (!open) {
+      setMeowLoop(false);
     }
   }, [open]);
 
@@ -122,64 +123,6 @@ export function SpinningCatModal({
       }
     };
   }, []);
-
-  const requestClose = () => {
-    setMeowLoop(false);
-    const dialog = dialogRef.current;
-    if (!dialog || !dialog.open) {
-      onClose();
-      return;
-    }
-    if (closingRef.current) return;
-    playBlip('click');
-
-    if (supportsTopLayerExit()) {
-      dialog.close();
-      return;
-    }
-
-    closingRef.current = true;
-    dialog.setAttribute('data-closing', '');
-    const animations = dialog.getAnimations({ subtree: true });
-    if (animations.length === 0) {
-      dialog.removeAttribute('data-closing');
-      closingRef.current = false;
-      dialog.close();
-      return;
-    }
-    void Promise.race([
-      Promise.allSettled(animations.map((a) => a.finished)),
-      new Promise((resolve) => window.setTimeout(resolve, 400)),
-    ]).then(() => {
-      if (!dialog.hasAttribute('data-closing')) return;
-      dialog.removeAttribute('data-closing');
-      closingRef.current = false;
-      if (dialog.open) dialog.close();
-    });
-  };
-
-  const handleNativeCancel = (event: React.SyntheticEvent<HTMLDialogElement>) => {
-    if (!supportsTopLayerExit()) {
-      event.preventDefault();
-      requestClose();
-    }
-  };
-
-  const handleNativeClose = () => {
-    setMeowLoop(false);
-    closingRef.current = false;
-    if (dialogRef.current) {
-      dialogRef.current.removeAttribute('data-closing');
-      dialogRef.current.returnValue = '';
-    }
-    onClose();
-  };
-
-  const handleDialogClick = (event: React.MouseEvent<HTMLDialogElement>) => {
-    if (event.target === dialogRef.current) {
-      requestClose();
-    }
-  };
 
   if (!open) {
     return null;
