@@ -566,10 +566,15 @@ export function formatResumeText(): string {
     return `- ${b.title} — ${b.issuer} (${meta})${linkLine}`;
   }).join('\n');
 
-  const projectLines = PROJECTS.map(
-    (p) =>
-      `${p.number} / ${p.title} (${p.year}) — ${p.description}\n  Repo: ${p.codeUrl}`,
-  ).join('\n\n');
+  const projectLines = PROJECTS.map((p) => {
+    const links = [
+      p.liveUrl ? `  Live: ${p.liveUrl}` : null,
+      `  Repo: ${p.codeUrl}`,
+    ]
+      .filter(Boolean)
+      .join('\n');
+    return `${p.number} / ${p.title} (${p.year}) — ${p.description}\n${links}`;
+  }).join('\n\n');
 
   const aiToolLines = AI_TOOLS.map(
     (t) => `- ${t.name} (${t.provider}): ${t.role} — ${t.workflows.join(', ')}`,

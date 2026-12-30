@@ -1,5 +1,6 @@
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { useRetro } from '../context/RetroContext';
+import { usePixelDialog } from '../hooks/usePixelDialog';
 import type { CredentialEntry } from '../types/portfolio';
 import {
   PixelChevronLeftIcon,
@@ -18,14 +19,6 @@ interface CertificatePreviewModalProps {
   onClose: () => void;
 }
 
-function supportsTopLayerExit(): boolean {
-  if (typeof window === 'undefined' || !window.CSS?.supports) return false;
-  return (
-    window.CSS.supports('overlay', 'auto') &&
-    window.CSS.supports('transition-behavior', 'allow-discrete')
-  );
-}
-
 function padIndex(value: number): string {
   return String(value).padStart(2, '0');
 }
@@ -39,8 +32,6 @@ export function CertificatePreviewModal({
   onClose,
 }: CertificatePreviewModalProps) {
   const { playBlip } = useRetro();
-  const dialogRef = useRef<HTMLDialogElement | null>(null);
-  const closingRef = useRef(false);
 
   const isOpen = activeIndex !== null && entries[activeIndex] !== undefined;
   const total = entries.length;
@@ -48,23 +39,17 @@ export function CertificatePreviewModal({
     activeIndex !== null ? Math.min(Math.max(activeIndex, 0), Math.max(total - 1, 0)) : 0;
   const entry = isOpen ? entries[safeIndex] : null;
 
-  useEffect(() => {
-    closingRef.current = false;
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-
-    if (!isOpen) {
-      if (dialog.open) {
-        dialog.close();
-      }
-      return;
-    }
-
-    dialog.removeAttribute('data-closing');
-    if (!dialog.open) {
-      dialog.showModal();
-    }
-  }, [isOpen]);
+  const {
+    dialogRef,
+    requestClose,
+    handleNativeCancel,
+    handleNativeClose,
+    handleDialogClick,
+  } = usePixelDialog({
+    open: isOpen,
+    onClose,
+    playBlip,
+  });
 
   // ArrowLeft / ArrowRight navigation while the preview lightbox is open
   useEffect(() => {
@@ -85,64 +70,6 @@ export function CertificatePreviewModal({
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, total, safeIndex, onNavigate, playBlip]);
-
-  const requestClose = () => {
-    const dialog = dialogRef.current;
-    if (!dialog || !dialog.open) {
-      onClose();
-      return;
-    }
-    if (closingRef.current) return;
-    playBlip('click');
-
-    if (supportsTopLayerExit()) {
-      dialog.close();
-      return;
-    }
-
-    closingRef.current = true;
-    dialog.setAttribute('data-closing', '');
-    const animations = dialog.getAnimations({ subtree: true });
-    if (animations.length === 0) {
-      dialog.removeAttribute('data-closing');
-      closingRef.current = false;
-      dialog.close();
-      return;
-    }
-    void Promise.race([
-      Promise.allSettled(animations.map((a) => a.finished)),
-      new Promise((resolve) => window.setTimeout(resolve, 400)),
-    ]).then(() => {
-      if (!dialog.hasAttribute('data-closing')) return;
-      dialog.removeAttribute('data-closing');
-      closingRef.current = false;
-      if (dialog.open) {
-        dialog.close();
-      }
-    });
-  };
-
-  const handleNativeCancel = (event: React.SyntheticEvent<HTMLDialogElement>) => {
-    if (!supportsTopLayerExit()) {
-      event.preventDefault();
-      requestClose();
-    }
-  };
-
-  const handleNativeClose = () => {
-    closingRef.current = false;
-    if (dialogRef.current) {
-      dialogRef.current.removeAttribute('data-closing');
-      dialogRef.current.returnValue = '';
-    }
-    onClose();
-  };
-
-  const handleDialogClick = (event: React.MouseEvent<HTMLDialogElement>) => {
-    if (event.target === dialogRef.current) {
-      requestClose();
-    }
-  };
 
   if (!entry) {
     return null;
@@ -175,6 +102,25 @@ export function CertificatePreviewModal({
         {/* Header */}
         <div className="flex items-start justify-between gap-4 border-b-2 border-dmg-ink pb-3">
           <div className="min-w-0">
+            <nav aria-label="Breadcrumb" className="mb-1.5">
+              <ol className="flex flex-wrap items-center gap-1.5 font-pixel-body text-xs font-bold uppercase text-dmg-ink-secondary">
+                <li>
+                  <button
+                    type="button"
+                    onClick={requestClose}
+                    className="underline decoration-1 underline-offset-2 hover:text-dmg-ink"
+                  >
+                    Credentials
+                  </button>
+                </li>
+                <li aria-hidden="true">/</li>
+                <li>{isBadge ? 'Badges' : 'Certificates'}</li>
+                <li aria-hidden="true">/</li>
+                <li aria-current="page" className="text-dmg-ink tabular-nums">
+                  {padIndex(safeIndex + 1)} of {padIndex(total)}
+                </li>
+              </ol>
+            </nav>
             <div className="flex flex-wrap items-center gap-2">
               <span
                 className={`px-2 py-0.5 border-2 border-dmg-ink font-pixel-body text-xs font-bold uppercase ${

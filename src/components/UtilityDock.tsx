@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { SOCIAL_LINKS } from '../data/projects';
 import { useRetro } from '../context/RetroContext';
 import { copyTextToClipboard } from '../utils/clipboard';
@@ -15,12 +15,28 @@ export function UtilityDock() {
   const [emailCopyState, setEmailCopyState] = useState<
     'idle' | 'copied' | 'failed'
   >('idle');
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+        copyTimerRef.current = null;
+      }
+    };
+  }, []);
 
   const handleCopyEmail = async () => {
     const ok = await copyTextToClipboard(SOCIAL_LINKS.email);
     playBlip(ok ? 'success' : 'click');
     setEmailCopyState(ok ? 'copied' : 'failed');
-    window.setTimeout(() => setEmailCopyState('idle'), 2200);
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+    }
+    copyTimerRef.current = window.setTimeout(() => {
+      setEmailCopyState('idle');
+      copyTimerRef.current = null;
+    }, 2200);
   };
 
   return (

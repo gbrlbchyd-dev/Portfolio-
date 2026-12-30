@@ -11,6 +11,7 @@ import { BADGES, CERTIFICATIONS, CREDENTIAL_TABS } from '../data/projects';
 import { useRetro } from '../context/RetroContext';
 import type { CredentialTab } from '../types/portfolio';
 import { copyTextToClipboard } from '../utils/clipboard';
+import { getDotWindow, MAX_VISIBLE_DOTS } from '../utils/carouselWindow';
 import {
   PixelCarouselIcon,
   PixelChevronLeftIcon,
@@ -28,31 +29,6 @@ const CertificatePreviewModal = lazy(
 
 function padIndex(value: number): string {
   return String(value).padStart(2, '0');
-}
-
-const MAX_VISIBLE_DOTS = 5;
-
-function getDotWindow(activeIdx: number, total: number) {
-  if (total <= MAX_VISIBLE_DOTS) {
-    return {
-      start: 0,
-      end: Math.max(total - 1, 0),
-      hasMoreLeft: false,
-      hasMoreRight: false,
-    };
-  }
-  const half = Math.floor(MAX_VISIBLE_DOTS / 2);
-  const start = Math.max(
-    0,
-    Math.min(activeIdx - half, total - MAX_VISIBLE_DOTS),
-  );
-  const end = start + MAX_VISIBLE_DOTS - 1;
-  return {
-    start,
-    end,
-    hasMoreLeft: start > 0,
-    hasMoreRight: end < total - 1,
-  };
 }
 
 type CertViewMode = 'carousel' | 'grid';
@@ -77,8 +53,18 @@ export function CertificationsSection() {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const slideRefs = useRef<(HTMLElement | null)[]>([]);
   const scrollTimerRef = useRef<number | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
   const activeIndicesRef = useRef(activeIndices);
   activeIndicesRef.current = activeIndices;
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+        copyTimerRef.current = null;
+      }
+    };
+  }, []);
   const tabRefs = useRef<Record<CredentialTab, HTMLButtonElement | null>>({
     certificates: null,
     badges: null,
@@ -243,7 +229,13 @@ export function CertificationsSection() {
     const ok = await copyTextToClipboard(credentialId);
     playBlip(ok ? 'success' : 'click');
     setCopyStatus({ id, state: ok ? 'copied' : 'failed' });
-    window.setTimeout(() => setCopyStatus(null), 2200);
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+    }
+    copyTimerRef.current = window.setTimeout(() => {
+      setCopyStatus(null);
+      copyTimerRef.current = null;
+    }, 2200);
   };
 
   const handlePreviewOpen = (idx: number) => {

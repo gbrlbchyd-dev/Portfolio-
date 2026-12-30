@@ -286,7 +286,7 @@ html {
   background-color: var(--bg-canvas);
   color: var(--ink-primary);
   scroll-behavior: smooth;
-  scroll-padding-top: 8.5rem;
+  scroll-padding-top: 5.75rem;
 }
 
 @media (min-width: 640px) {
@@ -303,7 +303,7 @@ body {
   font-size: 1rem;
   line-height: 1.6;
   -webkit-font-smoothing: none;
-  overflow-x: hidden;
+  overflow-x: clip;
   text-align: start;
 }
 
@@ -1994,5 +1994,55 @@ dialog.cat-meme-dialog {
 
   .pixel-art-tinted {
     filter: none !important;
+  }
+}
+
+/* Windows High Contrast / Forced Colors fallback for 9-slice border-image UI */
+@media (forced-colors: active) {
+  .pixel-box,
+  .pixel-card-flat {
+    border-image: none;
+    border: 2px solid CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+  }
+
+  .pixel-btn,
+  .pixel-toggle,
+  .cert-view-btn {
+    border-image: none;
+    border: 2px solid ButtonBorder;
+    background-color: ButtonFace;
+    color: ButtonText;
+    box-shadow: none;
+  }
+
+  .pixel-btn--primary,
+  .pixel-toggle[aria-pressed='true'],
+  .pixel-toggle[data-active='true'],
+  .cert-view-btn[aria-pressed='true'] {
+    background-color: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+
+  .pixel-tag {
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  .pixel-btn:focus-visible,
+  .pixel-filter-pill:focus-visible,
+  .pixel-toggle:focus-visible,
+  .pixel-input:focus-visible,
+  .cert-view-btn:focus-visible,
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
   }
 }
